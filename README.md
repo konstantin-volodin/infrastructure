@@ -76,11 +76,37 @@ Apps with their own repo + compose stack, proxied in here (not started by `just 
 
 ### Architecture
 
-- Reverse proxy: Caddy terminates TLS (internal CA), routes by hostname
-- Auth: Authelia forward auth for all routes + OIDC for Immich, Mealie, Actual Budget, Jellyfin, and Kavita
-- DNS: Pi-hole serves wildcard `*.voxlab.home` to host IP
-- Remote access: Tailscale VPN + Pi-hole DNS
-- Containers: Docker Compose per service with shared `proxy` network
+```mermaid
+flowchart TB
+    you(["📱 your devices"])
+
+    subgraph void["🏠 void"]
+        pihole["🕳️ Pi-hole<br/>DNS"]
+        caddy["🚪 Caddy<br/>*.voxlab.home"]
+        authelia{{"🔑 Authelia<br/>one login"}}
+
+        photos["📸 Immich"]
+        home["🧭 Homepage<br/>🍲 Mealie<br/>💰 Actual"]
+        books["📖 Kavita<br/>📚 Shelfmark"]
+        jellyfin["🎬 Jellyfin"]
+        subgraph vpn["🛡️ Gluetun VPN"]
+            arrs["🔎 Sonarr<br/>Radarr<br/>Prowlarr<br/>HolyArrs"]
+            qbit["⬇️ qBittorrent"]
+        end
+        disk[("💾 media")]
+    end
+
+    you -->|"Tailscale"| caddy
+    you -.-> pihole
+    caddy <--> authelia
+    caddy --> home & photos & books & jellyfin & arrs
+    arrs --> qbit
+    photos & books & jellyfin & qbit --- disk
+    vpn -->|"ProtonVPN"| internet(["🌍 internet"])
+```
+
+- Login: Authelia guards every app. Immich, Mealie, Actual Budget, and Jellyfin send you there themselves; Caddy checks the rest.
+- Certificates: Caddy signs every `*.voxlab.home` name with an internal CA.
 - Updates: images track `:latest`; a nightly cron (04:00, installed by `just env`) pulls and reconciles — only containers whose image changed are recreated, so an unchanged night stops nothing
 
 ## 🤖 Code style
