@@ -22,6 +22,7 @@ just up         # start services
 
 - [Post-setup](docs/setup.md): first-run steps for each service
 - [Storage](docs/storage.md): the three roots, ownership, deleting media, starting over
+- [Single account migration](docs/sso.md): SSO status and what is left to do on the host
 - [Roadmap and hardware](docs/roadmap.md)
 - [Splitting across two machines](docs/multi-machine-split.md): plan, not started
 
@@ -37,6 +38,7 @@ just up         # start services
 | `just reap-preview`      | show what `just reap` would remove        | [qbit-manage.yml](services/media-automation/qbit-manage.yml)   |
 | `just reap`              | remove torrents whose media was deleted   | [qbit-manage.yml](services/media-automation/qbit-manage.yml)   |
 | `just validate`          | check scripts, compose files, Caddyfile   | [scripts/validate.sh](scripts/validate.sh)                     |
+| `just sso-check`         | check apps can reach Authelia over TLS    | [scripts/check-sso.sh](scripts/check-sso.sh)                   |
 | `just up/down/restart`   | service management                        | [scripts/post-start.sh](scripts/post-start.sh)                 |
 | `just update`            | pull images, recreate only what changed   | [justfile](justfile)                                           |
 | `just logs [svc]`        | logs for the stack, or one service        |                                                                |
