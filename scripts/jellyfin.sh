@@ -1,12 +1,11 @@
 #!/bin/bash
 # Completes Jellyfin's first-run wizard: admin account, libraries, QuickSync.
-# Does nothing once the wizard is done.
+# Safe to rerun, and skips an install whose admin password is not in .env.
 
 set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-CURL_IMAGE="curlimages/curl:8.11.1"
 CLIENT='MediaBrowser Client="setup", Device="void", DeviceId="setup", Version="1"'
 TOKEN=""
 
@@ -18,8 +17,6 @@ api() {
         -H "Authorization: ${CLIENT}${TOKEN:+, Token=\"$TOKEN\"}" \
         -H "Content-Type: application/json" ${body:+-d "$body"}
 }
-
-json() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
 
 wait_ready() {
     for _ in {1..60}; do
@@ -33,12 +30,19 @@ create_admin() {
     api GET  /Startup/User > /dev/null
     api POST /Startup/User "{\"Name\":\"vox\",\"Password\":\"${JELLYFIN_PASSWORD}\"}"
     api POST /Startup/Complete
-    TOKEN=$(api POST /Users/AuthenticateByName \
-        "{\"Username\":\"vox\",\"Pw\":\"${JELLYFIN_PASSWORD}\"}" | json AccessToken)
     ok "jellyfin admin 'vox' created."
 }
 
+sign_in() {
+    TOKEN=$(api POST /Users/AuthenticateByName \
+        "{\"Username\":\"vox\",\"Pw\":\"${JELLYFIN_PASSWORD}\"}" 2>/dev/null | json AccessToken 2>/dev/null)
+}
+
 add_library() {
+    if grep -q "\"Name\":\"$1\"" <<< "$(api GET /Library/VirtualFolders)"; then
+        ok "jellyfin library $1 already added."
+        return
+    fi
     api POST "/Library/VirtualFolders?name=$1&collectionType=$2&paths=$3&refreshLibrary=true" \
         '{"LibraryOptions":{"EnableRealtimeMonitor":true}}'
     ok "jellyfin library $1 → $3"
@@ -49,10 +53,11 @@ enable_quicksync() {
     settings=$(api GET /System/Configuration/encoding | python3 -c '
 import json, sys
 settings = json.load(sys.stdin)
-settings["HardwareAccelerationType"] = "qsv"
+if settings["HardwareAccelerationType"] == "none":
+    settings["HardwareAccelerationType"] = "qsv"
 print(json.dumps(settings))')
     api POST /System/Configuration/encoding "$settings"
-    ok "jellyfin QuickSync enabled."
+    ok "jellyfin hardware transcoding on."
 }
 
 
@@ -62,12 +67,14 @@ main() {
 
     info "configuring jellyfin..."
     wait_ready
-    if [ "$(api GET /System/Info/Public | json StartupWizardCompleted)" = True ]; then
-        ok "jellyfin already set up."
+    if [ "$(api GET /System/Info/Public | json StartupWizardCompleted)" = False ]; then
+        create_admin
+    fi
+    if ! sign_in; then
+        ok "jellyfin has its own admin, leaving it alone."
         return
     fi
 
-    create_admin
     add_library Shows  tvshows /data/tv
     add_library Movies movies  /data/movies
     enable_quicksync

@@ -19,6 +19,8 @@ GENERATED_SECRETS=(
     ACTUAL_OIDC_SECRET
     JELLYFIN_OIDC_SECRET
     JELLYFIN_PASSWORD
+    KAVITA_OIDC_SECRET
+    KAVITA_PASSWORD
     HOLYARRS_PASSWORD
 )
 
@@ -134,6 +136,7 @@ ensure_admin_password() {
 
     warn "authelia admin — record this now, the plaintext is not stored:"
     warn "  vox / ${password}"
+    if [ -t 0 ]; then read -rp "  [?] press Enter once it is saved: "; fi
 }
 
 ensure_oidc_keys() {
@@ -275,6 +278,14 @@ seed_qbit_manage_config() {
     ok "qbit-manage config seeded."
 }
 
+# Prowlarr keeps the key it finds, so Shelfmark can know it before first start.
+share_prowlarr_key() {
+    local config="${CONFIG_DIR}/prowlarr/config.xml"
+    [ -f "$config" ] || install -m 600 -o "$REAL_UID" -g "$REAL_GID" /dev/stdin "$config" \
+        <<< "<Config><ApiKey>$(openssl rand -hex 16)</ApiKey></Config>"
+    env_set PROWLARR_API_KEY "$(sed -n 's:.*<ApiKey>\(.*\)</ApiKey>.*:\1:p' "$config")"
+}
+
 seed_holyarrs_password() {
     install -m 600 -o "$REAL_UID" -g "$REAL_GID" /dev/stdin \
         "${CONFIG_DIR}/holyarrs/owner-password" <<< "$HOLYARRS_PASSWORD"
@@ -346,6 +357,7 @@ main() {
     generate_ca_bundle
     configure_qbittorrent
     seed_qbit_manage_config
+    share_prowlarr_key
     seed_holyarrs_password
     install_jellyfin_sso
 

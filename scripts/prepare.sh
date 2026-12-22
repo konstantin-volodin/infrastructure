@@ -97,6 +97,12 @@ apt-get install -y -q docker.io docker-compose-v2 git gettext-base just shellche
 systemctl enable docker
 ok "docker $(docker --version | cut -d' ' -f3 | tr -d ',') and helper tools installed."
 
+## ===== tailscale ====================
+info "connecting tailscale..."
+command -v tailscale >/dev/null || curl -fsSL https://tailscale.com/install.sh | sh
+tailscale status >/dev/null 2>&1 || tailscale up
+ok "tailscale connected as $(tailscale ip -4)."
+
 ## ===== pihole - free port 53 ====================
 info "freeing port 53 for Pi-hole..."
 sed -i 's/#DNSStubListener=yes/DNSStubListener=no/' /etc/systemd/resolved.conf

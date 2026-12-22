@@ -1,5 +1,5 @@
 #!/bin/bash
-# Post-start configuration: Pi-hole wildcard DNS, then the media mesh.
+# Post-start configuration: Pi-hole wildcard DNS, then each app's first run.
 
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -28,3 +28,10 @@ bash scripts/media.sh \
 
 bash scripts/jellyfin.sh \
     || warn "jellyfin setup incomplete — see log above; re-run 'just up'."
+
+bash scripts/kavita.sh \
+    || warn "kavita setup incomplete — see log above; re-run 'just up'."
+
+info "left for you, once:"
+info "  tailscale admin → DNS → add nameserver ${TAILSCALE_IP:-<tailscale ip>}, restricted to ${DOMAIN}"
+info "  each device: open http://ca.${DOMAIN} and trust the certificate"

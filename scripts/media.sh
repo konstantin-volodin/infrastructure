@@ -5,8 +5,6 @@ set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-CURL_IMAGE="curlimages/curl:8.11.1"
-
 
 gcurl() { docker run --rm --network "container:gluetun" "$CURL_IMAGE" -fsS --max-time 20 "$@"; }
 
@@ -38,6 +36,13 @@ configure_qbittorrent() {
         else warn "qBittorrent: '$1' → $2 failed."
         fi
     }
+
+    # Caddy only lets signed-in people through, and Shelfmark has no password.
+    if gcurl -X POST "http://localhost:8080/api/v2/app/setPreferences" --data-urlencode \
+        "json={\"bypass_auth_subnet_whitelist_enabled\":true,\"bypass_auth_subnet_whitelist\":\"${PROXY_SUBNET}\"}" >/dev/null 2>&1
+    then ok   "qBittorrent: no second login behind Caddy."
+    else warn "qBittorrent: could not trust the proxy network."
+    fi
 
     set_category books  /data/books
     set_category tv     /data/downloads/tv
@@ -163,6 +168,40 @@ configure_prowlarr() {
     link_app "$rad_name" "$rad_url" "$rad_key" "$rad_cats"
 }
 
+# name in Prowlarr's list | definition
+INDEXERS=(
+    "The Pirate Bay|thepiratebay"
+    "LimeTorrents|limetorrents"
+    "YTS|yts"
+    "Nyaa|nyaasi"
+)
+add_indexers() {
+    local key base="http://localhost:9696/api/v1/indexer"
+    key=$(api_key prowlarr) || { warn "Prowlarr API key not found."; return 0; }
+    local current schema
+    current=$(gcurl -H "X-Api-Key: $key" "$base") \
+        && schema=$(gcurl -H "X-Api-Key: $key" "${base}/schema") \
+        || { warn "Prowlarr indexer lookup failed."; return 0; }
+
+    local entry name definition body
+    for entry in "${INDEXERS[@]}"; do
+        IFS='|' read -r name definition <<< "$entry"
+        if grep -q "\"definitionName\": *\"${definition}\"" <<< "$current"; then
+            ok "Prowlarr: ${name} already added."
+            continue
+        fi
+        body=$(python3 -c '
+import json, sys
+indexer = next(i for i in json.load(sys.stdin) if i["definitionName"] == sys.argv[1])
+indexer.update(enable=True, appProfileId=1, priority=25)
+print(json.dumps(indexer))' "$definition" <<< "$schema") \
+            && gcurl -X POST "$base" -H "X-Api-Key: $key" \
+                -H "Content-Type: application/json" -d "$body" >/dev/null 2>&1 \
+            && ok "Prowlarr → ${name} added." \
+            || warn "Prowlarr: adding ${name} failed; the site may be down. Re-run 'just media'."
+    done
+}
+
 
 main() {
     require_root
@@ -174,6 +213,7 @@ main() {
     configure_arr Sonarr 8989 sonarr tv     /data/tv
     configure_arr Radarr 7878 radarr movies /data/movies
     configure_prowlarr
+    add_indexers
     ok "media stack mesh configured."
 }
 

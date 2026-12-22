@@ -18,6 +18,16 @@
 	}
 }
 
+# Plain http, so a device can fetch the certificate before it trusts it.
+# Every path answers with the public certificate; the key beside it stays private.
+http://ca.{$DOMAIN} {
+	root * /pki
+	rewrite * /internal-ca.crt
+	header Content-Type application/x-x509-ca-cert
+	header Content-Disposition `attachment; filename="internal-ca.crt"`
+	file_server
+}
+
 auth.{$DOMAIN} {
 	tls internal
 	reverse_proxy authelia:9091

@@ -11,9 +11,17 @@ services:
       PROXY_AUTH_USER_HEADER: Remote-User
       PROXY_AUTH_ADMIN_GROUP_HEADER: Remote-Groups
       PROXY_AUTH_ADMIN_GROUP_NAME: admins
+      ONBOARDING: "false"
+      PROWLARR_ENABLED: "true"
+      PROWLARR_URL: http://gluetun:9696
+      PROWLARR_API_KEY: ${PROWLARR_API_KEY}
+      PROWLARR_TORRENT_CLIENT: qbittorrent
+      QBITTORRENT_URL: http://gluetun:8080
     volumes:
       - ${CONFIG_DIR}/shelfmark:/config
       - ${MEDIA_DIR}/books:/books
+      # the same folder where qBittorrent sees it, to find finished downloads
+      - ${MEDIA_DIR}/books:/data/books
     networks:
       - proxy
 
@@ -25,8 +33,10 @@ services:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
       TZ: ${TIMEZONE}
+      SSL_CERT_FILE: /etc/ssl/certs/combined-ca.crt
     volumes:
       - ${CONFIG_DIR}/kavita:/config
+      - ${CONFIG_DIR}/ca/combined-ca.crt:/etc/ssl/certs/combined-ca.crt:ro
       - ${MEDIA_DIR}/books:/books:ro
       - ${MEDIA_DIR}/comics:/comics:ro
     networks:

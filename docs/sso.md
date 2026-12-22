@@ -29,10 +29,10 @@ runtime; it does not prove an interactive login or account migration succeeds.
 | Mealie | Confirm SSO links the existing email/account, preserves recipes and admin access, then hide password login. |
 | Actual Budget | OIDC is already enforced in Compose; verify owner mapping and existing budgets. Budget encryption passwords are independent of server login. |
 | Shelfmark | Confirm persisted UI settings do not override the proxy auth settings and that the existing account retains its downloads. |
-| Kavita | Configure native OIDC, link by email, preserve library permissions, test login, then enable automatic login and disable password authentication. |
+| Kavita | Fresh installs are configured by `just up`. On an existing one, set up OIDC by hand (see [setup](setup.md)), check it links by email, then disable password authentication. |
 | Jellyfin | Prepared: the SSO plugin is installed and configured by `just env`. Confirm the existing user is matched and keeps its watch history, then set `JELLYFIN_ENABLE_PASSWORD_LOGIN=false` to retire local passwords. |
-| qBittorrent | Current localhost auth bypass does not cover Caddy. Configure a narrowly scoped trusted-proxy bypass and verify unauthenticated browser requests are rejected by Caddy. |
-| Pi-hole | Remove the directly published web ports before delegating web authentication solely to Authelia. Preserve DNS ports and verify DNS resolution. |
+| qBittorrent | Trusts the Docker proxy network, so Caddy and Authelia are the only gate. Confirm no second login shows. |
+| Pi-hole | Has no password and no published web ports, so Authelia is the only gate. Verify DNS resolution. |
 | Sonarr / Radarr / Prowlarr | External authentication is already configured; verify the running versions honor it and don't show a second login. |
 | Homepage / Pulse | Verify the shared Authelia browser session. |
 | Odysseus | Separate repository; inspect its actual authentication support and deployment before selecting an integration or replacement. |

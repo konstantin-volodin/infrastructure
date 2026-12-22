@@ -17,6 +17,7 @@ services:
       - MEALIE_OIDC_SECRET=${MEALIE_OIDC_SECRET}
       - ACTUAL_OIDC_SECRET=${ACTUAL_OIDC_SECRET}
       - JELLYFIN_OIDC_SECRET=${JELLYFIN_OIDC_SECRET}
+      - KAVITA_OIDC_SECRET=${KAVITA_OIDC_SECRET}
     depends_on:
       - authelia-redis
     volumes:

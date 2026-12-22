@@ -1,18 +1,16 @@
 # Post-setup
 
-**Tailscale**: (1) get IP (`tailscale ip -4`), (2) tailscale admin → DNS → Nameservers → add a custom nameserver restricted to `voxlab.home`.
+`just setup` configures the apps. It ends by listing the first two steps below.
 
-**Authelia** (`https://auth.voxlab.home`): (1) login `vox` + the password `just env` prints on first run, (2) change under settings → account (`docker exec authelia cat /data/notification.txt` for the reset OTP). Sessions live in Redis rather than in memory, so a restart no longer signs you out; tick **remember me** at login and a browser stays good for three months.
+**Tailscale**: admin console → DNS → Nameservers → add void's IP as a custom nameserver restricted to `voxlab.home`.
 
-**Certificates**: clients must trust it to avoid cert warnings. Fetch with `scp vox@void:/srv/void/config/ca/internal-ca.crt ./internal-ca.crt`
+**Certificate**: on each device, open `http://ca.voxlab.home` to download it, then trust it:
 - in Firefox: Settings → Privacy & Security → Certificates → View Certificates → Authorities → Import, check "Trust this CA to identify websites"
 - in Android: Settings → Security → Encryption & credentials → Install a certificate → CA certificate
 
-**Prowlarr** (`https://indexer.voxlab.home`): Indexers → Add. Suggested public: The Pirate Bay, LimeTorrents, YTS (movies), Nyaa (anime).
+**Authelia** (`https://auth.voxlab.home`): log in as `vox` with the password shown during setup, and tick **remember me** to stay signed in for three months. Change it under settings → account (`docker exec authelia cat /data/notification.txt` for the reset OTP).
 
-**Shelfmark**: Settings → Prowlarr (`http://gluetun:9696`, key from Prowlarr → Settings → General); qBittorrent (host `gluetun`, port `8080`, category `books`); Advanced → download path `/books`.
-
-**Kavita** (`https://reader.voxlab.home`): first-run wizard creates the admin account, then Server Settings → Libraries → add **Books** (`/books`) and **Comics** (`/comics`). Shelfmark and qBittorrent's `books` category both download straight into `/books`, so new books appear after a library scan.
+**Kavita** (`https://reader.voxlab.home`): click **Accept** the first time each browser opens it. On an install that predates this, setup leaves it alone; add the Authelia login under Settings → OpenID Connect with client `kavita` and `KAVITA_OIDC_SECRET` from `.env`.
 
 **Jellyfin** (`https://watch.voxlab.home`): nothing to do on a fresh install. `just up` creates the admin, adds the libraries, turns on QuickSync and signs you in through Authelia. On an install that predates this, your Jellyfin user must be named `vox` to be matched; otherwise sign in with your password once and link it at `/SSOViews/linking`. Phone and TV apps: use **Quick Connect** and approve the code in the browser. If Authelia is down, open `/web/#/login` and use `JELLYFIN_PASSWORD` from `.env` (or your old password).
 
@@ -30,5 +28,3 @@ networks:
 ```
 
 `docker compose up -d --build`, grab the admin password from `docker compose logs odysseus`, then Settings → Models → add the Anthropic API key (model `claude-opus-5-5`). void's 8 GB RAM means API models only — skip Cookbook local model serving until Odysseus moves to synapse.
-
-**Pi-hole**: admin password: `sudo docker logs pihole | grep "password"`.
