@@ -37,7 +37,7 @@ configure_qbittorrent() {
         fi
     }
 
-    # Caddy only lets signed-in people through, and Shelfmark has no password.
+    # Caddy only lets signed-in people through.
     if gcurl -X POST "http://localhost:8080/api/v2/app/setPreferences" --data-urlencode \
         "json={\"bypass_auth_subnet_whitelist_enabled\":true,\"bypass_auth_subnet_whitelist\":\"${PROXY_SUBNET}\"}" >/dev/null 2>&1
     then ok   "qBittorrent: no second login behind Caddy."
