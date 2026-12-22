@@ -157,6 +157,7 @@ setup_authelia() {
         -v "${AUTHELIA_STATE}:/data" \
         --name "$container" \
         authelia/authelia:latest sleep infinity > /dev/null
+    # shellcheck disable=SC2064  # $container is local; expand it now
     trap "docker stop $container >/dev/null 2>&1 || true" EXIT
 
     ensure_admin_password "$container"

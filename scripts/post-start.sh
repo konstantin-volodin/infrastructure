@@ -9,7 +9,7 @@ load_env_exports
 
 if command -v tailscale >/dev/null 2>&1; then
     info "waiting for pihole to be ready..."
-    until docker exec pihole pihole status 2>/dev/null | grep -q "blocking is enabled"; do
+    until grep -q "blocking is enabled" <<< "$(docker exec pihole pihole status 2>/dev/null)"; do
         sleep 2
     done
     ok "pihole is ready."

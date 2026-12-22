@@ -59,7 +59,8 @@ configure_arr() {
     local label=$1 port=$2 cfg=$3 cat=$4 root=$5
     wait_http "http://localhost:${port}/ping" "$label" || return 0
 
-    local key=$(api_key "$cfg")
+    local key
+    key=$(api_key "$cfg") || { warn "$label API key not found."; return 0; }
     local base="http://localhost:${port}/api/v3"
 
     local dc_url="${base}/downloadclient"
@@ -73,7 +74,10 @@ configure_arr() {
     local rf_desc="root folder ${root}"
 
     ensure() {
-        if   gcurl -H "X-Api-Key: $key" "$1" 2>/dev/null | grep -q "$2"
+        local current
+        current=$(gcurl -H "X-Api-Key: $key" "$1" 2>/dev/null) \
+            || { warn "$label $4 lookup failed."; return 0; }
+        if   grep -q "$2" <<< "$current"
         then ok   "$label $4 already configured."
         elif gcurl -H "X-Api-Key: $key" -H "Content-Type: application/json" \
                 -X POST "$1" -d "$3" >/dev/null 2>&1
@@ -99,18 +103,20 @@ APP_BODY_TEMPLATE='{
 configure_prowlarr() {
     wait_http "http://localhost:9696/ping" "Prowlarr" || return 0
 
-    local pkey=$(api_key prowlarr)
+    local pkey son_key rad_key apps
+    pkey=$(api_key prowlarr)  || { warn "Prowlarr API key not found."; return 0; }
+    son_key=$(api_key sonarr) || { warn "Sonarr API key not found."; return 0; }
+    rad_key=$(api_key radarr) || { warn "Radarr API key not found."; return 0; }
     local apps_url="http://localhost:9696/api/v1/applications"
-    local apps=$(gcurl -H "X-Api-Key: $pkey" "$apps_url" 2>/dev/null)
+    apps=$(gcurl -H "X-Api-Key: $pkey" "$apps_url" 2>/dev/null) \
+        || { warn "Prowlarr app lookup failed."; return 0; }
 
     local son_name="Sonarr"
     local son_url="http://localhost:8989"
-    local son_key=$(api_key sonarr)
     local son_cats="5000,5010,5020,5030,5040,5045,5050"
 
     local rad_name="Radarr"
     local rad_url="http://localhost:7878"
-    local rad_key=$(api_key radarr)
     local rad_cats="2000,2010,2020,2030,2040,2045,2050,2060"
 
     link_app() {
@@ -121,7 +127,7 @@ configure_prowlarr() {
         body="${body//__API_KEY__/$key}"
         body="${body//__CATEGORIES__/$cats}"
 
-        if   echo "$apps" | grep -q "\"name\":\"$name\""
+        if   grep -q "\"name\":\"$name\"" <<< "$apps"
         then ok   "Prowlarr: $name already linked."
         elif gcurl -H "X-Api-Key: $pkey" -H "Content-Type: application/json" \
                 -X POST "$apps_url" -d "$body" >/dev/null 2>&1
