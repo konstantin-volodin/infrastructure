@@ -36,6 +36,18 @@ update:
     sudo docker image prune -f > /dev/null
     @echo "  [✓] images pulled; changed services recreated."
 
+## ===== maintenance =====
+# QBT_DRY_RUN is set explicitly: the container's own value beats a --dry-run flag
+reaper := "exec -u $(id -u):$(id -g) -e QBT_DRY_RUN"
+reaper_cmd := "qbit-manage python3 qbit_manage.py -r -tnhl -sl"
+
+# show what the reaper would remove, touching nothing
+reap-preview:
+    sudo {{compose}} {{reaper}}=true {{reaper_cmd}}
+# run the reaper now, for real, whatever REAP_DRY_RUN says
+reap:
+    sudo {{compose}} {{reaper}}=false {{reaper_cmd}}
+
 ## ===== check =====
 validate:
     sudo bash scripts/validate.sh

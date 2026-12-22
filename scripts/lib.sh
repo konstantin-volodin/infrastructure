@@ -14,7 +14,7 @@ die()  { echo "  [✗] $*" >&2; exit 1; }
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="${ENV_FILE:-$ROOT_DIR/.env}"
 ENV_EXAMPLE="$ROOT_DIR/.env.example"
-cd "$ROOT_DIR"
+cd "$ROOT_DIR" || exit
 
 
 ## ===== .env accessors =====

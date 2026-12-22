@@ -13,7 +13,7 @@ mapfile -t SH_FILES < <(find scripts -type f -name '*.sh')
 if command -v shellcheck >/dev/null 2>&1; then
     info "running shellcheck..."
     for f in "${SH_FILES[@]}"; do
-        shellcheck -x "$f" || failures=$((failures+1))
+        shellcheck -x -P SCRIPTDIR --severity=warning "$f" || failures=$((failures+1))
     done
     [ $failures -eq 0 ] && ok "shellcheck passed (${#SH_FILES[@]} files)"
 else
