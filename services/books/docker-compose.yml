@@ -3,6 +3,10 @@ services:
     container_name: shelfmark
     image: ghcr.io/calibrain/shelfmark:latest
     restart: always
+    # searches and direct downloads leave through the VPN
+    network_mode: "service:gluetun"
+    depends_on:
+      - gluetun
     environment:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
@@ -13,17 +17,15 @@ services:
       PROXY_AUTH_ADMIN_GROUP_NAME: admins
       ONBOARDING: "false"
       PROWLARR_ENABLED: "true"
-      PROWLARR_URL: http://gluetun:9696
+      PROWLARR_URL: http://localhost:9696
       PROWLARR_API_KEY: ${PROWLARR_API_KEY}
       PROWLARR_TORRENT_CLIENT: qbittorrent
-      QBITTORRENT_URL: http://gluetun:8080
+      QBITTORRENT_URL: http://localhost:8080
     volumes:
       - ${CONFIG_DIR}/shelfmark:/config
       - ${MEDIA_DIR}/books:/books
       # the same folder where qBittorrent sees it, to find finished downloads
       - ${MEDIA_DIR}/books:/data/books
-    networks:
-      - proxy
 
   kavita:
     container_name: kavita
