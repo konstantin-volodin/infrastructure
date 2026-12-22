@@ -8,6 +8,17 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 AUTHELIA_CONFIG="services/authelia/configuration.yml"
 AUTHELIA_USERS_TMPL="services/authelia/users_database.yml.tmpl"
 
+GENERATED_SECRETS=(
+    DB_PASSWORD
+    AUTHELIA_JWT_PASSWORD
+    AUTHELIA_SESSION_SECRET
+    AUTHELIA_STORAGE_ENCRYPTION_KEY
+    AUTHELIA_OIDC_HMAC_SECRET
+    IMMICH_OIDC_SECRET
+    MEALIE_OIDC_SECRET
+    ACTUAL_OIDC_SECRET
+)
+
 
 ## ===== env helpers =====
 
@@ -81,14 +92,8 @@ prepare_env() {
 
 generate_secrets() {
     info "checking generated secrets..."
-    gen_secret DB_PASSWORD
-    gen_secret AUTHELIA_JWT_PASSWORD
-    gen_secret AUTHELIA_SESSION_SECRET
-    gen_secret AUTHELIA_STORAGE_ENCRYPTION_KEY
-    gen_secret AUTHELIA_OIDC_HMAC_SECRET
-    gen_secret IMMICH_OIDC_SECRET
-    gen_secret MEALIE_OIDC_SECRET
-    gen_secret ACTUAL_OIDC_SECRET
+    local key
+    for key in "${GENERATED_SECRETS[@]}"; do gen_secret "$key"; done
 
     info "checking user credentials..."
     prompt_credential PROTONVPN_OPENVPN_USER "ProtonVPN OpenVPN username (from account.protonvpn.com/account#openvpn)"
@@ -101,9 +106,11 @@ seed_users_database() {
     ok "users database seeded from template."
 }
 
+has_admin_password() { grep -Eq '^    password:[[:space:]]*[^[:space:]]+' "$AUTHELIA_USERS_DB"; }
+
 ensure_admin_password() {
     local container="$1"
-    grep -Eq '^    password:[[:space:]]*[^[:space:]]+' "$AUTHELIA_USERS_DB" && {
+    has_admin_password && {
         ok "authelia admin password hash already exists."
         return
     }
@@ -144,7 +151,7 @@ setup_authelia() {
     [ -f "$AUTHELIA_USERS_TMPL" ] || die "missing $AUTHELIA_USERS_TMPL"
     seed_users_database
 
-    if grep -Eq '^    password:[[:space:]]*[^[:space:]]+' "$AUTHELIA_USERS_DB" && [ -f "$AUTHELIA_OIDC_KEY" ]; then
+    if has_admin_password && [ -f "$AUTHELIA_OIDC_KEY" ]; then
         ok "authelia already bootstrapped."
         return
     fi
@@ -201,30 +208,6 @@ generate_ca_bundle() {
 create_storage_tree() {
     info "ensuring storage tree exists with correct ownership..."
 
-    # Handed to the real user — these are the dirs the PUID/PGID containers
-    # write into.
-    local user_dirs=(
-        "$CONFIG_DIR/qbittorrent"
-        "$CONFIG_DIR/qbit-manage"
-        "$CONFIG_DIR/prowlarr"
-        "$CONFIG_DIR/sonarr"
-        "$CONFIG_DIR/radarr"
-        "$CONFIG_DIR/jellyfin"
-        "$CONFIG_DIR/shelfmark"
-        "$CONFIG_DIR/kavita"
-        "$CONFIG_DIR/mealie"
-        "$CONFIG_DIR/budget"
-
-        "$MEDIA_DIR/downloads"
-        "$MEDIA_DIR/tv"
-        "$MEDIA_DIR/movies"
-        "$MEDIA_DIR/books"
-        "$MEDIA_DIR/comics"
-        "$MEDIA_DIR/photos"
-
-        "$CACHE_DIR/jellyfin"
-    )
-
     # Left root-owned — these run as root or their own baked-in UID (postgres
     # is 999); chowning them breaks startup.
     local root_dirs=(
@@ -246,10 +229,10 @@ create_storage_tree() {
     # and leaves the tree unwritable. Top level only; `just permissions` walks
     # the whole library.
     local dir
-    for dir in "${user_dirs[@]}"; do
+    while IFS= read -r dir; do
         mkdir -p "$dir"
         chown "$REAL_UID:$REAL_GID" "$dir"
-    done
+    done < <(user_dirs)
     mkdir -p "${root_dirs[@]}"
 
     ok "storage tree ready."

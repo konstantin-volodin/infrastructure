@@ -1,3 +1,9 @@
+# Everything behind the VPN runs in gluetun's network namespace.
+x-user: &user
+  PUID: ${PUID:-1000}
+  PGID: ${PGID:-1000}
+  TZ: ${TIMEZONE}
+
 services:
   gluetun:
     container_name: gluetun
@@ -35,9 +41,7 @@ services:
     depends_on:
       - gluetun
     environment:
-      PUID: ${PUID:-1000}
-      PGID: ${PGID:-1000}
-      TZ: ${TIMEZONE}
+      <<: *user
       WEBUI_PORT: 8080
       # VueTorrent — modern WebUI, installed via LSIO docker-mod
       # https://github.com/gabe565/linuxserver-mod-vuetorrent
@@ -55,9 +59,7 @@ services:
     depends_on:
       - gluetun
     environment:
-      PUID: ${PUID:-1000}
-      PGID: ${PGID:-1000}
-      TZ: ${TIMEZONE}
+      <<: *user
       PROWLARR__AUTH__METHOD: External
       PROWLARR__AUTH__REQUIRED: DisabledForLocalAddresses
     volumes:
@@ -71,9 +73,7 @@ services:
     depends_on:
       - gluetun
     environment:
-      PUID: ${PUID:-1000}
-      PGID: ${PGID:-1000}
-      TZ: ${TIMEZONE}
+      <<: *user
       SONARR__AUTH__METHOD: External
       SONARR__AUTH__REQUIRED: DisabledForLocalAddresses
     volumes:
@@ -88,9 +88,7 @@ services:
     depends_on:
       - gluetun
     environment:
-      PUID: ${PUID:-1000}
-      PGID: ${PGID:-1000}
-      TZ: ${TIMEZONE}
+      <<: *user
       RADARR__AUTH__METHOD: External
       RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
     volumes:
@@ -110,9 +108,7 @@ services:
     depends_on:
       - qbittorrent
     environment:
-      PUID: ${PUID:-1000}
-      PGID: ${PGID:-1000}
-      TZ: ${TIMEZONE}
+      <<: *user
       # commands live here, not in qbit-manage.yml, or QBT_DRY_RUN is ignored
       QBT_TAG_NOHARDLINKS: true
       QBT_SHARE_LIMITS: true
