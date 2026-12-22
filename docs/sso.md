@@ -30,7 +30,7 @@ runtime; it does not prove an interactive login or account migration succeeds.
 | Actual Budget | OIDC is already enforced in Compose; verify owner mapping and existing budgets. Budget encryption passwords are independent of server login. |
 | Shelfmark | Confirm persisted UI settings do not override the proxy auth settings and that the existing account retains its downloads. |
 | Kavita | Configure native OIDC, link by email, preserve library permissions, test login, then enable automatic login and disable password authentication. |
-| Jellyfin | Inspect server version and install a compatible SSO plugin, configure Authelia OIDC, and link the existing user. Test browser login and native client Quick Connect before retiring local passwords. |
+| Jellyfin | Prepared: the SSO plugin is installed and configured by `just env`. Confirm the existing user is matched and keeps its watch history, then set `JELLYFIN_ENABLE_PASSWORD_LOGIN=false` to retire local passwords. |
 | qBittorrent | Current localhost auth bypass does not cover Caddy. Configure a narrowly scoped trusted-proxy bypass and verify unauthenticated browser requests are rejected by Caddy. |
 | Pi-hole | Remove the directly published web ports before delegating web authentication solely to Authelia. Preserve DNS ports and verify DNS resolution. |
 | Sonarr / Radarr / Prowlarr | External authentication is already configured; verify the running versions honor it and don't show a second login. |
@@ -48,4 +48,4 @@ those records often own libraries, recipes, or budgets.
 - [Mealie TLS and login settings](https://docs.mealie.io/documentation/getting-started/installation/backend-config/)
 - [Shelfmark authentication configuration](https://github.com/calibrain/shelfmark/blob/main/docs/environment-variables.md)
 - [Kavita OIDC](https://wiki.kavitareader.com/guides/admin-settings/open-id-connect/)
-- [Jellyfin Authelia integration](https://www.authelia.com/integration/openid-connect/clients/jellyfin/)
+- [Jellyfin Authelia integration](https://github.com/voc0der/jellyfin-plugin-sso/blob/main/providers.md#authelia)

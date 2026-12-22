@@ -35,10 +35,12 @@ directory:
 cat:
   tv: /data/downloads/tv
   movies: /data/downloads/movies
+  holyarrs: /data/downloads/holyarrs
 
 nohardlinks:
   tv:
   movies:
+  holyarrs:
 
 share_limits:
   # A torrent lands here only once it has lost its library copy. The day is a

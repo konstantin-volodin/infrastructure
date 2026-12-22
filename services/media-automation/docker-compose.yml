@@ -95,6 +95,29 @@ services:
       - ${CONFIG_DIR}/radarr:/config
       - ${MEDIA_DIR}:/data
 
+  # On trial as one replacement for Sonarr, Radarr and Prowlarr. Runs beside
+  # them; settings live in holyarrs.yml.
+  holyarrs:
+    container_name: holyarrs
+    image: holyarrs/holyarrs:1.4.12
+    restart: always
+    network_mode: "service:gluetun"
+    depends_on:
+      - qbittorrent
+    environment:
+      <<: *user
+      HOLYARRS_CONFIG_FILE: /holyarrs.yml
+      HOLYARRS_OWNER_NAME: vox
+      HOLYARRS_OWNER_PASSWORD_FILE: /config/owner-password
+      HOLYARRS_ALLOWED_HOSTS: holyarrs.internal
+      HOLYARRS_TRUSTED_PROXIES: ${PROXY_SUBNET}
+      HOLYARRS_SAVE_PATH: /data/downloads/holyarrs
+      HOLYARRS_UPDATES: "off"
+    volumes:
+      - ./holyarrs.yml:/holyarrs.yml:ro
+      - ${CONFIG_DIR}/holyarrs:/config
+      - ${MEDIA_DIR}:/data
+
   # Sonarr and Radarr import by hardlink, so deleting from their UI drops one
   # name and qBittorrent keeps seeding the other. This tags those torrents noHL
   # and removes them once they have finished seeding — see qbit-manage.yml.
