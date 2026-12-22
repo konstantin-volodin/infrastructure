@@ -7,6 +7,10 @@ services:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
       TZ: ${TIMEZONE}
+      AUTH_METHOD: proxy
+      PROXY_AUTH_USER_HEADER: Remote-User
+      PROXY_AUTH_ADMIN_GROUP_HEADER: Remote-Groups
+      PROXY_AUTH_ADMIN_GROUP_NAME: admins
     volumes:
       - ${CONFIG_DIR}/shelfmark:/config
       - ${MEDIA_DIR}/books:/books

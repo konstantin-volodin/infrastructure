@@ -10,8 +10,6 @@ services:
     volumes:
       - ${CONFIG_DIR}/mealie:/app/data/
       - ${CONFIG_DIR}/ca/combined-ca.crt:/etc/ssl/certs/combined-ca.crt:ro
-    extra_hosts:
-      - "auth.${DOMAIN}:${HOST_IP}"
     environment:
       ALLOW_SIGNUP: "false"
       PUID: ${PUID:-1000}
@@ -25,6 +23,7 @@ services:
       THEME_DARK_ACCENT: '#22D3EE'
       THEME_DARK_SECONDARY: '#121627'
       SSL_CERT_FILE: /etc/ssl/certs/combined-ca.crt
+      OIDC_TLS_CACERTFILE: /etc/ssl/certs/combined-ca.crt
       BASE_URL: https://recipes.${DOMAIN}
       OIDC_AUTH_ENABLED: "true"
       OIDC_SIGNUP_ENABLED: "true"
@@ -33,6 +32,6 @@ services:
       OIDC_CLIENT_SECRET: ${MEALIE_OIDC_SECRET}
       OIDC_PROVIDER_NAME: Authelia
       OIDC_REMEMBER_ME: "true"
-      OIDC_AUTO_REDIRECT: "false"
+      OIDC_AUTO_REDIRECT: "true"
     networks:
       - proxy
