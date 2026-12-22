@@ -113,7 +113,9 @@ services:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
       TZ: ${TIMEZONE}
-      # which commands run is in qbit-manage.yml; this is just the cadence
+      # commands live here, not in qbit-manage.yml, or QBT_DRY_RUN is ignored
+      QBT_TAG_NOHARDLINKS: true
+      QBT_SHARE_LIMITS: true
       QBT_SCHEDULE: ${REAP_INTERVAL_MINUTES:-60}
       QBT_STARTUP_DELAY: 120
       QBT_WEB_SERVER: false

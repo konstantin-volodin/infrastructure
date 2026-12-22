@@ -8,14 +8,8 @@
 # Nothing here removes a torrent on a timer. Removal is gated on that missing
 # hardlink, which only happens when you delete something in a UI.
 
-commands:
-  tag_nohardlinks: true
-  share_limits: true
-  cat_update: false
-  tag_update: false
-  rem_orphaned: false
-  rem_unregistered: false
-  recheck: false
+# No `commands:` block here: with one, qbit-manage ignores QBT_DRY_RUN and
+# deletes for real. The commands are set in docker-compose.yml.
 
 qbt:
   # This container shares gluetun's network namespace with qBittorrent, so the

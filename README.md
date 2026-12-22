@@ -176,12 +176,14 @@ unlimited.
 
 ```bash
 just logs qbit-manage   # what it did on its last pass
-just reap -dr           # run now, report only, remove nothing
-just reap               # run now, for real
+just reap-preview       # run now, report only, remove nothing
+just reap               # run now, for real, even while disarmed
 ```
 
 It ships disarmed: `REAP_DRY_RUN=true` in `.env` means it reports and touches
 nothing. Watch a cycle, then set it to `false`.
+
+qbit-manage logs `Deleted` in a dry run too; the file is still there.
 
 The upshot: delete from whichever UI you like, and the space comes back.
 
