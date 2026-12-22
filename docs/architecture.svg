@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1240" role="img" aria-labelledby="t">
-  <title id="t">The services on void, top to bottom. Devices connect through Tailscale to Pi-hole, Caddy and Authelia, which open the home and library apps. The library apps use the media folder, which the download apps fill, with torrents going through a VPN.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1438" role="img" aria-labelledby="t">
+  <title id="t">The services on void, top to bottom. Devices connect through Tailscale to Caddy, Authelia and Pi-hole, then Homepage links to the home and library apps. The library apps use the media folder, which the download apps fill from behind a VPN.</title>
   <style>
     svg { --bg: #ffffff; --ink: #1f2328; --soft: #59636e; --line: #8b949e; --net: #1f6feb; --lib: #8b3ff0; --home: #d9540b; --down: #0a8a64; --disk: #4b5563; }
     @media (prefers-color-scheme: dark) { svg { --bg: #0d1117; --ink: #f0f3f6; --soft: #a5afba; --line: #768390; --net: #4c9aff; --lib: #b07cff; --home: #ff8a3d; --down: #2fd09b; --disk: #adbac7; } }
@@ -15,32 +15,35 @@
     .disk { fill: var(--disk); stroke: var(--disk); } .name-disk { fill: var(--disk); }
   </style>
   <defs><marker id="arrow" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="wire" d="M5 1L12 7L5 13"/></marker></defs>
-  <rect width="1200" height="1240" rx="28" style="fill:var(--bg)"/>
+  <rect width="1200" height="1438" rx="28" style="fill:var(--bg)"/>
   <text x="58" y="122" style="font-size:80px;font-weight:700;letter-spacing:-3px">void</text>
   <rect class="card disk" x="606" y="60" width="248" height="88" rx="20"/><text class="mid" x="730" y="100">Your devices</text><text class="note mid" x="730" y="126">phone, laptop</text>
   <path class="wire" d="M730 162V244" marker-end="url(#arrow)"/><text class="note" x="752" y="209">through Tailscale</text>
   <text class="name-net" x="60" y="297">Way in</text><text class="note" x="60" y="324">one login for everything</text>
-  <rect class="card net" x="320" y="258" width="248" height="88" rx="20"/><text class="mid" x="444" y="298">Pi-hole</text><text class="note mid" x="444" y="324">finds void</text>
-  <rect class="card net" x="606" y="258" width="248" height="88" rx="20"/><text class="mid" x="730" y="298">Caddy</text><text class="note mid" x="730" y="324">front door</text>
-  <rect class="card net" x="892" y="258" width="248" height="88" rx="20"/><text class="mid" x="1016" y="298">Authelia</text><text class="note mid" x="1016" y="324">checks who you are</text>
-  <path class="wire" d="M730 360V442" marker-end="url(#arrow)"/><text class="note" x="752" y="407">opens every app</text>
-  <text class="name-home" x="60" y="495">Home</text><text class="note" x="60" y="522">everyday apps</text>
-  <rect class="card home" x="320" y="456" width="248" height="88" rx="20"/><text class="mid" x="444" y="496">Homepage</text><text class="note mid" x="444" y="522">dashboard</text>
-  <rect class="card home" x="606" y="456" width="248" height="88" rx="20"/><text class="mid" x="730" y="496">Mealie</text><text class="note mid" x="730" y="522">recipes</text>
-  <rect class="card home" x="892" y="456" width="248" height="88" rx="20"/><text class="mid" x="1016" y="496">Actual</text><text class="note mid" x="1016" y="522">budget</text>
-  <text class="name-lib" x="60" y="621">Library</text><text class="note" x="60" y="648">photos, video, books</text>
-  <rect class="card lib" x="320" y="582" width="248" height="88" rx="20"/><text class="mid" x="444" y="622">Immich</text><text class="note mid" x="444" y="648">photos</text>
-  <rect class="card lib" x="606" y="582" width="248" height="88" rx="20"/><text class="mid" x="730" y="622">Jellyfin</text><text class="note mid" x="730" y="648">shows and movies</text>
-  <rect class="card lib" x="892" y="582" width="248" height="88" rx="20"/><text class="mid" x="1016" y="622">Kavita</text><text class="note mid" x="1016" y="648">books</text>
-  <path class="wire" d="M730 684V766" marker-end="url(#arrow)" marker-start="url(#arrow)"/><text class="note" x="752" y="731">your files</text>
-  <text class="name-disk" x="60" y="819">Storage</text><text class="note" x="60" y="846">one disk</text>
-  <rect class="card disk" x="320" y="780" width="820" height="88" rx="20"/><text class="mid" x="730" y="820">Media folder</text><text class="note mid" x="730" y="846">photos, shows, movies and books</text>
-  <path class="wire" d="M730 964V882" marker-end="url(#arrow)"/><text class="note" x="752" y="929">finished downloads</text>
-  <text class="name-down" x="60" y="1017">Downloads</text><text class="note" x="60" y="1044">torrents use the VPN</text>
-  <rect class="card down" x="320" y="978" width="248" height="88" rx="20"/><text class="mid" x="444" y="1018">Sonarr</text><text class="note mid" x="444" y="1044">shows</text>
-  <rect class="card down" x="606" y="978" width="248" height="88" rx="20"/><text class="mid" x="730" y="1018">Radarr</text><text class="note mid" x="730" y="1044">movies</text>
-  <rect class="card down" x="892" y="978" width="248" height="88" rx="20"/><text class="mid" x="1016" y="1018">Shelfmark</text><text class="note mid" x="1016" y="1044">books</text>
-  <rect class="card down" x="320" y="1104" width="248" height="88" rx="20"/><text class="mid" x="444" y="1144">Prowlarr</text><text class="note mid" x="444" y="1170">searches</text>
-  <rect class="card down" x="606" y="1104" width="248" height="88" rx="20"/><text class="mid" x="730" y="1144">qBittorrent</text><text class="note mid" x="730" y="1170">torrents</text>
-  <rect class="card down" x="892" y="1104" width="248" height="88" rx="20"/><text class="mid" x="1016" y="1144">HolyArrs</text><text class="note mid" x="1016" y="1170">on trial</text>
+  <rect class="card net" x="320" y="258" width="248" height="88" rx="20"/><text class="mid" x="444" y="298">Caddy</text><text class="note mid" x="444" y="324">front door</text>
+  <rect class="card net" x="606" y="258" width="248" height="88" rx="20"/><text class="mid" x="730" y="298">Authelia</text><text class="note mid" x="730" y="324">checks who you are</text>
+  <rect class="card net" x="892" y="258" width="248" height="88" rx="20"/><text class="mid" x="1016" y="298">Pi-hole</text><text class="note mid" x="1016" y="324">finds void</text>
+  <path class="wire" d="M730 360V442" marker-end="url(#arrow)"/><text class="note" x="752" y="407">signed in</text>
+  <text class="name-home" x="60" y="495">Start page</text><text class="note" x="60" y="522">every app in one place</text>
+  <rect class="card home" x="606" y="456" width="248" height="88" rx="20"/><text class="mid" x="730" y="496">Homepage</text><text class="note mid" x="730" y="522">dashboard</text>
+  <path class="wire" d="M730 558V640" marker-end="url(#arrow)"/><text class="note" x="752" y="605">pick an app</text>
+  <text class="name-home" x="60" y="693">Home</text><text class="note" x="60" y="720">everyday apps</text>
+  <rect class="card home" x="320" y="654" width="248" height="88" rx="20"/><text class="mid" x="444" y="694">Mealie</text><text class="note mid" x="444" y="720">recipes</text>
+  <rect class="card home" x="606" y="654" width="248" height="88" rx="20"/><text class="mid" x="730" y="694">Actual</text><text class="note mid" x="730" y="720">budget</text>
+  <rect class="card home" x="892" y="654" width="248" height="88" rx="20"/><text class="mid" x="1016" y="694">Montreal Pulse</text><text class="note mid" x="1016" y="720">stock trades</text>
+  <text class="name-lib" x="60" y="819">Library</text><text class="note" x="60" y="846">photos, video, books</text>
+  <rect class="card lib" x="320" y="780" width="248" height="88" rx="20"/><text class="mid" x="444" y="820">Immich</text><text class="note mid" x="444" y="846">photos</text>
+  <rect class="card lib" x="606" y="780" width="248" height="88" rx="20"/><text class="mid" x="730" y="820">Jellyfin</text><text class="note mid" x="730" y="846">shows and movies</text>
+  <rect class="card lib" x="892" y="780" width="248" height="88" rx="20"/><text class="mid" x="1016" y="820">Kavita</text><text class="note mid" x="1016" y="846">books</text>
+  <path class="wire" d="M730 882V964" marker-end="url(#arrow)" marker-start="url(#arrow)"/><text class="note" x="752" y="929">your files</text>
+  <text class="name-disk" x="60" y="1017">Storage</text><text class="note" x="60" y="1044">one disk now, a NAS later</text>
+  <rect class="card disk" x="320" y="978" width="820" height="88" rx="20"/><text class="mid" x="730" y="1018">Media folder</text><text class="note mid" x="730" y="1044">photos, shows, movies and books</text>
+  <path class="wire" d="M730 1162V1080" marker-end="url(#arrow)"/><text class="note" x="752" y="1127">finished downloads</text>
+  <text class="name-down" x="60" y="1215">Downloads</text><text class="note" x="60" y="1242">all behind the VPN</text>
+  <rect class="card down" x="320" y="1176" width="248" height="88" rx="20"/><text class="mid" x="444" y="1216">Sonarr</text><text class="note mid" x="444" y="1242">shows</text>
+  <rect class="card down" x="606" y="1176" width="248" height="88" rx="20"/><text class="mid" x="730" y="1216">Radarr</text><text class="note mid" x="730" y="1242">movies</text>
+  <rect class="card down" x="892" y="1176" width="248" height="88" rx="20"/><text class="mid" x="1016" y="1216">Shelfmark</text><text class="note mid" x="1016" y="1242">books</text>
+  <rect class="card down" x="320" y="1302" width="248" height="88" rx="20"/><text class="mid" x="444" y="1342">Prowlarr</text><text class="note mid" x="444" y="1368">searches</text>
+  <rect class="card down" x="606" y="1302" width="248" height="88" rx="20"/><text class="mid" x="730" y="1342">qBittorrent</text><text class="note mid" x="730" y="1368">torrents</text>
+  <rect class="card down" x="892" y="1302" width="248" height="88" rx="20"/><text class="mid" x="1016" y="1342">HolyArrs</text><text class="note mid" x="1016" y="1368">on trial</text>
 </svg>
