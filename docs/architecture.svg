@@ -1,93 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 1450" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 1240 1212" role="img" aria-labelledby="t">
   <title id="t">How the services on void connect. Devices reach Caddy over Tailscale, Caddy checks logins with Authelia and opens every app, download apps send torrents to qBittorrent behind a VPN, and the media folder feeds Immich, Jellyfin, and Kavita.</title>
   <style>
-    svg { --bg: #ffffff; --panel: #f4f5f7; --card: #ffffff; --ink: #1f2328; --soft: #59636e; --line: #8b949e; --net: #1f6feb; --lib: #8b3ff0; --home: #e8590c; --down: #0ca678; --disk: #444c56; }
-    @media (prefers-color-scheme: dark) { svg { --bg: #0d1117; --panel: #161b22; --card: #0d1117; --ink: #f0f3f6; --soft: #a5afba; --line: #768390; --net: #4c9aff; --lib: #b07cff; --home: #ff8a3d; --down: #2fd09b; --disk: #adbac7; } }
-    text { font: 600 21px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
-    .note { font-size: 17px; font-weight: 400; fill: var(--soft); }
-    .panel { fill: var(--panel); }
-    .card { fill: var(--card); stroke-width: 3; }
-    .icon { fill: none; stroke: var(--card); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .wire { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
-    .net { stroke: var(--net); } .fill-net { fill: var(--net); }
-    .lib { stroke: var(--lib); } .fill-lib { fill: var(--lib); }
-    .home { stroke: var(--home); } .fill-home { fill: var(--home); }
-    .down { stroke: var(--down); } .fill-down { fill: var(--down); }
-    .disk { stroke: var(--disk); } .fill-disk { fill: var(--disk); }
+    svg { --bg: #ffffff; --panel: #f6f7f9; --edge: #dfe3e8; --card: #ffffff; --ink: #1f2328; --soft: #59636e; --line: #8b949e; --net: #1f6feb; --lib: #8b3ff0; --home: #e8590c; --down: #0a9a70; --disk: #4b5563; }
+    @media (prefers-color-scheme: dark) { svg { --bg: #0d1117; --panel: #141a22; --edge: #2b333d; --card: #0d1117; --ink: #f0f3f6; --soft: #a5afba; --line: #768390; --net: #4c9aff; --lib: #b07cff; --home: #ff8a3d; --down: #2fd09b; --disk: #adbac7; } }
+    text { font: 600 24px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .note { font-size: 18px; font-weight: 400; fill: var(--soft); }
+    .label { stroke: var(--bg); stroke-width: 10; stroke-linejoin: round; paint-order: stroke; text-anchor: middle; } .mid { text-anchor: middle; }
+    .label.in { stroke: var(--panel); }
+    .panel { fill: var(--panel); stroke: var(--edge); stroke-width: 1.5; }
+    .base { fill: var(--card); }
+    .card { stroke-width: 2.5; fill-opacity: .09; }
+    .wire { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .net { fill: var(--net); stroke: var(--net); } .fill-net { fill: var(--net); }
+    .lib { fill: var(--lib); stroke: var(--lib); } .fill-lib { fill: var(--lib); }
+    .home { fill: var(--home); stroke: var(--home); } .fill-home { fill: var(--home); }
+    .down { fill: var(--down); stroke: var(--down); } .fill-down { fill: var(--down); }
+    .disk { fill: var(--disk); stroke: var(--disk); } .fill-disk { fill: var(--disk); }
   </style>
-  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--line)"/></marker></defs>
-  <rect width="1150" height="1450" rx="28" style="fill:var(--bg)"/>
-  <text x="60" y="112" style="font-size:72px;font-weight:300">void</text>
-  <text x="62" y="150" class="note" style="font-size:20px">how it all connects</text>
-  <rect class="panel" x="40" y="470" width="1060" height="212" rx="24"/><text x="60" y="503">Apps with their own sign-in</text>
-  <rect class="panel" x="40" y="980" width="1060" height="430" rx="24"/><text x="1080" y="1014" text-anchor="end">Behind the VPN</text>
-  <rect class="fill-net" x="62" y="194" width="12" height="12" rx="3"/><text class="note" x="82" y="206">Network</text>
-  <rect class="fill-lib" x="172" y="194" width="12" height="12" rx="3"/><text class="note" x="192" y="206">Library</text>
-  <rect class="fill-home" x="274" y="194" width="12" height="12" rx="3"/><text class="note" x="294" y="206">Home</text>
-  <rect class="fill-down" x="362" y="194" width="12" height="12" rx="3"/><text class="note" x="382" y="206">Downloads</text>
-  <path class="wire" d="M570 170V258" marker-end="url(#arrow)"/>
-  <text class="note" x="584" y="221" text-anchor="start">through Tailscale</text>
-  <path class="wire" d="M640 105H938" marker-end="url(#arrow)"/>
-  <text class="note" x="790" y="92" text-anchor="middle">where is voxlab.home?</text>
-  <path class="wire" d="M500 325H422" marker-end="url(#arrow)"/>
-  <text class="note" x="460" y="312" text-anchor="middle">login?</text>
-  <path class="wire" d="M640 325H938" marker-end="url(#arrow)"/>
-  <path class="wire" d="M570 390V468" marker-end="url(#arrow)"/>
-  <text class="note" x="584" y="436" text-anchor="start">opens every app</text>
-  <path class="wire" d="M350 470V392" marker-end="url(#arrow)"/>
-  <text class="note" x="364" y="436" text-anchor="start">sign in</text>
-  <path class="wire" d="M570 768V652" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
-  <path class="wire" d="M790 770V652" marker-end="url(#arrow)"/>
-  <path class="wire" d="M1010 770V652" marker-end="url(#arrow)"/>
-  <path class="wire" d="M200 835H278" marker-end="url(#arrow)"/>
-  <path class="wire" d="M130 900V1028" marker-end="url(#arrow)"/>
-  <text class="note" x="144" y="952" text-anchor="start">searches</text>
-  <path class="wire" d="M460 1030V902" marker-end="url(#arrow)"/>
-  <text class="note" x="474" y="952" text-anchor="start">finished files</text>
-  <path class="wire" d="M790 1030V902" marker-end="url(#arrow)"/>
-  <path class="wire" d="M200 1095H278" marker-end="url(#arrow)"/>
-  <text class="note" x="240" y="1082" text-anchor="middle">indexers</text>
-  <path class="wire" d="M60 835H20V1315H278" marker-end="url(#arrow)"/>
-  <text class="note" x="150" y="1302" text-anchor="middle">torrents</text>
-  <path class="wire" d="M350 1160V1248" marker-end="url(#arrow)"/>
-  <path class="wire" d="M790 1160V1205H390V1248" marker-end="url(#arrow)"/>
-  <path class="wire" d="M500 1315H422" marker-end="url(#arrow)"/>
-  <text class="note" x="460" y="1302" text-anchor="middle">cleans</text>
-  <rect class="card disk" x="500" y="40" width="140" height="130" rx="20"/><text x="516" y="128">Devices</text><text class="note" x="516" y="152">phone, laptop</text>
-  <rect class="fill-disk" x="516" y="56" width="42" height="42" rx="11"/><path class="icon" transform="translate(525 65)" d="M3 5h13v9H3zM1 18h12M17 9h5v11h-5z"/>
-  <rect class="card net" x="940" y="40" width="140" height="130" rx="20"/><text x="956" y="128">Pi-hole</text><text class="note" x="956" y="152">DNS</text>
-  <rect class="fill-net" x="956" y="56" width="42" height="42" rx="11"/><path class="icon" transform="translate(965 65)" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/>
-  <rect class="card net" x="280" y="260" width="140" height="130" rx="20"/><text x="296" y="348">Authelia</text><text class="note" x="296" y="372">one login</text>
-  <rect class="fill-net" x="296" y="276" width="42" height="42" rx="11"/><path class="icon" transform="translate(305 285)" d="M8 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 12h10M18 12v4M22 12v3"/>
-  <rect class="card net" x="500" y="260" width="140" height="130" rx="20"/><text x="516" y="348">Caddy</text><text class="note" x="516" y="372">front door</text>
-  <rect class="fill-net" x="516" y="276" width="42" height="42" rx="11"/><path class="icon" transform="translate(525 285)" d="M5 21V3h12v18M2 21h20M13 12v1"/>
-  <rect class="card home" x="940" y="260" width="140" height="130" rx="20"/><text x="956" y="348">Homepage</text><text class="note" x="956" y="372">dashboard</text>
-  <rect class="fill-home" x="956" y="276" width="42" height="42" rx="11"/><path class="icon" transform="translate(965 285)" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
-  <rect class="card home" x="60" y="520" width="140" height="130" rx="20"/><text x="76" y="608">Mealie</text><text class="note" x="76" y="632">recipes</text>
-  <rect class="fill-home" x="76" y="536" width="42" height="42" rx="11"/><path class="icon" transform="translate(85 545)" d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM1 10h22M9 3v3M15 3v3"/>
-  <rect class="card home" x="280" y="520" width="140" height="130" rx="20"/><text x="296" y="608">Actual</text><text class="note" x="296" y="632">budget</text>
-  <rect class="fill-home" x="296" y="536" width="42" height="42" rx="11"/><path class="icon" transform="translate(305 545)" d="M3 6h18v13H3zM3 10h18M15 15h3"/>
-  <rect class="card lib" x="500" y="520" width="140" height="130" rx="20"/><text x="516" y="608">Immich</text><text class="note" x="516" y="632">photos</text>
-  <rect class="fill-lib" x="516" y="536" width="42" height="42" rx="11"/><path class="icon" transform="translate(525 545)" d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 8v1"/>
-  <rect class="card lib" x="720" y="520" width="140" height="130" rx="20"/><text x="736" y="608">Jellyfin</text><text class="note" x="736" y="632">video</text>
-  <rect class="fill-lib" x="736" y="536" width="42" height="42" rx="11"/><path class="icon" transform="translate(745 545)" d="M3 4h18v16H3zM10 8l6 4-6 4z"/>
-  <rect class="card lib" x="940" y="520" width="140" height="130" rx="20"/><text x="956" y="608">Kavita</text><text class="note" x="956" y="632">reading</text>
-  <rect class="fill-lib" x="956" y="536" width="42" height="42" rx="11"/><path class="icon" transform="translate(965 545)" d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>
-  <rect class="card down" x="60" y="770" width="140" height="130" rx="20"/><text x="76" y="858">Shelfmark</text><text class="note" x="76" y="882">finds books</text>
-  <rect class="fill-down" x="76" y="786" width="42" height="42" rx="11"/><path class="icon" transform="translate(85 795)" d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6"/>
-  <rect class="card down" x="60" y="1030" width="140" height="130" rx="20"/><text x="76" y="1118">Prowlarr</text><text class="note" x="76" y="1142">indexers</text>
-  <rect class="fill-down" x="76" y="1046" width="42" height="42" rx="11"/><path class="icon" transform="translate(85 1055)" d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/>
-  <rect class="card down" x="720" y="1030" width="140" height="130" rx="20"/><text x="736" y="1118">HolyArrs</text><text class="note" x="736" y="1142">on trial</text>
-  <rect class="fill-down" x="736" y="1046" width="42" height="42" rx="11"/><path class="icon" transform="translate(745 1055)" d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/>
-  <rect class="card down" x="280" y="1250" width="140" height="130" rx="20"/><text x="296" y="1338">qBittorrent</text><text class="note" x="296" y="1362">downloads</text>
-  <rect class="fill-down" x="296" y="1266" width="42" height="42" rx="11"/><path class="icon" transform="translate(305 1275)" d="M12 3v13M6 11l6 6 6-6M3 21h18"/>
-  <rect class="card down" x="500" y="1250" width="140" height="130" rx="20"/><text x="516" y="1338">Cleanup</text><text class="note" x="516" y="1362">qbit-manage</text>
-  <rect class="fill-down" x="516" y="1266" width="42" height="42" rx="11"/><path class="icon" transform="translate(525 1275)" d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>
-  <rect class="card net" x="940" y="1250" width="140" height="130" rx="20"/><text x="956" y="1338">Gluetun</text><text class="note" x="956" y="1362">only way out</text>
-  <rect class="fill-net" x="956" y="1266" width="42" height="42" rx="11"/><path class="icon" transform="translate(965 1275)" d="M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5z"/>
-  <rect class="card down" x="280" y="1030" width="360" height="130" rx="20"/><text x="296" y="1118">Sonarr and Radarr</text><text class="note" x="296" y="1142">shows and movies</text>
-  <rect class="fill-down" x="296" y="1046" width="42" height="42" rx="11"/><path class="icon" transform="translate(305 1055)" d="M2 7h20v13H2zM7 2l5 5 5-5"/>
-  <rect class="fill-down" x="346" y="1046" width="42" height="42" rx="11"/><path class="icon" transform="translate(355 1055)" d="M3 4h18v16H3zM8 4v16M16 4v16M3 12h18"/>
-  <rect class="card disk" x="280" y="770" width="800" height="130" rx="20"/><text x="296" y="858">Media folder</text><text class="note" x="296" y="882">photos, shows, movies and books on one disk</text>
-  <rect class="fill-disk" x="296" y="786" width="42" height="42" rx="11"/><path class="icon" transform="translate(305 795)" d="M2 5h7l2 3h11v12H2z"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="wire" d="M4 1L10 6L4 11"/></marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.5" style="fill:var(--line)"/></marker>
+  </defs>
+  <rect x="-20" width="1240" height="1212" rx="28" style="fill:var(--bg)"/>
+  <text x="60" y="112" style="font-size:76px;font-weight:700;letter-spacing:-3px">void</text>
+  <text x="62" y="146" class="note" style="font-size:20px">how it all connects</text>
+  <rect class="panel" x="36" y="424" width="1128" height="142" rx="28"/>
+  <rect class="panel" x="36" y="830" width="1128" height="340" rx="28" style="stroke:var(--net);stroke-width:2"/>
+  <circle class="fill-net" cx="68" cy="184" r="6"/><text class="note" x="82" y="190">Network</text>
+  <circle class="fill-lib" cx="178" cy="184" r="6"/><text class="note" x="192" y="190">Library</text>
+  <circle class="fill-home" cx="277" cy="184" r="6"/><text class="note" x="291" y="190">Home</text>
+  <circle class="fill-down" cx="369" cy="184" r="6"/><text class="note" x="383" y="190">Downloads</text>
+  <rect class="base" x="502" y="56" width="196" height="84" rx="22"/><rect class="card disk" x="502" y="56" width="196" height="84" rx="22"/>
+  <text class="mid" x="600" y="94">Devices</text><text class="note mid" x="600" y="119">phone, laptop</text>
+  <rect class="base" x="942" y="56" width="196" height="84" rx="22"/><rect class="card net" x="942" y="56" width="196" height="84" rx="22"/>
+  <text class="mid" x="1040" y="94">Pi-hole</text><text class="note mid" x="1040" y="119">DNS</text>
+  <rect class="base" x="62" y="240" width="196" height="84" rx="22"/><rect class="card net" x="62" y="240" width="196" height="84" rx="22"/>
+  <text class="mid" x="160" y="278">Authelia</text><text class="note mid" x="160" y="303">one login</text>
+  <rect class="base" x="502" y="240" width="196" height="84" rx="22"/><rect class="card net" x="502" y="240" width="196" height="84" rx="22"/>
+  <text class="mid" x="600" y="278">Caddy</text><text class="note mid" x="600" y="303">front door</text>
+  <rect class="base" x="942" y="240" width="196" height="84" rx="22"/><rect class="card home" x="942" y="240" width="196" height="84" rx="22"/>
+  <text class="mid" x="1040" y="278">Homepage</text><text class="note mid" x="1040" y="303">dashboard</text>
+  <rect class="base" x="62" y="456" width="196" height="84" rx="22"/><rect class="card home" x="62" y="456" width="196" height="84" rx="22"/>
+  <text class="mid" x="160" y="494">Mealie</text><text class="note mid" x="160" y="519">recipes</text>
+  <rect class="base" x="282" y="456" width="196" height="84" rx="22"/><rect class="card home" x="282" y="456" width="196" height="84" rx="22"/>
+  <text class="mid" x="380" y="494">Actual</text><text class="note mid" x="380" y="519">budget</text>
+  <rect class="base" x="502" y="456" width="196" height="84" rx="22"/><rect class="card lib" x="502" y="456" width="196" height="84" rx="22"/>
+  <text class="mid" x="600" y="494">Immich</text><text class="note mid" x="600" y="519">photos</text>
+  <rect class="base" x="722" y="456" width="196" height="84" rx="22"/><rect class="card lib" x="722" y="456" width="196" height="84" rx="22"/>
+  <text class="mid" x="820" y="494">Jellyfin</text><text class="note mid" x="820" y="519">video</text>
+  <rect class="base" x="942" y="456" width="196" height="84" rx="22"/><rect class="card lib" x="942" y="456" width="196" height="84" rx="22"/>
+  <text class="mid" x="1040" y="494">Kavita</text><text class="note mid" x="1040" y="519">reading</text>
+  <rect class="base" x="62" y="650" width="196" height="84" rx="22"/><rect class="card down" x="62" y="650" width="196" height="84" rx="22"/>
+  <text class="mid" x="160" y="688">Shelfmark</text><text class="note mid" x="160" y="713">finds books</text>
+  <rect class="base" x="62" y="870" width="196" height="84" rx="22"/><rect class="card down" x="62" y="870" width="196" height="84" rx="22"/>
+  <text class="mid" x="160" y="908">Prowlarr</text><text class="note mid" x="160" y="933">indexers</text>
+  <rect class="base" x="942" y="870" width="196" height="84" rx="22"/><rect class="card down" x="942" y="870" width="196" height="84" rx="22"/>
+  <text class="mid" x="1040" y="908">HolyArrs</text><text class="note mid" x="1040" y="933">on trial</text>
+  <rect class="base" x="502" y="1060" width="196" height="84" rx="22"/><rect class="card down" x="502" y="1060" width="196" height="84" rx="22"/>
+  <text class="mid" x="600" y="1098">qBittorrent</text><text class="note mid" x="600" y="1123">downloads</text>
+  <rect class="base" x="942" y="1060" width="196" height="84" rx="22"/><rect class="card down" x="942" y="1060" width="196" height="84" rx="22"/>
+  <text class="mid" x="1040" y="1098">Cleanup</text><text class="note mid" x="1040" y="1123">qbit-manage</text>
+  <rect class="base" x="330" y="870" width="368" height="84" rx="22"/><rect class="card down" x="330" y="870" width="368" height="84" rx="22"/>
+  <text class="mid" x="422" y="908">Sonarr</text><text class="note mid" x="422" y="933">shows</text>
+  <text class="mid" x="606" y="908">Radarr</text><text class="note mid" x="606" y="933">movies</text>
+  <path class="down" d="M514 890V934" opacity=".4" stroke-width="2"/>
+  <rect class="base" x="302" y="650" width="836" height="84" rx="22"/><rect class="card disk" x="302" y="650" width="836" height="84" rx="22"/>
+  <text class="mid" x="400" y="688">Media folder</text><text class="note mid" x="400" y="713">on one disk</text>
+  <rect x="558" y="675" width="84" height="34" rx="17" style="fill:var(--card);stroke:var(--edge)"/><text class="note" x="600" y="698" text-anchor="middle">photos</text>
+  <rect x="747" y="675" width="146" height="34" rx="17" style="fill:var(--card);stroke:var(--edge)"/><text class="note" x="820" y="698" text-anchor="middle">shows, movies</text>
+  <rect x="1001" y="675" width="78" height="34" rx="17" style="fill:var(--card);stroke:var(--edge)"/><text class="note" x="1040" y="698" text-anchor="middle">books</text>
+  <rect x="246" y="406" width="268" height="36" rx="18" style="fill:var(--card);stroke:var(--edge);stroke-width:1.5"/><text x="380" y="430" text-anchor="middle" style="font-size:18px">Apps with their own sign-in</text>
+  <rect class="fill-net" x="640" y="811" width="280" height="38" rx="19"/><text class="mid" x="780" y="836" style="font-size:18px;fill:var(--card)">Behind the VPN, via Gluetun</text>
+  <path class="wire" d="M600 140L600 236" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label " x="600" y="192">through Tailscale</text>
+  <path class="wire" d="M698 98L938 98" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label " x="816" y="104">where is voxlab.home?</text>
+  <path class="wire" d="M502 282L262 282" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label " x="384" y="288">logged in?</text>
+  <path class="wire" d="M698 282L938 282" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <path class="wire" d="M600 324L600 420" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label " x="600" y="376">opens every app</text>
+  <path class="wire" d="M160 424L160 328" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label " x="160" y="382">sign in</text>
+  <path class="wire" d="M600 646L600 544" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M820 650L820 544" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <path class="wire" d="M1040 650L1040 544" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <path class="wire" d="M258 692L298 692" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <path class="wire" d="M160 734L160 866" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label " x="160" y="786">searches</text>
+  <path class="wire" d="M514 870L514 738" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label " x="514" y="786">finished files</text>
+  <path class="wire" d="M1040 870L1040 738" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <path class="wire" d="M258 912L326 912" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <path class="wire" d="M62 692L24 692Q8 692 8 708L8 1086Q8 1102 24 1102L498 1102" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label in" x="270" y="1108">torrents</text>
+  <path class="wire" d="M570 954L570 1056" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label in" x="570" y="1010">torrents</text>
+  <path class="wire" d="M1040 954L1040 991Q1040 1007 1024 1007L666 1007Q650 1007 650 1023L650 1056" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <path class="wire" d="M942 1102L702 1102" marker-end="url(#arrow)" marker-start="url(#dot)"/>
+  <text class="note label in" x="824" y="1108">cleans up</text>
 </svg>
