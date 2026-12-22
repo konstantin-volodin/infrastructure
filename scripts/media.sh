@@ -64,12 +64,12 @@ configure_arr() {
     local base="http://localhost:${port}/api/v3"
 
     local dc_url="${base}/downloadclient"
-    local dc_marker='"name":"qBittorrent"'
+    local dc_marker='"name": *"qBittorrent"'
     local dc_body="${DC_BODY_TEMPLATE//__CAT__/$cat}"
     local dc_desc="qBittorrent download client (category '${cat}')"
 
     local rf_url="${base}/rootfolder"
-    local rf_marker="\"path\":\"${root}\""
+    local rf_marker="\"path\": *\"${root}\""
     local rf_body="{\"path\":\"${root}\"}"
     local rf_desc="root folder ${root}"
 
@@ -127,7 +127,7 @@ configure_prowlarr() {
         body="${body//__API_KEY__/$key}"
         body="${body//__CATEGORIES__/$cats}"
 
-        if   grep -q "\"name\":\"$name\"" <<< "$apps"
+        if   grep -q "\"name\": *\"$name\"" <<< "$apps"
         then ok   "Prowlarr: $name already linked."
         elif gcurl -H "X-Api-Key: $pkey" -H "Content-Type: application/json" \
                 -X POST "$apps_url" -d "$body" >/dev/null 2>&1
