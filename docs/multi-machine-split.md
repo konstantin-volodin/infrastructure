@@ -1,5 +1,8 @@
 # Plan: Split infrastructure across void and abyss
 
+> Written before the scripts moved to the justfile and `scripts/lib.sh`: the
+> decisions stand, but the file names below need mapping before starting.
+
 ## Context
 
 Currently all services run on a single machine (void). The goal is to split services across two machines so void handles core/security (Caddy, Authelia, Pi-hole, Homepage) and abyss handles apps/media (Immich, Mealie, and future media stack). Both machines are on Tailscale. Caddy stays on void only and reverse proxies to abyss via Tailscale IP.

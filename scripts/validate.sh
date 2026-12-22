@@ -58,8 +58,16 @@ if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; 
         warn "docker compose config failed"
         failures=$((failures+1))
     fi
+
+    info "validating Caddyfile..."
+    if docker run --rm -e DOMAIN=voxlab.home \
+            -v "$ROOT_DIR/services/caddy/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:latest caddy adapt --config /etc/caddy/Caddyfile >/dev/null
+    then ok   "Caddyfile valid"
+    else warn "Caddyfile invalid"; failures=$((failures+1))
+    fi
 else
-    warn "docker compose not available — skipping compose validation"
+    warn "docker compose not available — skipping compose and Caddyfile validation"
 fi
 
 

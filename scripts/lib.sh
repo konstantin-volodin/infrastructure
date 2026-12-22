@@ -52,3 +52,16 @@ load_env_exports() {
     source "$ENV_FILE"
     set +a
 }
+
+
+## ===== storage =====
+
+# Dirs the PUID/PGID containers write into. Anything absent is deliberate:
+# postgres owns its data as 999; authelia, caddy and pi-hole run as root.
+user_dirs() {
+    printf '%s\n' \
+        "$CONFIG_DIR"/{qbittorrent,qbit-manage,prowlarr,sonarr,radarr} \
+        "$CONFIG_DIR"/{jellyfin,shelfmark,kavita,mealie,budget} \
+        "$MEDIA_DIR"/{downloads,tv,movies,books,comics,photos} \
+        "$CACHE_DIR"/jellyfin
+}

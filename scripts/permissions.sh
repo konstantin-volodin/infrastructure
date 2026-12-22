@@ -8,22 +8,6 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 
-# Anything absent here is deliberate — postgres owns its data as 999, and
-# authelia, caddy and pi-hole run as root.
-owned_paths() {
-    local name
-    for name in qbittorrent qbit-manage prowlarr sonarr radarr jellyfin \
-                shelfmark kavita mealie budget; do
-        printf '%s\n' "${CONFIG_DIR}/${name}"
-    done
-
-    for name in downloads tv movies books comics photos; do
-        printf '%s\n' "${MEDIA_DIR}/${name}"
-    done
-
-    printf '%s\n' "${CACHE_DIR}/jellyfin"
-}
-
 repair() {
     local target="$1"
     [ -d "$target" ] || return 0
@@ -49,7 +33,7 @@ main() {
     local path
     while IFS= read -r path; do
         repair "$path"
-    done < <(owned_paths)
+    done < <(user_dirs)
 
     ok "permissions repaired. deletes from the app UIs should land now."
 }

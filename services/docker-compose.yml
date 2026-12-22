@@ -1,7 +1,4 @@
-# Usage
-#   Start:          docker compose up
-#   Stop:           docker compose down
-#   Destroy:        docker compose down -v
+# Run through the justfile: it passes --env-file, which every stack below needs.
 
 networks:
   proxy:
@@ -11,34 +8,16 @@ networks:
     name: immich
 
 include:
-  # APPS
-  - path: immich/docker-compose.yml
-    env_file: ../.env
-  - path: mealie/docker-compose.yml
-    env_file: ../.env
-  - path: media-automation/docker-compose.yml
-    env_file: ../.env
-  - path: books/docker-compose.yml
-    env_file: ../.env
-  - path: jellyfin/docker-compose.yml
-    env_file: ../.env
-  - path: budget/docker-compose.yml
-    env_file: ../.env
+  # apps
+  - immich/docker-compose.yml
+  - mealie/docker-compose.yml
+  - media-automation/docker-compose.yml
+  - books/docker-compose.yml
+  - jellyfin/docker-compose.yml
+  - budget/docker-compose.yml
 
-  # CORE
-  - path: caddy/docker-compose.yml
-    env_file: ../.env
-  - path: pihole/docker-compose.yml
-    env_file: ../.env
-  - path: homepage/docker-compose.yml
-    env_file: ../.env
-
-  # SECURITY
-  - path: authelia/docker-compose.yml
-    env_file: ../.env
-  # - path: crowdsec/docker-compose.yml # IP Banning + Traffic Monitoring
-
-  # # MAINTENANCE
-  # - diun/docker-compose.yml # Docker Image Update Notifier
-  # - portainer/docker-compose.yml # Container management
-  # - watchtower/docker-compose.yml # Container auto-updator
+  # core
+  - caddy/docker-compose.yml
+  - pihole/docker-compose.yml
+  - homepage/docker-compose.yml
+  - authelia/docker-compose.yml
