@@ -10,6 +10,8 @@ default:
     @just --list
 
 ## ===== setup =====
+# a new host, start to finish
+setup: prepare up
 prepare:
     sudo bash scripts/prepare.sh
 env:
