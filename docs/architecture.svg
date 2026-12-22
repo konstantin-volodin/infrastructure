@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 286" role="img" aria-labelledby="t">
+  <title id="t">Every service on void, coloured by type: network, library, home, and downloads</title>
+  <style>
+    text { font: 600 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #fff; }
+    .note { font-size: 12px; font-weight: 400; }
+    .type { font-size: 13px; fill: #59636e; }
+    @media (prefers-color-scheme: dark) { .type { fill: #9198a1; } }
+    .net { fill: #2563eb; } .lib { fill: #7c3aed; } .home { fill: #c2410c; } .down { fill: #0f766e; }
+  </style>
+
+  <text class="type" x="2" y="16">Network</text>
+  <rect class="net" x="0" y="28" width="101" height="101" rx="14"/><text x="12" y="96">Caddy</text><text class="note" x="12" y="114">front door</text>
+  <rect class="net" x="109" y="28" width="101" height="101" rx="14"/><text x="121" y="96">Authelia</text><text class="note" x="121" y="114">one login</text>
+  <rect class="net" x="218" y="28" width="101" height="101" rx="14"/><text x="230" y="96">Pi-hole</text><text class="note" x="230" y="114">DNS</text>
+  <rect class="net" x="327" y="28" width="101" height="101" rx="14"/><text x="339" y="96">Gluetun</text><text class="note" x="339" y="114">VPN</text>
+
+  <text class="type" x="454" y="16">Library</text>
+  <rect class="lib" x="452" y="28" width="101" height="101" rx="14"/><text x="464" y="96">Immich</text><text class="note" x="464" y="114">photos</text>
+  <rect class="lib" x="561" y="28" width="101" height="101" rx="14"/><text x="573" y="96">Jellyfin</text><text class="note" x="573" y="114">video</text>
+  <rect class="lib" x="670" y="28" width="101" height="101" rx="14"/><text x="682" y="96">Kavita</text><text class="note" x="682" y="114">reading</text>
+  <rect class="lib" x="779" y="28" width="101" height="101" rx="14"/><text x="791" y="96">Shelfmark</text><text class="note" x="791" y="114">find books</text>
+
+  <text class="type" x="2" y="164">Home</text>
+  <rect class="home" x="0" y="176" width="101" height="101" rx="14"/><text x="12" y="244">Homepage</text><text class="note" x="12" y="262">dashboard</text>
+  <rect class="home" x="109" y="176" width="101" height="101" rx="14"/><text x="121" y="244">Mealie</text><text class="note" x="121" y="262">recipes</text>
+  <rect class="home" x="218" y="176" width="101" height="101" rx="14"/><text x="230" y="244">Actual</text><text class="note" x="230" y="262">budget</text>
+
+  <text class="type" x="345" y="164">Downloads</text>
+  <rect class="down" x="343" y="176" width="101" height="101" rx="14"/><text x="355" y="244">Sonarr</text><text class="note" x="355" y="262">shows</text>
+  <rect class="down" x="452" y="176" width="101" height="101" rx="14"/><text x="464" y="244">Radarr</text><text class="note" x="464" y="262">movies</text>
+  <rect class="down" x="561" y="176" width="101" height="101" rx="14"/><text x="573" y="244">Prowlarr</text><text class="note" x="573" y="262">indexers</text>
+  <rect class="down" x="670" y="176" width="101" height="101" rx="14"/><text x="682" y="244">HolyArrs</text><text class="note" x="682" y="262">on trial</text>
+  <rect class="down" x="779" y="176" width="101" height="101" rx="14"/><text x="791" y="244">qBittorrent</text><text class="note" x="791" y="262">torrents</text>
+</svg>

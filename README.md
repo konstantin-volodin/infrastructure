@@ -76,6 +76,8 @@ Apps with their own repo + compose stack, proxied in here (not started by `just 
 
 ### Architecture
 
+![Every service on void, coloured by type](docs/architecture.svg)
+
 - Login: Authelia guards every app. Immich, Mealie, Actual Budget, and Jellyfin send you there themselves; Caddy checks the rest
 - Certificates: Caddy signs every `*.voxlab.home` name with an internal CA
 - DNS: Pi-hole points `*.voxlab.home` at void's Tailscale IP
