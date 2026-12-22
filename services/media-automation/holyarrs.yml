@@ -1,0 +1,27 @@
+# HolyArrs reads this at every start and changes its settings to match.
+version: 1
+
+library_folders:
+  - {path: /data/tv, kind: show, label: TV}
+  - {path: /data/movies, kind: movie, label: Movies}
+
+# Shares gluetun's network namespace, so qBittorrent needs no password.
+downloaders:
+  - name: qBittorrent
+    kind: qbittorrent
+    url: http://localhost:8080
+    category: holyarrs
+    allow_local_network: true
+
+sources:
+  - {name: The Pirate Bay, format: site, site: thepiratebay}
+  - {name: LimeTorrents, format: site, site: limetorrents}
+  - {name: YTS, format: site, site: yts}
+  - {name: Nyaa, format: site, site: nyaa}
+
+# Caddy has already sent everyone through Authelia, so home and Tailscale
+# addresses open HolyArrs as its owner instead of asking for a second login.
+settings:
+  sign-in:
+    skip_login_local_network: true
+    local_networks: [10.0.0.0/8, 192.168.0.0/16, 100.64.0.0/10]

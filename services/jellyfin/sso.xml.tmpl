@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginConfiguration>
+  <OidConfigs>
+    <item>
+      <key><string>authelia</string></key>
+      <value>
+        <PluginConfiguration>
+          <OidEndpoint>https://auth.${DOMAIN}</OidEndpoint>
+          <OidClientId>jellyfin</OidClientId>
+          <OidSecret>${JELLYFIN_OIDC_SECRET}</OidSecret>
+          <Enabled>true</Enabled>
+          <EnableAuthorization>true</EnableAuthorization>
+          <EnableAllFolders>true</EnableAllFolders>
+          <EnabledFolders />
+          <AdminRoles><string>admins</string></AdminRoles>
+          <Roles />
+          <RoleClaim>groups</RoleClaim>
+          <OidScopes><string>groups</string></OidScopes>
+          <DefaultUsernameClaim>preferred_username</DefaultUsernameClaim>
+          <SchemeOverride>https</SchemeOverride>
+          <NewPath>true</NewPath>
+          <DisablePushedAuthorization>true</DisablePushedAuthorization>
+        </PluginConfiguration>
+      </value>
+    </item>
+  </OidConfigs>
+  <EnableAutoSignIn>true</EnableAutoSignIn>
+  <AutoSignInProvider>authelia</AutoSignInProvider>
+  <AutoSignInProtocol>OID</AutoSignInProtocol>
+</PluginConfiguration>

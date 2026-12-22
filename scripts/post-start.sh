@@ -25,3 +25,6 @@ fi
 
 bash scripts/media.sh \
     || warn "media mesh configuration incomplete — see log above; re-run 'just media'."
+
+bash scripts/jellyfin.sh \
+    || warn "jellyfin setup incomplete — see log above; re-run 'just up'."
