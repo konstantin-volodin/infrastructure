@@ -1,5 +1,6 @@
 #!/bin/bash
 # Shared helpers. Sourcing this also cds to the repo root.
+# shellcheck disable=SC2034  # variables here are used by the scripts that source it
 
 ## ===== logging =====
 
