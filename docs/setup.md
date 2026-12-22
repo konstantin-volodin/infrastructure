@@ -28,3 +28,14 @@ networks:
 ```
 
 `docker compose up -d --build`, grab the admin password from `docker compose logs odysseus`, then Settings → Models → add the Anthropic API key (model `claude-opus-5-5`). void's 8 GB RAM means API models only — skip Cookbook local model serving until Odysseus moves to synapse.
+
+## Moving existing accounts
+
+For an install that had its own app accounts before single login:
+
+1. Back up `CONFIG_DIR`.
+2. Run `just up`, then `just sso-check`.
+3. Open Immich, Mealie, Actual Budget, and Jellyfin through Authelia. Check each opens your old account, with your data in it.
+4. Only then turn off their password logins. For Jellyfin, set `JELLYFIN_ENABLE_PASSWORD_LOGIN=false` in its compose file.
+
+Keep the old local users: they may own your photos, recipes, and budgets.

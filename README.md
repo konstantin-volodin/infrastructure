@@ -22,10 +22,8 @@ After that, `just up` applies any change and is safe to rerun.
 ## Docs
 
 - [Post-setup](docs/setup.md): the few steps left to do by hand
-- [Storage](docs/storage.md): the three roots, ownership, deleting media, starting over
-- [Single account migration](docs/sso.md): SSO status and what is left to do on the host
+- [Storage](docs/storage.md): what lives where, deleting media, starting over
 - [Roadmap and hardware](docs/roadmap.md)
-- [Splitting across two machines](docs/multi-machine-split.md): plan, not started
 
 ## Commands
 
