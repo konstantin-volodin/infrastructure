@@ -59,7 +59,9 @@ configure_seeding() {
             --data-urlencode "hashes=all" \
             --data-urlencode "ratioLimit=-1" \
             --data-urlencode "seedingTimeLimit=-1" \
-            --data-urlencode "inactiveSeedingTimeLimit=-1" >/dev/null 2>&1
+            --data-urlencode "inactiveSeedingTimeLimit=-1" \
+            --data-urlencode "shareLimitAction=Default" \
+            --data-urlencode "shareLimitsMode=Default" >/dev/null 2>&1
     then ok   "qBittorrent: existing torrents set to seed indefinitely."
     else warn "qBittorrent: could not clear per-torrent share limits."
     fi
