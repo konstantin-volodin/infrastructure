@@ -1,6 +1,20 @@
-# Post-setup
+# Manual steps
 
-`just setup` configures the apps. It ends by listing the first two steps below.
+Everything the scripts don't do.
+
+## Before `just setup`
+
+**Ubuntu installer**: connect to the network, name the user `vox`, tick **Install OpenSSH server**, and check that `ubuntu-lv` uses the whole disk. The scripts keep the network as the installer set it.
+
+**SSH key**: from your computer, run `ssh-copy-id vox@<void's IP>`, then check that `ssh vox@<void's IP>` no longer asks for a password. Setup turns password login off.
+
+**ProtonVPN**: get the OpenVPN username and password from [account.protonvpn.com](https://account.protonvpn.com/account#openvpn). They differ from the normal login.
+
+**Tailscale**: when replacing a host, remove the old `void` in the admin console first, so the new one can take its name.
+
+## After `just setup`
+
+It ends by listing the first two steps below.
 
 **Tailscale**: admin console → DNS → Nameservers → add void's IP as a custom nameserver restricted to `voxlab.home`.
 
@@ -28,6 +42,8 @@ networks:
 ```
 
 `docker compose up -d --build`, grab the admin password from `docker compose logs odysseus`, then Settings → Models → add the Anthropic API key (model `claude-opus-5-5`). void's 8 GB RAM means API models only — skip Cookbook local model serving until Odysseus moves to synapse.
+
+**Deleting media**: the reaper only reports until you arm it, see [Storage](storage.md).
 
 ## Moving existing accounts
 

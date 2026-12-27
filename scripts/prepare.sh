@@ -1,5 +1,5 @@
 #!/bin/bash
-# Provision the host (Ubuntu Server 24.04 LTS).
+# Provision the host: what the Ubuntu Server installer leaves undone.
 
 set -euo pipefail
 
@@ -28,12 +28,11 @@ AuthorizedKeysFile .ssh/authorized_keys
 PermitRootLogin no
 Subsystem sftp /usr/lib/openssh/sftp-server
 EOF
-systemctl enable ssh
+systemctl reload ssh
 ok "SSH hardened. password auth disabled."
 
 ## ===== UFW ====================
 info "configuring firewall..."
-apt-get install -y -q ufw
 ufw default deny incoming
 ufw default allow outgoing
 ufw allow ssh      comment "SSH"
@@ -58,44 +57,11 @@ EOF
 systemctl enable --now fail2ban
 ok "fail2ban configured."
 
-## ===== network ====================
-info "configuring network..."
-read -rp  "  [?] Ethernet interface (default: enp0s31f6): " ETH_IF;  ETH_IF=${ETH_IF:-enp0s31f6}
-read -rp  "  [?] WiFi interface     (default: wlp2s0):    " WIFI_IF; WIFI_IF=${WIFI_IF:-wlp2s0}
-read -rp  "  [?] WiFi SSID: " WIFI_SSID
-read -rsp "  [?] WiFi password: " WIFI_PASS; echo
-
-# DHCP on both links; HOST_IP is re-detected on every `just up`. Route metrics
-# keep ethernet preferred.
-cat > /etc/netplan/50-cloud-init.yaml << EOF
-network:
-  version: 2
-  ethernets:
-    ${ETH_IF}:
-      dhcp4: true
-      optional: true
-      dhcp4-overrides:
-        route-metric: 100
-  wifis:
-    ${WIFI_IF}:
-      dhcp4: true
-      optional: true
-      dhcp4-overrides:
-        route-metric: 600
-      access-points:
-        "${WIFI_SSID}":
-          password: "${WIFI_PASS}"
-EOF
-
-chmod 600 /etc/netplan/50-cloud-init.yaml
-netplan apply
-ok "network configured. ethernet preferred, wifi fallback, both via DHCP."
-
-## ===== docker + git + helper tools ====================
-info "installing docker, git, and helper tools..."
-apt-get install -y -q docker.io docker-compose-v2 git gettext-base just shellcheck
+## ===== docker ====================
+info "installing docker and shellcheck..."
+apt-get install -y -q docker.io docker-compose-v2 shellcheck
 systemctl enable docker
-ok "docker $(docker --version | cut -d' ' -f3 | tr -d ',') and helper tools installed."
+ok "docker $(docker --version | cut -d' ' -f3 | tr -d ',') and shellcheck installed."
 
 ## ===== tailscale ====================
 info "connecting tailscale..."
