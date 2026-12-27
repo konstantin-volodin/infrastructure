@@ -30,7 +30,7 @@ down:
     sudo {{compose}} down --remove-orphans
 restart: down up
 
-# updates every night at 04:00
+# pull new images, recreate only what changed
 update:
     @echo "  [·] ===== update run: $(date -Is) ====="
     sudo {{compose}} pull --quiet
