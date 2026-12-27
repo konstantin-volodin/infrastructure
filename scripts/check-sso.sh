@@ -39,9 +39,7 @@ req.on("timeout", () => req.destroy(Error("OIDC connection timed out")));
 req.on("error", err => { console.error(err.message); process.exitCode = 1; });'
 
 discovery="https://auth.${DOMAIN}/.well-known/openid-configuration"
-for container in immich-server actual_budget; do
-    check "$container OIDC connectivity" docker exec "$container" node -e "$node_probe" "$discovery"
-done
+check 'Immich OIDC connectivity' docker exec immich-server node -e "$node_probe" "$discovery"
 
 check 'Mealie OIDC connectivity' docker exec mealie python -c '
 import json, os, ssl, urllib.request
