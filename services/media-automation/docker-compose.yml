@@ -99,7 +99,7 @@ services:
   # them; settings live in holyarrs.yml.
   holyarrs:
     container_name: holyarrs
-    image: holyarrs/holyarrs:1.4.12
+    image: holyarrs/holyarrs:1.4.16
     restart: always
     network_mode: "service:gluetun"
     depends_on:
