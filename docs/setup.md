@@ -50,8 +50,8 @@ networks:
 They can open the start page, photos, recipes, books and video. Everything else is for admins.
 
 1. **Tailscale**: admin console → Users → Invite external users.
-2. **Login**: on void, run `just user <name> <email>` and let them type a password.
-3. **Certificate**: on each of their devices, as above. On an iPhone, install the profile in Settings, then turn it on under General → About → Certificate Trust Settings.
+2. **Certificate**: on each of their devices, as above. On an iPhone, install the profile in Settings, then turn it on under General → About → Certificate Trust Settings.
+3. **Login**: on void, run `just user <name> <email>` and send them the link it prints. They choose their own password there. If they forget it, `just user <name>` makes a new link.
 
 ## Moving existing accounts
 
