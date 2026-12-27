@@ -83,7 +83,6 @@ Apps with their own repo + compose stack, proxied in here (not started by `just 
 - Certificates: Caddy signs every `*.voxlab.home` name with an internal CA
 - DNS: Pi-hole points `*.voxlab.home` at void's Tailscale IP
 - Containers: Docker Compose per service with shared `proxy` network
-- Updates: run `just update` by hand; it recreates only the containers whose image changed
 
 ## 🤖 Code style
 

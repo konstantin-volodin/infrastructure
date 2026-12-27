@@ -30,7 +30,6 @@ down:
     sudo {{compose}} down --remove-orphans
 restart: down up
 
-# pull new images, recreate only what changed
 update:
     @echo "  [·] ===== update run: $(date -Is) ====="
     sudo {{compose}} pull --quiet
