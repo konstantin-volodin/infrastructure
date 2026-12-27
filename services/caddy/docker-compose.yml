@@ -14,4 +14,8 @@ services:
     environment:
       DOMAIN: ${DOMAIN}
     networks:
-      - proxy
+      proxy:
+        aliases:
+          # OIDC back-channel calls stay inside Docker, with the same TLS
+          # hostname/issuer used by browsers. No host firewall hairpin needed.
+          - auth.${DOMAIN}

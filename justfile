@@ -51,6 +51,8 @@ reap:
 ## ===== check =====
 validate:
     sudo bash scripts/validate.sh
+sso-check:
+    sudo bash scripts/check-sso.sh
 
 ## ===== inspect =====
 ps:
