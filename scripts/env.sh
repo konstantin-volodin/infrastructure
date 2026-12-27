@@ -5,7 +5,6 @@ set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-AUTHELIA_CONFIG="services/authelia/configuration.yml"
 AUTHELIA_USERS_TMPL="services/authelia/users_database.yml.tmpl"
 
 GENERATED_SECRETS=(
@@ -117,41 +116,6 @@ seed_users_database() {
 
 has_admin_password() { grep -Eq '^    password:[[:space:]]*[^[:space:]]+' "$AUTHELIA_USERS_DB"; }
 
-ensure_admin_password() {
-    local container="$1"
-    has_admin_password && {
-        ok "authelia admin password hash already exists."
-        return
-    }
-
-    # Plaintext is held in this shell only; it never lands on disk.
-    local password hash
-    password=$(openssl rand -hex 24)
-    hash=$(docker exec "$container" authelia crypto hash generate \
-            --config /config/configuration.yml --password "$password" \
-        | grep '^Digest:' | sed 's/^Digest: //')
-    [ -n "$hash" ] || die "failed to generate authelia admin password hash"
-
-    sed -i "s|^    password:.*|    password: '${hash}'|" "$AUTHELIA_USERS_DB"
-
-    warn "authelia admin — record this now, the plaintext is not stored:"
-    warn "  vox / ${password}"
-    if [ -t 0 ]; then read -rp "  [?] press Enter once it is saved: "; fi
-}
-
-ensure_oidc_keys() {
-    local container="$1"
-    [ -f "$AUTHELIA_OIDC_KEY" ] && {
-        ok "authelia OIDC keys already exist."
-        return
-    }
-
-    docker exec "$container" authelia crypto pair rsa generate --directory /data/secrets > /dev/null
-    mv "${AUTHELIA_STATE}/secrets/private.pem" "$AUTHELIA_OIDC_KEY"
-    mv "${AUTHELIA_STATE}/secrets/public.pem"  "${AUTHELIA_STATE}/secrets/oidc.jwks.pub"
-    ok "authelia OIDC keys generated."
-}
-
 setup_authelia() {
     # State paths depend on CONFIG_DIR, so they resolve here rather than at load.
     AUTHELIA_STATE="${CONFIG_DIR}/authelia"
@@ -161,24 +125,15 @@ setup_authelia() {
     [ -f "$AUTHELIA_USERS_TMPL" ] || die "missing $AUTHELIA_USERS_TMPL"
     seed_users_database
 
-    if has_admin_password && [ -f "$AUTHELIA_OIDC_KEY" ]; then
-        ok "authelia already bootstrapped."
-        return
+    has_admin_password || bash scripts/password.sh
+
+    if [ ! -f "$AUTHELIA_OIDC_KEY" ]; then
+        docker run --rm -v "${AUTHELIA_STATE}:/data" authelia/authelia:latest \
+            authelia crypto pair rsa generate --directory /data/secrets > /dev/null
+        mv "${AUTHELIA_STATE}/secrets/private.pem" "$AUTHELIA_OIDC_KEY"
+        mv "${AUTHELIA_STATE}/secrets/public.pem"  "${AUTHELIA_STATE}/secrets/oidc.jwks.pub"
     fi
-
-    info "bootstrapping authelia..."
-
-    local container="temp-authelia-$$"
-    docker run -d --rm \
-        -v "${PWD}/${AUTHELIA_CONFIG}:/config/configuration.yml:ro" \
-        -v "${AUTHELIA_STATE}:/data" \
-        --name "$container" \
-        authelia/authelia:latest sleep infinity > /dev/null
-    # shellcheck disable=SC2064  # $container is local; expand it now
-    trap "docker stop $container >/dev/null 2>&1 || true" EXIT
-
-    ensure_admin_password "$container"
-    ensure_oidc_keys     "$container"
+    ok "authelia password and OIDC keys are ready."
 }
 
 generate_immich_config() {

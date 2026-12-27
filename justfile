@@ -18,6 +18,10 @@ env:
     sudo bash scripts/env.sh
 media:
     sudo bash scripts/media.sh
+# choose a new authelia password
+password:
+    sudo bash scripts/password.sh
+    sudo docker restart authelia
 # repair: hand the storage tree back to the container user
 permissions:
     sudo bash scripts/permissions.sh
