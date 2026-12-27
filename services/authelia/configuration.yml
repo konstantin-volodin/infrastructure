@@ -38,9 +38,16 @@ access_control:
     - domain: 
       - 'auth.{{ env "DOMAIN" }}'
       policy: 'bypass'
+    # Everyone. Photos, recipes and watch log in through Authelia themselves.
+    - domain:
+      - 'apps.{{ env "DOMAIN" }}'
+      - 'reader.{{ env "DOMAIN" }}'
+      policy: 'one_factor'
+    # The rest is for admins only.
     - domain:
       - '{{ env "DOMAIN"}}'
       - '*.{{ env "DOMAIN" }}'
+      subject: 'group:admins'
       policy: 'one_factor'
 
 session:

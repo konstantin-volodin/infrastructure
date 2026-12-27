@@ -45,6 +45,14 @@ networks:
 
 **Deleting media**: the reaper only reports until you arm it, see [Storage](storage.md).
 
+## Adding someone
+
+They can open the start page, photos, recipes, books and video. Everything else is for admins.
+
+1. **Tailscale**: admin console → Users → Invite external users.
+2. **Login**: on void, run `just user <name> <email>` and let them type a password.
+3. **Certificate**: on each of their devices, as above. On an iPhone, install the profile in Settings, then turn it on under General → About → Certificate Trust Settings.
+
 ## Moving existing accounts
 
 For an install that had its own app accounts before single login:
