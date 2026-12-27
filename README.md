@@ -19,7 +19,7 @@ cd infrastructure
 just setup      # asks for VPN and Tailscale logins, does the rest
 ```
 
-After that, `just deploy` pulls the latest and applies it.
+After that, `just up` applies any change and is safe to rerun.
 
 ## Docs
 
@@ -42,7 +42,6 @@ After that, `just deploy` pulls the latest and applies it.
 | `just reap`              | remove torrents whose media was deleted   | [qbit-manage.yml](services/media-automation/qbit-manage.yml)   |
 | `just validate`          | check scripts, compose files, Caddyfile   | [scripts/validate.sh](scripts/validate.sh)                     |
 | `just sso-check`         | check apps can reach Authelia over TLS    | [scripts/check-sso.sh](scripts/check-sso.sh)                   |
-| `just deploy`            | pull the latest and apply it              | [justfile](justfile)                                           |
 | `just up/down/restart`   | service management                        | [scripts/post-start.sh](scripts/post-start.sh)                 |
 | `just update`            | pull images, recreate only what changed   | [justfile](justfile)                                           |
 | `just logs [svc]`        | logs for the stack, or one service        |                                                                |
