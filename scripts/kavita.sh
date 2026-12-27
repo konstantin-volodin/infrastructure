@@ -28,7 +28,8 @@ wait_ready() {
 # Kavita links the Authelia login to this account by email.
 create_admin() {
     local email
-    email=$(sed -n "s/^    email: '\(.*\)'/\1/p" "${CONFIG_DIR}/authelia/users_database.yml" | head -1)
+    email=$(python3 -c 'import sys, yaml; print(yaml.safe_load(sys.stdin)["users"]["vox"]["email"])' \
+        < "${CONFIG_DIR}/authelia/users_database.yml")
     [ -n "$email" ] || die "no email found in authelia's users database"
     TOKEN=$(api POST /Account/register \
         "{\"username\":\"vox\",\"email\":\"${email}\",\"password\":\"${KAVITA_PASSWORD}\"}" | json token)

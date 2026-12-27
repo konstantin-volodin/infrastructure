@@ -114,7 +114,7 @@ seed_users_database() {
     ok "users database seeded from template."
 }
 
-has_admin_password() { grep -Eq '^    password:[[:space:]]*[^[:space:]]+' "$AUTHELIA_USERS_DB"; }
+has_admin_password() { grep -Eq '^ *password:[[:space:]]*[^[:space:]]+' "$AUTHELIA_USERS_DB"; }
 
 setup_authelia() {
     # State paths depend on CONFIG_DIR, so they resolve here rather than at load.

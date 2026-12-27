@@ -37,6 +37,7 @@ After that, `just up` applies any change and is safe to rerun.
 | `just env`               | sync .env file                            | [scripts/env.sh](scripts/env.sh)                               |
 | `just media`             | wire up media stack mesh                  | [scripts/media.sh](scripts/media.sh)                           |
 | `just password`          | choose a new Authelia password            | [scripts/password.sh](scripts/password.sh)                     |
+| `just user`              | add someone, or send a new password link  | [scripts/user.sh](scripts/user.sh)                             |
 | `just permissions`       | repair storage tree ownership             | [scripts/permissions.sh](scripts/permissions.sh)               |
 | `just reap-preview`      | show what `just reap` would remove        | [qbit-manage.yml](services/media-automation/qbit-manage.yml)   |
 | `just reap`              | remove torrents whose media was deleted   | [qbit-manage.yml](services/media-automation/qbit-manage.yml)   |

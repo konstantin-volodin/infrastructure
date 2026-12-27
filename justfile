@@ -19,9 +19,12 @@ env:
 media:
     sudo bash scripts/media.sh
 # choose a new authelia password
-password:
-    sudo bash scripts/password.sh
+password name="vox":
+    sudo bash scripts/password.sh {{name}}
     sudo docker restart authelia
+# add someone, or send them a new password link: just user anna [anna@mail.com]
+user name email="":
+    sudo bash scripts/user.sh {{name}} {{email}}
 # repair: hand the storage tree back to the container user
 permissions:
     sudo bash scripts/permissions.sh
