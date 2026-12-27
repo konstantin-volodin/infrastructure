@@ -22,7 +22,7 @@ It ends by listing the first two steps below.
 - in Firefox: Settings → Privacy & Security → Certificates → View Certificates → Authorities → Import, check "Trust this CA to identify websites"
 - in Android: Settings → Security → Encryption & credentials → Install a certificate → CA certificate
 
-**Authelia** (`https://auth.voxlab.home`): log in as `vox` with the password shown during setup, and tick **remember me** to stay signed in for three months. Change it under settings → account (`docker exec authelia cat /data/notification.txt` for the reset OTP).
+**Authelia** (`https://auth.voxlab.home`): log in as `vox` with the password you chose during setup, and tick **remember me** to stay signed in for three months. Forgot it? Run `just password`.
 
 **Kavita** (`https://reader.voxlab.home`): click **Accept** the first time each browser opens it. On an install that predates this, setup leaves it alone; add the Authelia login under Settings → OpenID Connect with client `kavita` and `KAVITA_OIDC_SECRET` from `.env`.
 
