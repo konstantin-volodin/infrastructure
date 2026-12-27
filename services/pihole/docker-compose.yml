@@ -11,6 +11,8 @@ services:
       FTLCONF_dns_listeningMode: 'ALL'
       # no password: the web page is only reachable through Authelia
       FTLCONF_webserver_api_password: ''
+      # without a password it only answers to its own name
+      FTLCONF_webserver_domain: dns.${DOMAIN}
     volumes:
       - ${CONFIG_DIR}/pihole:/etc/pihole
     cap_add:
