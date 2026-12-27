@@ -27,9 +27,12 @@ permissions:
     sudo bash scripts/permissions.sh
 
 ## ===== lifecycle =====
+# the restart is for apps that read their settings files only at start
+# start everything and apply any change
 up: env
     sudo {{compose}} up -d --remove-orphans
     sudo bash scripts/post-start.sh
+    sudo {{compose}} restart caddy authelia homepage holyarrs immich-server
 down:
     sudo {{compose}} down --remove-orphans
 restart: down up
