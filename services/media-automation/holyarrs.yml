@@ -21,7 +21,7 @@ sources:
 
 # Caddy has already sent everyone through Authelia, so home and Tailscale
 # addresses open HolyArrs as its owner instead of asking for a second login.
-# Tailscale visits arrive from Docker's gateway, hence 172.16.0.0/12.
+# Tailscale visits arrive from Docker's gateway, hence 172.18.0.1.
 settings:
   sign-in:
     skip_login_local_network: true
