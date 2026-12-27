@@ -29,7 +29,7 @@ services:
   # Session store — without it every restart is a fresh login everywhere.
   authelia-redis:
     container_name: authelia-redis
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: unless-stopped
     # persisted so sessions survive a reboot, not just a restart
     command: redis-server --save 60 1 --appendonly yes
