@@ -287,8 +287,9 @@ share_prowlarr_key() {
 }
 
 seed_holyarrs_password() {
-    install -m 600 -o "$REAL_UID" -g "$REAL_GID" /dev/stdin \
-        "${CONFIG_DIR}/holyarrs/owner-password" <<< "$HOLYARRS_PASSWORD"
+    local file="${CONFIG_DIR}/holyarrs/owner-password"
+    rm -f "$file"    # ubuntu 26.04's install can't overwrite a file from stdin
+    install -m 600 -o "$REAL_UID" -g "$REAL_GID" /dev/stdin "$file" <<< "$HOLYARRS_PASSWORD"
 }
 
 install_jellyfin_sso() {
