@@ -1,18 +1,30 @@
-# Post-setup
+# Manual steps
 
-**Tailscale**: (1) get IP (`tailscale ip -4`), (2) tailscale admin → DNS → Nameservers → add a custom nameserver restricted to `voxlab.home`.
+Everything the scripts don't do.
 
-**Authelia** (`https://auth.voxlab.home`): (1) login `vox` + the password `just env` prints on first run, (2) change under settings → account (`docker exec authelia cat /data/notification.txt` for the reset OTP). Sessions live in Redis rather than in memory, so a restart no longer signs you out; tick **remember me** at login and a browser stays good for three months.
+## Before `just setup`
 
-**Certificates**: clients must trust it to avoid cert warnings. Fetch with `scp vox@void:/srv/void/config/ca/internal-ca.crt ./internal-ca.crt`
+**Ubuntu installer**: connect to the network, name the user `vox`, tick **Install OpenSSH server**, and check that `ubuntu-lv` uses the whole disk. The scripts keep the network as the installer set it.
+
+**SSH key**: from your computer, run `ssh-copy-id vox@<void's IP>`, then check that `ssh vox@<void's IP>` no longer asks for a password. Setup turns password login off.
+
+**ProtonVPN**: get the OpenVPN username and password from [account.protonvpn.com](https://account.protonvpn.com/account#openvpn). They differ from the normal login.
+
+**Tailscale**: when replacing a host, remove the old `void` in the admin console first, so the new one can take its name.
+
+## After `just setup`
+
+It ends by listing the first two steps below.
+
+**Tailscale**: admin console → DNS → Nameservers → add void's IP as a custom nameserver restricted to `voxlab.home`.
+
+**Certificate**: on each device, open `http://ca.voxlab.home` to download it, then trust it:
 - in Firefox: Settings → Privacy & Security → Certificates → View Certificates → Authorities → Import, check "Trust this CA to identify websites"
 - in Android: Settings → Security → Encryption & credentials → Install a certificate → CA certificate
 
-**Prowlarr** (`https://indexer.voxlab.home`): Indexers → Add. Suggested public: The Pirate Bay, LimeTorrents, YTS (movies), Nyaa (anime).
+**Authelia** (`https://auth.voxlab.home`): log in as `vox` with the password shown during setup, and tick **remember me** to stay signed in for three months. Change it under settings → account (`docker exec authelia cat /data/notification.txt` for the reset OTP).
 
-**Shelfmark**: Settings → Prowlarr (`http://gluetun:9696`, key from Prowlarr → Settings → General); qBittorrent (host `gluetun`, port `8080`, category `books`); Advanced → download path `/books`.
-
-**Kavita** (`https://reader.voxlab.home`): first-run wizard creates the admin account, then Server Settings → Libraries → add **Books** (`/books`) and **Comics** (`/comics`). Shelfmark and qBittorrent's `books` category both download straight into `/books`, so new books appear after a library scan.
+**Kavita** (`https://reader.voxlab.home`): click **Accept** the first time each browser opens it. On an install that predates this, setup leaves it alone; add the Authelia login under Settings → OpenID Connect with client `kavita` and `KAVITA_OIDC_SECRET` from `.env`.
 
 **Jellyfin** (`https://watch.voxlab.home`): nothing to do on a fresh install. `just up` creates the admin, adds the libraries, turns on QuickSync and signs you in through Authelia. On an install that predates this, your Jellyfin user must be named `vox` to be matched; otherwise sign in with your password once and link it at `/SSOViews/linking`. Phone and TV apps: use **Quick Connect** and approve the code in the browser. If Authelia is down, open `/web/#/login` and use `JELLYFIN_PASSWORD` from `.env` (or your old password).
 
@@ -31,4 +43,15 @@ networks:
 
 `docker compose up -d --build`, grab the admin password from `docker compose logs odysseus`, then Settings → Models → add the Anthropic API key (model `claude-opus-5-5`). void's 8 GB RAM means API models only — skip Cookbook local model serving until Odysseus moves to synapse.
 
-**Pi-hole**: admin password: `sudo docker logs pihole | grep "password"`.
+**Deleting media**: the reaper only reports until you arm it, see [Storage](storage.md).
+
+## Moving existing accounts
+
+For an install that had its own app accounts before single login:
+
+1. Back up `CONFIG_DIR`.
+2. Run `just up`, then `just sso-check`.
+3. Open Immich, Mealie, Actual Budget, and Jellyfin through Authelia. Check each opens your old account, with your data in it.
+4. Only then turn off their password logins. For Jellyfin, set `JELLYFIN_ENABLE_PASSWORD_LOGIN=false` in its compose file.
+
+Keep the old local users: they may own your photos, recipes, and budgets.

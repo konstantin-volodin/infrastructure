@@ -32,6 +32,14 @@ env_set() {
 }
 
 
+## ===== apis =====
+
+CURL_IMAGE="curlimages/curl:8.11.1"
+
+# print one key of the JSON object on stdin
+json() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
+
+
 ## ===== runtime =====
 
 require_root() {

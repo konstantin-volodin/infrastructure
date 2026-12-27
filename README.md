@@ -4,33 +4,35 @@ Reproducible, container-first homelab. Infrastructure as code.
 
 ## Prerequisites
 
-- Ubuntu Server 24.04 LTS host (any Linux distro, but scripts are written for Ubuntu)
-- `git`, `openssl`, `tailscale`, `just`
+- Ubuntu Server 24.04 LTS or later
+- ProtonVPN OpenVPN credentials and a Tailscale account
 
 ## Quick start
 
+Do the [steps before setup](docs/setup.md#before-just-setup) first: it turns off SSH password login.
+
 ```bash
-git clone git@github.com:Konstantin-Volodin/infrastructure.git
+sudo apt install just
+git clone https://github.com/Konstantin-Volodin/infrastructure.git
 cd infrastructure
 
-just prepare    # one-time host setup
-just env        # sync .env, generate secrets, safe to rerun
-just up         # start services
+just setup      # asks for VPN and Tailscale logins, does the rest
 ```
+
+After that, `just up` applies any change and is safe to rerun.
 
 ## Docs
 
-- [Post-setup](docs/setup.md): first-run steps for each service
-- [Storage](docs/storage.md): the three roots, ownership, deleting media, starting over
-- [Single account migration](docs/sso.md): SSO status and what is left to do on the host
+- [Manual steps](docs/setup.md): what to do by hand, before and after `just setup`
+- [Storage](docs/storage.md): what lives where, deleting media, starting over
 - [Roadmap and hardware](docs/roadmap.md)
-- [Splitting across two machines](docs/multi-machine-split.md): plan, not started
 
 ## Commands
 
 | Command                  | What it does                              | Script                                                         |
 |--------------------------|-------------------------------------------|----------------------------------------------------------------|
 | `just`                   | show all available commands               | [justfile](justfile)                                           |
+| `just setup`             | new host, start to finish                 | [justfile](justfile)                                           |
 | `just prepare`           | linux setup                               | [scripts/prepare.sh](scripts/prepare.sh)                       |
 | `just env`               | sync .env file                            | [scripts/env.sh](scripts/env.sh)                               |
 | `just media`             | wire up media stack mesh                  | [scripts/media.sh](scripts/media.sh)                           |
@@ -71,15 +73,13 @@ Apps with their own repo + compose stack, proxied in here (not started by `just 
 
 | Service        | URL                         | Status    | Description                                                          |
 |----------------|-----------------------------|-----------|---------------------------------------------------------------------|
-| [Montreal Pulse](https://github.com/Konstantin-Volodin/montreal-pulse) | `https://pulse.voxlab.home` | Installed | streaming stock trades dashboard |
 | [Odysseus](https://github.com/pewdiepie-archdaemon/odysseus) | `https://ai.voxlab.home` | Pending | self-hosted AI workspace (chat + agents + research) |
 
 ### Architecture
 
-- Reverse proxy: Caddy terminates TLS (internal CA), routes by hostname
-- Auth: Authelia forward auth for all routes + OIDC for Immich, Mealie, Actual Budget, and Jellyfin
-- DNS: Pi-hole serves wildcard `*.voxlab.home` to host IP
-- Remote access: Tailscale VPN + Pi-hole DNS
+- Login: Authelia guards every app. Immich, Mealie, Actual Budget, and Jellyfin send you there themselves; Caddy checks the rest
+- Certificates: Caddy signs every `*.voxlab.home` name with an internal CA
+- DNS: Pi-hole points `*.voxlab.home` at void's Tailscale IP
 - Containers: Docker Compose per service with shared `proxy` network
 - Updates: images track `:latest`; a nightly cron (04:00, installed by `just env`) pulls and reconciles — only containers whose image changed are recreated, so an unchanged night stops nothing
 

@@ -6,11 +6,11 @@ services:
     ports:
       - "53:53/tcp"
       - "53:53/udp"
-      - "8080:80/tcp"
-      - "8443:443/tcp"
     environment:
       TZ: ${TIMEZONE}
       FTLCONF_dns_listeningMode: 'ALL'
+      # no password: the web page is only reachable through Authelia
+      FTLCONF_webserver_api_password: ''
     volumes:
       - ${CONFIG_DIR}/pihole:/etc/pihole
     cap_add:
