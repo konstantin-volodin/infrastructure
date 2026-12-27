@@ -323,16 +323,6 @@ create_docker_network() {
     ok "proxy network ready."
 }
 
-install_update_cron() {
-    # Absolute path — cron's PATH is minimal.
-    cat > /etc/cron.d/void-update << EOF
-# managed by scripts/env.sh - nightly image pull + reconcile
-0 4 * * * root cd ${ROOT_DIR} && /usr/bin/just update >> /var/log/void-update.log 2>&1
-EOF
-    chmod 644 /etc/cron.d/void-update
-    ok "nightly update scheduled (04:00, log: /var/log/void-update.log)."
-}
-
 # The qbit-manage container schedules its own reaping now.
 remove_reap_cron() {
     [ -e /etc/cron.d/void-reap ] || return 0
@@ -362,7 +352,6 @@ main() {
     install_jellyfin_sso
 
     create_docker_network
-    install_update_cron
     remove_reap_cron
 }
 

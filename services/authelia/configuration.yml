@@ -54,7 +54,7 @@ session:
   remember_me: '3M'
   # secret: '{{ env "AUTHELIA_SESSION_SECRET" }}'
   # Sessions live in Redis, not in memory — otherwise every `just restart`
-  # (nightly, via the update cron) logs everyone out of everything.
+  # logs everyone out of everything.
   redis:
     host: 'authelia-redis'
     port: 6379

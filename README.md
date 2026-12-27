@@ -83,7 +83,6 @@ Apps with their own repo + compose stack, proxied in here (not started by `just 
 - Certificates: Caddy signs every `*.voxlab.home` name with an internal CA
 - DNS: Pi-hole points `*.voxlab.home` at void's Tailscale IP
 - Containers: Docker Compose per service with shared `proxy` network
-- Updates: images track `:latest`; a nightly cron (04:00, installed by `just env`) pulls and reconciles — only containers whose image changed are recreated, so an unchanged night stops nothing
 
 ## 🤖 Code style
 
