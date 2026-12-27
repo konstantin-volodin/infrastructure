@@ -17,7 +17,14 @@ GENERATED_SECRETS=(
     IMMICH_OIDC_SECRET
     MEALIE_OIDC_SECRET
     ACTUAL_OIDC_SECRET
+    JELLYFIN_OIDC_SECRET
+    JELLYFIN_PASSWORD
+    HOLYARRS_PASSWORD
 )
+
+JELLYFIN_SSO_VERSION="1.0.0.5"
+JELLYFIN_SSO_URL="https://github.com/voc0der/jellyfin-plugin-sso/releases/download/${JELLYFIN_SSO_VERSION}/SSO_Authentication_${JELLYFIN_SSO_VERSION}.zip"
+JELLYFIN_SSO_SHA256="bb1871ea289b34c8ef242d76949f93a77f0ec0b1268086397bc275c4f9deb1ce"
 
 
 ## ===== env helpers =====
@@ -268,8 +275,40 @@ seed_qbit_manage_config() {
     ok "qbit-manage config seeded."
 }
 
+seed_holyarrs_password() {
+    install -m 600 -o "$REAL_UID" -g "$REAL_GID" /dev/stdin \
+        "${CONFIG_DIR}/holyarrs/owner-password" <<< "$HOLYARRS_PASSWORD"
+}
+
+install_jellyfin_sso() {
+    local plugins="${CONFIG_DIR}/jellyfin/data/plugins"
+    local settings="${plugins}/configurations/Jellyfin.Plugin.SsoAuthentication.xml"
+
+    if [ ! -d "${plugins}/SSO_Authentication_${JELLYFIN_SSO_VERSION}" ]; then
+        info "installing jellyfin SSO plugin ${JELLYFIN_SSO_VERSION}..."
+        local zip
+        zip=$(mktemp)
+        curl -fsSL "$JELLYFIN_SSO_URL" -o "$zip"
+        sha256sum -c --quiet <<< "${JELLYFIN_SSO_SHA256}  ${zip}" || die "jellyfin SSO plugin checksum mismatch"
+        mkdir -p "$plugins"
+        python3 -m zipfile -e "$zip" "$plugins"
+        rm -f "$zip"
+    fi
+
+    # Seeded once: the plugin keeps its linked accounts in the same file.
+    if [ ! -f "$settings" ]; then
+        mkdir -p "${settings%/*}"
+        envsubst < services/jellyfin/sso.xml.tmpl > "$settings"
+    fi
+
+    chown "$REAL_UID:$REAL_GID" "${CONFIG_DIR}/jellyfin/data"
+    chown -R "$REAL_UID:$REAL_GID" "$plugins"
+    ok "jellyfin SSO plugin ready."
+}
+
 create_docker_network() {
     docker network inspect proxy >/dev/null 2>&1 || docker network create proxy
+    env_set PROXY_SUBNET "$(docker network inspect proxy -f '{{(index .IPAM.Config 0).Subnet}}')"
     ok "proxy network ready."
 }
 
@@ -307,6 +346,8 @@ main() {
     generate_ca_bundle
     configure_qbittorrent
     seed_qbit_manage_config
+    seed_holyarrs_password
+    install_jellyfin_sso
 
     create_docker_network
     install_update_cron

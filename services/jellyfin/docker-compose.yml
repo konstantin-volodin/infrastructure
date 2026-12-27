@@ -8,6 +8,7 @@ services:
       PGID: ${PGID:-1000}
       TZ: ${TIMEZONE}
       JELLYFIN_PublishedServerUrl: https://watch.${DOMAIN}
+      SSL_CERT_FILE: /etc/ssl/certs/combined-ca.crt
     devices:
       - /dev/dri:/dev/dri
     group_add:
@@ -16,6 +17,7 @@ services:
     volumes:
       - ${CONFIG_DIR}/jellyfin:/config
       - ${CACHE_DIR}/jellyfin:/cache
+      - ${CONFIG_DIR}/ca/combined-ca.crt:/etc/ssl/certs/combined-ca.crt:ro
       # read-write so Jellyfin's "delete media" action can unlink files
       - ${MEDIA_DIR}/tv:/data/tv
       - ${MEDIA_DIR}/movies:/data/movies

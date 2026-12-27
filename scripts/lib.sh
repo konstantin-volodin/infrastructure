@@ -61,8 +61,9 @@ load_env_exports() {
 # postgres owns its data as 999; authelia, caddy and pi-hole run as root.
 user_dirs() {
     printf '%s\n' \
-        "$CONFIG_DIR"/{qbittorrent,qbit-manage,prowlarr,sonarr,radarr} \
+        "$CONFIG_DIR"/{qbittorrent,qbit-manage,holyarrs,prowlarr,sonarr,radarr} \
         "$CONFIG_DIR"/{jellyfin,shelfmark,kavita,mealie,budget} \
         "$MEDIA_DIR"/{downloads,tv,movies,books,comics,photos} \
+        "$MEDIA_DIR"/downloads/holyarrs \
         "$CACHE_DIR"/jellyfin
 }

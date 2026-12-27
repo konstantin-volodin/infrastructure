@@ -92,6 +92,16 @@ movies.{$DOMAIN} {
 	reverse_proxy gluetun:7878
 }
 
+media.{$DOMAIN} {
+	tls internal
+	import authelia
+	reverse_proxy gluetun:6262 {
+		# HolyArrs only skips its own login on a home-only name. Safe here:
+		# Authelia has already checked the visitor.
+		header_up Host holyarrs.internal
+	}
+}
+
 ai.{$DOMAIN} {
 	tls internal
 	import authelia

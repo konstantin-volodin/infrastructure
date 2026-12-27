@@ -62,6 +62,12 @@
         container: authelia
 
 - Media Automation:
+    - Media:
+        icon: mdi-movie-search
+        href: https://media.{{HOMEPAGE_VAR_DOMAIN}}
+        subtitle: HolyArrs (trial)
+        server: my-docker
+        container: holyarrs
     - Indexer:
         icon: prowlarr
         href: https://indexer.{{HOMEPAGE_VAR_DOMAIN}}

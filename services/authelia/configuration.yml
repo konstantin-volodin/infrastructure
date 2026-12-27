@@ -127,3 +127,19 @@ identity_providers:
           - 'email'
           - 'profile'
         userinfo_signed_response_alg: 'none'
+
+      - client_id: 'jellyfin'
+        client_name: 'Jellyfin'
+        client_secret: '{{ env "JELLYFIN_OIDC_SECRET" }}'
+        authorization_policy: 'one_factor'
+        token_endpoint_auth_method: 'client_secret_post'
+        consent_mode: 'implicit'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris:
+          - 'https://watch.{{ env "DOMAIN" }}/sso/OID/redirect/authelia'
+        scopes:
+          - 'openid'
+          - 'profile'
+          - 'groups'
+        userinfo_signed_response_alg: 'none'
