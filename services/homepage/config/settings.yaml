@@ -1,3 +1,10 @@
 title: void
 theme: dark
 color: slate
+statusStyle: dot
+hideVersion: true
+
+layout:
+  Apps: {style: row, columns: 6}
+  Downloads: {style: row, columns: 6}
+  System: {style: row, columns: 6}
