@@ -4,24 +4,26 @@ Reproducible, container-first homelab. Infrastructure as code.
 
 ## Prerequisites
 
-- Ubuntu Server 24.04 LTS host (any Linux distro, but scripts are written for Ubuntu)
-- `git`, `just`
+- Ubuntu Server 24.04 LTS or later
 - ProtonVPN OpenVPN credentials and a Tailscale account
 
 ## Quick start
 
+Do the [steps before setup](docs/setup.md#before-just-setup) first: it turns off SSH password login.
+
 ```bash
-git clone git@github.com:Konstantin-Volodin/infrastructure.git
+sudo apt install just
+git clone https://github.com/Konstantin-Volodin/infrastructure.git
 cd infrastructure
 
-just setup      # asks for wifi, VPN and Tailscale logins, does the rest
+just setup      # asks for VPN and Tailscale logins, does the rest
 ```
 
 After that, `just up` applies any change and is safe to rerun.
 
 ## Docs
 
-- [Post-setup](docs/setup.md): the few steps left to do by hand
+- [Manual steps](docs/setup.md): what to do by hand, before and after `just setup`
 - [Storage](docs/storage.md): what lives where, deleting media, starting over
 - [Roadmap and hardware](docs/roadmap.md)
 
@@ -71,7 +73,6 @@ Apps with their own repo + compose stack, proxied in here (not started by `just 
 
 | Service        | URL                         | Status    | Description                                                          |
 |----------------|-----------------------------|-----------|---------------------------------------------------------------------|
-| [Montreal Pulse](https://github.com/Konstantin-Volodin/montreal-pulse) | `https://pulse.voxlab.home` | Installed | streaming stock trades dashboard |
 | [Odysseus](https://github.com/pewdiepie-archdaemon/odysseus) | `https://ai.voxlab.home` | Pending | self-hosted AI workspace (chat + agents + research) |
 
 ### Architecture
