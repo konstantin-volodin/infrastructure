@@ -24,11 +24,9 @@
         server: my-docker
         container: jellyfin
     - Budget:
-        icon: actual-budget
+        icon: mdi-wallet-outline
         href: https://budget.{{HOMEPAGE_VAR_DOMAIN}}
-        subtitle: Actual Budget
-        server: my-docker
-        container: actual_budget
+        subtitle: Spending
     - Pulse:
         icon: mdi-chart-line
         href: https://pulse.{{HOMEPAGE_VAR_DOMAIN}}

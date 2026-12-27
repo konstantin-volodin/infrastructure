@@ -66,7 +66,7 @@ After that, `just up` applies any change and is safe to rerun.
 | Jellyfin                 | `https://watch.voxlab.home/`     | Installed |
 | Prowlarr                 | `https://indexer.voxlab.home/`   | Installed |
 | qBittorrent + Gluetun    | `https://downloads.voxlab.home/` | Installed |
-| Actual Budget            | `https://budget.voxlab.home`     | Installed |
+| Budget                   | `https://budget.voxlab.home`     | Own page  |
 
 ### Custom services
 
@@ -80,7 +80,7 @@ Apps with their own repo + compose stack, proxied in here (not started by `just 
 
 ![How the services on void connect, coloured by type](docs/architecture.svg)
 
-- Login: Authelia guards every app. Immich, Mealie, Actual Budget, and Jellyfin send you there themselves; Caddy checks the rest
+- Login: Authelia guards every app. Immich, Mealie, and Jellyfin send you there themselves; Caddy checks the rest
 - Certificates: Caddy signs every `*.voxlab.home` name with an internal CA
 - DNS: Pi-hole points `*.voxlab.home` at void's Tailscale IP
 - Containers: Docker Compose per service with shared `proxy` network

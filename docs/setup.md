@@ -24,6 +24,8 @@ It ends by listing the first two steps below.
 
 **Authelia** (`https://auth.voxlab.home`): log in as `vox` with the password you chose during setup, and tick **remember me** to stay signed in for three months. Forgot it? Run `just password`.
 
+**Budget** (`https://budget.voxlab.home`): a page built elsewhere. Copy it over with `scp budget.html void:/srv/void/config/budget/index.html`.
+
 **Kavita** (`https://reader.voxlab.home`): click **Accept** the first time each browser opens it. On an install that predates this, setup leaves it alone; add the Authelia login under Settings → OpenID Connect with client `kavita` and `KAVITA_OIDC_SECRET` from `.env`.
 
 **Jellyfin** (`https://watch.voxlab.home`): nothing to do on a fresh install. `just up` creates the admin, adds the libraries, turns on QuickSync and signs you in through Authelia. On an install that predates this, your Jellyfin user must be named `vox` to be matched; otherwise sign in with your password once and link it at `/SSOViews/linking`. Phone and TV apps: use **Quick Connect** and approve the code in the browser. If Authelia is down, open `/web/#/login` and use `JELLYFIN_PASSWORD` from `.env` (or your old password).
@@ -51,7 +53,7 @@ For an install that had its own app accounts before single login:
 
 1. Back up `CONFIG_DIR`.
 2. Run `just up`, then `just sso-check`.
-3. Open Immich, Mealie, Actual Budget, and Jellyfin through Authelia. Check each opens your old account, with your data in it.
+3. Open Immich, Mealie, and Jellyfin through Authelia. Check each opens your old account, with your data in it.
 4. Only then turn off their password logins. For Jellyfin, set `JELLYFIN_ENABLE_PASSWORD_LOGIN=false` in its compose file.
 
-Keep the old local users: they may own your photos, recipes, and budgets.
+Keep the old local users: they may own your photos and recipes.

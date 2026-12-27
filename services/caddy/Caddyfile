@@ -43,9 +43,13 @@ recipes.{$DOMAIN} {
 	reverse_proxy mealie:9000
 }
 
+# One built page, so every path answers with it.
 budget.{$DOMAIN} {
 	tls internal
-	reverse_proxy actual_budget:5006
+	import authelia
+	root * /budget
+	rewrite * /index.html
+	file_server
 }
 
 pulse.{$DOMAIN} {

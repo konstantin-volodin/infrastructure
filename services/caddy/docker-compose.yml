@@ -11,6 +11,7 @@ services:
       - ${CONFIG_DIR}/caddy/data:/data
       - ${CONFIG_DIR}/caddy/config:/config
       - ${CONFIG_DIR}/ca:/pki:ro
+      - ${CONFIG_DIR}/budget:/budget:ro
     environment:
       DOMAIN: ${DOMAIN}
     networks:

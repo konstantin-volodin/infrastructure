@@ -29,7 +29,7 @@
   <path class="wire" d="M730 558V640" marker-end="url(#arrow)"/><text class="note" x="752" y="605">pick an app</text>
   <text class="name-home" x="60" y="693">Home</text><text class="note" x="60" y="720">everyday apps</text>
   <rect class="card home" x="320" y="654" width="248" height="88" rx="20"/><text class="mid" x="444" y="694">Mealie</text><text class="note mid" x="444" y="720">recipes</text>
-  <rect class="card home" x="606" y="654" width="248" height="88" rx="20"/><text class="mid" x="730" y="694">Actual</text><text class="note mid" x="730" y="720">budget</text>
+  <rect class="card home" x="606" y="654" width="248" height="88" rx="20"/><text class="mid" x="730" y="694">Budget</text><text class="note mid" x="730" y="720">spending</text>
   <text class="name-lib" x="60" y="819">Library</text><text class="note" x="60" y="846">photos, video, books</text>
   <rect class="card lib" x="320" y="780" width="248" height="88" rx="20"/><text class="mid" x="444" y="820">Immich</text><text class="note mid" x="444" y="846">photos</text>
   <rect class="card lib" x="606" y="780" width="248" height="88" rx="20"/><text class="mid" x="730" y="820">Jellyfin</text><text class="note mid" x="730" y="846">shows and movies</text>
