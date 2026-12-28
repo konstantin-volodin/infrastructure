@@ -24,7 +24,7 @@ It ends by listing the first two steps below.
 
 **Authelia** (`https://auth.voxlab.home`): log in as `vox` with the password you chose during setup, and tick **remember me** to stay signed in for three months. Forgot it? Run `just password`.
 
-**Norish** (`https://recipes.voxlab.home`): sign in first, the first account becomes the owner. To use the API, make a key in account settings → API keys and save it in `.env` as `NORISH_API_KEY`.
+**Norish** (`https://recipes.voxlab.home`): sign in first, the first account becomes the owner. Then run `just up` again to turn on its API key, `NORISH_API_KEY` in `.env`.
 
 **Budget** (`https://budget.voxlab.home`): a page built elsewhere. Copy it over with `scp budget.html void:/srv/void/config/budget/index.html`.
 
