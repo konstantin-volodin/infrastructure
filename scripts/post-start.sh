@@ -32,6 +32,9 @@ bash scripts/jellyfin.sh \
 bash scripts/kavita.sh \
     || warn "kavita setup incomplete — see log above; re-run 'just up'."
 
+bash scripts/norish.sh \
+    || warn "norish setup incomplete — see log above; re-run 'just up'."
+
 info "left for you, once:"
 info "  tailscale admin → DNS → add nameserver ${TAILSCALE_IP:-<tailscale ip>}, restricted to ${DOMAIN}"
 info "  each device: open http://ca.${DOMAIN} and trust the certificate"
