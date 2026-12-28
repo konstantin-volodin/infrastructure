@@ -65,7 +65,7 @@ detect_real_user() {
 }
 
 load_env_exports() {
-    [ -f "$ENV_FILE" ] || die "missing .env; run 'just env' first"
+    [ -f "$ENV_FILE" ] || die "missing .env; run 'just up' first"
     set -a
     # shellcheck source=../.env
     source "$ENV_FILE"

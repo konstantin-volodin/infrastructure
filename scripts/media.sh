@@ -17,7 +17,7 @@ configure_qbittorrent() {
     wait_for qbittorrent gcurl "$QBITTORRENT/app/version"
 
     # Caddy only lets signed-in people through, so no second login behind it.
-    # Seed forever: nothing retires a torrent on its own, `just reap` decides.
+    # Seed forever: nothing retires a torrent on its own, qbit-manage decides.
     gcurl "$QBITTORRENT/app/setPreferences" --data-urlencode "json={
         \"bypass_auth_subnet_whitelist_enabled\": true,
         \"bypass_auth_subnet_whitelist\": \"${PROXY_SUBNET}\",
@@ -56,7 +56,7 @@ indexer.update(enable=True, appProfileId=1, priority=25)
 print(json.dumps(indexer))' "$name" <<< "$schema")
         if gcurl -H "$key" -H "Content-Type: application/json" "$api" -d "$body" >/dev/null 2>&1
         then ok   "prowlarr: $name added."
-        else warn "prowlarr: adding $name failed; the site may be down. Re-run 'just media'."
+        else warn "prowlarr: adding $name failed; the site may be down. Re-run 'just up'."
         fi
     done
 }

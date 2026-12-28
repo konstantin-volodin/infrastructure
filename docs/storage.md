@@ -16,7 +16,7 @@ Containers never write into the repo. State lives in three roots, set in `.env`:
 
 Delete from HolyArrs or Jellyfin. The torrent still holds the file, so the space comes back only when [qbit-manage](https://github.com/StuffAnThings/qbit_manage) removes torrents with no library copy. It checks hourly and spares anything finished in the last day. Nothing else stops a torrent seeding.
 
-It ships disarmed. Run `just reap-preview` to see what it would remove, then set `REAP_DRY_RUN=false` in `.env` to arm it. Its log says `Deleted` in a dry run too, but the file is still there.
+It ships disarmed. Run `just logs qbit-manage` to see what it would remove, then set `REAP_DRY_RUN=false` in `.env` to arm it. Its log says `Deleted` in a dry run too, but the file is still there.
 
 ## Starting over
 
