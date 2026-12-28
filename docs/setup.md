@@ -14,8 +14,6 @@ Everything the scripts don't do.
 
 ## After `just setup`
 
-It ends by listing the first two steps below.
-
 **Tailscale**: admin console → DNS → Nameservers → add void's IP as a custom nameserver restricted to `voxlab.home`.
 
 **Certificate**: on each device, open `http://ca.voxlab.home` to download it, then trust it:
@@ -28,11 +26,11 @@ It ends by listing the first two steps below.
 
 **Budget** (`https://budget.voxlab.home`): a page built elsewhere. Copy it over with `scp budget.html void:/srv/void/config/budget/index.html`.
 
-**Kavita** (`https://reader.voxlab.home`): click **Accept** the first time each browser opens it. On an install that predates this, setup leaves it alone; add the Authelia login under Settings → OpenID Connect with client `kavita` and `KAVITA_OIDC_SECRET` from `.env`.
+**Kavita** (`https://reader.voxlab.home`): click **Accept** the first time each browser opens it.
 
-**Jellyfin** (`https://watch.voxlab.home`): nothing to do on a fresh install. `just up` creates the admin, adds the libraries, turns on QuickSync and signs you in through Authelia. On an install that predates this, your Jellyfin user must be named `vox` to be matched; otherwise sign in with your password once and link it at `/SSOViews/linking`. Phone and TV apps: use **Quick Connect** and approve the code in the browser. If Authelia is down, open `/web/#/login` and use `JELLYFIN_PASSWORD` from `.env` (or your old password).
+**Jellyfin** (`https://watch.voxlab.home`): on phone and TV apps, use **Quick Connect** and approve the code in the browser. If Authelia is down, open `/web/#/login` and use `JELLYFIN_PASSWORD` from `.env`.
 
-**HolyArrs** (`https://media.voxlab.home`): opens without a login once Authelia has let you in. Its settings live in [holyarrs.yml](../services/media-automation/holyarrs.yml), and `just up` applies them. Sensitive changes in the app still ask for a password: user `vox`, `HOLYARRS_PASSWORD` in `.env`.
+**HolyArrs** (`https://media.voxlab.home`): change settings in [holyarrs.yml](../services/media-automation/holyarrs.yml), then run `just up`. If the app asks for a password: user `vox`, `HOLYARRS_PASSWORD` in `.env`.
 
 **Odysseus** (`https://ai.voxlab.home`): clone [the repo](https://github.com/pewdiepie-archdaemon/odysseus) next to `infrastructure/`, `cp .env.example .env`, then set `ALLOWED_ORIGINS=https://ai.voxlab.home` and `SECURE_COOKIES=true` in `.env`. Join it to the proxy net with a `docker-compose.override.yml`:
 
@@ -47,15 +45,4 @@ networks:
 
 `docker compose up -d --build`, grab the admin password from `docker compose logs odysseus`, then Settings → Models → add the Anthropic API key (model `claude-opus-5-5`). void's 8 GB RAM means API models only — skip Cookbook local model serving until Odysseus moves to synapse.
 
-**Deleting media**: the reaper only reports until you arm it, see [Storage](storage.md).
-
-## Moving existing accounts
-
-For an install that had its own app accounts before single login:
-
-1. Back up `CONFIG_DIR`.
-2. Run `just up`.
-3. Open Immich and Jellyfin through Authelia. Check each opens your old account, with your data in it.
-4. Only then turn off their password logins. For Jellyfin, set `JELLYFIN_ENABLE_PASSWORD_LOGIN=false` in its compose file.
-
-Keep the old local users: they may own your photos and recipes.
+**Deleting media**: off until you turn it on, see [Storage](storage.md#deleting-media).
