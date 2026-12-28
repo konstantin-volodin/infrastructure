@@ -110,7 +110,7 @@ services:
       QBT_DRY_RUN: ${REAP_DRY_RUN:-true}
     volumes:
       # qbit-manage rewrites its own config to backfill defaults, so it cannot
-      # read one out of the repo. `just env` seeds qbit-manage.yml into here.
+      # read one out of the repo. `just up` seeds qbit-manage.yml into here.
       - ${CONFIG_DIR}/qbit-manage:/config
       # the same mount qBittorrent has, so paths and link counts agree
       - ${MEDIA_DIR}:/data

@@ -33,20 +33,12 @@ After that, `just up` applies any change and is safe to rerun.
 |--------------------------|-------------------------------------------|----------------------------------------------------------------|
 | `just`                   | show all available commands               | [justfile](justfile)                                           |
 | `just setup`             | new host, start to finish                 | [justfile](justfile)                                           |
-| `just prepare`           | linux setup                               | [scripts/prepare.sh](scripts/prepare.sh)                       |
-| `just env`               | sync .env file                            | [scripts/env.sh](scripts/env.sh)                               |
-| `just media`             | set up qBittorrent and Prowlarr           | [scripts/media.sh](scripts/media.sh)                           |
 | `just password`          | choose a new Authelia password            | [scripts/password.sh](scripts/password.sh)                     |
 | `just permissions`       | repair storage tree ownership             | [scripts/permissions.sh](scripts/permissions.sh)               |
-| `just reap-preview`      | show what `just reap` would remove        | [qbit-manage.yml](services/media-automation/qbit-manage.yml)   |
-| `just reap`              | remove torrents whose media was deleted   | [qbit-manage.yml](services/media-automation/qbit-manage.yml)   |
 | `just validate`          | check scripts, compose files, Caddyfile   | [scripts/validate.sh](scripts/validate.sh)                     |
-| `just sso-check`         | check apps can reach Authelia over TLS    | [scripts/check-sso.sh](scripts/check-sso.sh)                   |
 | `just up/down/restart`   | service management                        | [scripts/post-start.sh](scripts/post-start.sh)                 |
 | `just update`            | pull images, recreate only what changed   | [justfile](justfile)                                           |
 | `just logs [svc]`        | logs for the stack, or one service        |                                                                |
-| `just ps`                | show running services                     |                                                                |
-| `just pull`              | pull latest images                        |                                                                |
 
 ## Services
 
