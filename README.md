@@ -19,7 +19,7 @@ cd infrastructure
 just setup      # asks for VPN and Tailscale logins, does the rest
 ```
 
-After that, `just up` applies any change and is safe to rerun.
+After that, `just up` applies any change and is safe to rerun. Run `just` to see every command.
 
 ## Docs
 
@@ -27,44 +27,23 @@ After that, `just up` applies any change and is safe to rerun.
 - [Storage](docs/storage.md): what lives where, deleting media, starting over
 - [Roadmap and hardware](docs/roadmap.md)
 
-## Commands
-
-| Command                  | What it does                              | Script                                                         |
-|--------------------------|-------------------------------------------|----------------------------------------------------------------|
-| `just`                   | show all available commands               | [justfile](justfile)                                           |
-| `just setup`             | new host, start to finish                 | [justfile](justfile)                                           |
-| `just password`          | choose a new Authelia password            | [scripts/password.sh](scripts/password.sh)                     |
-| `just permissions`       | repair storage tree ownership             | [scripts/permissions.sh](scripts/permissions.sh)               |
-| `just validate`          | check scripts, compose files, Caddyfile   | [scripts/validate.sh](scripts/validate.sh)                     |
-| `just up/down/restart`   | service management                        | [scripts/post-start.sh](scripts/post-start.sh)                 |
-| `just update`            | pull images, recreate only what changed   | [justfile](justfile)                                           |
-| `just logs [svc]`        | logs for the stack, or one service        |                                                                |
-
 ## Services
 
-| Service                  | URL                              | Status    |
-|--------------------------|----------------------------------|-----------|
-| Caddy                    | -                                | Installed |
-| Pi-hole                  | `https://dns.voxlab.home/admin/` | Installed |
-| Authelia                 | `https://auth.voxlab.home`       | Installed |
-| Immich                   | `https://photos.voxlab.home`     | Installed |
-| Norish                   | `https://recipes.voxlab.home`    | Installed |
-| Homepage                 | `https://apps.voxlab.home`       | Installed |
-| Book Reader              | `https://reader.voxlab.home/`    | Kavita    |
-| Book Downloader          | `https://books.voxlab.home/`     | Shelfmark |
-| HolyArrs                 | `https://media.voxlab.home/`     | Installed |
-| Jellyfin                 | `https://watch.voxlab.home/`     | Installed |
-| Prowlarr                 | `https://indexer.voxlab.home/`   | Installed |
-| qBittorrent + Gluetun    | `https://downloads.voxlab.home/` | Installed |
-| Budget                   | `https://budget.voxlab.home`     | Own page  |
-
-### Custom services
-
-Apps with their own repo + compose stack, proxied in here (not started by `just up`).
-
-| Service        | URL                         | Status    | Description                                                          |
-|----------------|-----------------------------|-----------|---------------------------------------------------------------------|
-| [Odysseus](https://github.com/pewdiepie-archdaemon/odysseus) | `https://ai.voxlab.home` | Pending | self-hosted AI workspace (chat + agents + research) |
+| Service                                | URL                              |
+|----------------------------------------|----------------------------------|
+| Homepage, links to everything          | `https://apps.voxlab.home`       |
+| Immich, photos                         | `https://photos.voxlab.home`     |
+| Jellyfin, shows and movies             | `https://watch.voxlab.home`      |
+| Kavita, books                          | `https://reader.voxlab.home`     |
+| Norish, recipes                        | `https://recipes.voxlab.home`    |
+| Budget, my own page                    | `https://budget.voxlab.home`     |
+| HolyArrs, gets shows and movies        | `https://media.voxlab.home`      |
+| Shelfmark, gets books                  | `https://books.voxlab.home`      |
+| Prowlarr, searches for Shelfmark       | `https://indexer.voxlab.home`    |
+| qBittorrent, behind the Gluetun VPN    | `https://downloads.voxlab.home`  |
+| Authelia, login                        | `https://auth.voxlab.home`       |
+| Pi-hole, DNS                           | `https://dns.voxlab.home/admin/` |
+| [Odysseus](docs/setup.md#after-just-setup), AI workspace, planned | `https://ai.voxlab.home` |
 
 ### Architecture
 

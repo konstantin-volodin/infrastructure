@@ -29,10 +29,13 @@ up:
     sudo {{compose}} up -d --remove-orphans
     sudo bash scripts/post-start.sh
     sudo {{compose}} restart caddy authelia homepage holyarrs immich-server
+# stop everything
 down:
     sudo {{compose}} down --remove-orphans
+# recreate every container
 restart: down up
 
+# pull new images and apply them
 update:
     @echo "  [·] ===== update run: $(date -Is) ====="
     sudo {{compose}} pull --quiet
@@ -41,9 +44,11 @@ update:
     @echo "  [✓] images pulled; changed services recreated."
 
 ## ===== check =====
+# check scripts, compose files and Caddyfile
 validate:
     sudo bash scripts/validate.sh
 
 ## ===== inspect =====
+# follow logs, for everything or one service
 logs service="":
     sudo {{compose}} logs -f --tail=200 {{service}}
