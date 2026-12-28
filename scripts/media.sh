@@ -1,220 +1,70 @@
 #!/bin/bash
-# Wires up the media stack mesh. Idempotent.
+# Sets up qBittorrent, and the indexers Shelfmark searches through Prowlarr.
+# Safe to rerun.
 
 set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
+QBITTORRENT="http://localhost:8080/api/v2"
+PROWLARR="http://localhost:9696"
+INDEXERS=(thepiratebay limetorrents yts nyaasi)
 
-gcurl() { docker run --rm --network "container:gluetun" "$CURL_IMAGE" -fsS --max-time 20 "$@"; }
-
-wait_http() {
-    for _ in {1..60}; do
-        gcurl -o /dev/null "$1" 2>/dev/null && { ok "$2 ready."; return; } || sleep 2
-    done
-    warn "$2 unreachable after 120s."; return 1
-}
-
-api_key() {
-    local f="${CONFIG_DIR}/$1/config.xml"
-    for _ in {1..30}; do
-        [ -f "$f" ] && grep -q '<ApiKey>' "$f" && { sed -n 's:.*<ApiKey>\(.*\)</ApiKey>.*:\1:p' "$f"; return; } || sleep 2
-    done
-    return 1
-}
+gcurl() { app_curl gluetun "$@"; }
 
 
 configure_qbittorrent() {
-    wait_http "http://localhost:8080/api/v2/app/version" "qBittorrent" || return 0
+    wait_for qbittorrent gcurl "$QBITTORRENT/app/version"
 
-    local base="http://localhost:8080/api/v2/torrents"
-    set_category() {
-        local args=(--data-urlencode "category=$1" --data-urlencode "savePath=$2")
-        if   gcurl -X POST "${base}/createCategory" "${args[@]}" >/dev/null 2>&1 \
-          || gcurl -X POST "${base}/editCategory"   "${args[@]}" >/dev/null 2>&1
-        then ok   "qBittorrent: '$1' → $2"
-        else warn "qBittorrent: '$1' → $2 failed."
-        fi
-    }
+    # Caddy only lets signed-in people through, so no second login behind it.
+    # Seed forever: nothing retires a torrent on its own, `just reap` decides.
+    gcurl "$QBITTORRENT/app/setPreferences" --data-urlencode "json={
+        \"bypass_auth_subnet_whitelist_enabled\": true,
+        \"bypass_auth_subnet_whitelist\": \"${PROXY_SUBNET}\",
+        \"max_ratio_enabled\": false,
+        \"max_seeding_time_enabled\": false,
+        \"max_inactive_seeding_time_enabled\": false}"
 
-    # Caddy only lets signed-in people through.
-    if gcurl -X POST "http://localhost:8080/api/v2/app/setPreferences" --data-urlencode \
-        "json={\"bypass_auth_subnet_whitelist_enabled\":true,\"bypass_auth_subnet_whitelist\":\"${PROXY_SUBNET}\"}" >/dev/null 2>&1
-    then ok   "qBittorrent: no second login behind Caddy."
-    else warn "qBittorrent: could not trust the proxy network."
-    fi
+    # Those miss torrents carrying their own limits; -1 is unlimited.
+    gcurl "$QBITTORRENT/torrents/setShareLimits" -d hashes=all \
+        -d ratioLimit=-1 -d seedingTimeLimit=-1 -d inactiveSeedingTimeLimit=-1 \
+        -d shareLimitAction=Default -d shareLimitsMode=Default
 
-    set_category books  /data/books
-    set_category tv     /data/downloads/tv
-    set_category movies /data/downloads/movies
+    local books=(-d category=books -d savePath=/data/books)
+    gcurl "$QBITTORRENT/torrents/createCategory" "${books[@]}" 2>/dev/null \
+        || gcurl "$QBITTORRENT/torrents/editCategory" "${books[@]}"
+    ok "qbittorrent configured."
 }
 
-# Seed forever — nothing retires a torrent on its own, `just reap` decides.
-configure_seeding() {
-    local prefs='{"max_ratio_enabled":false,"max_seeding_time_enabled":false,"max_inactive_seeding_time_enabled":false}'
-
-    if gcurl -X POST "http://localhost:8080/api/v2/app/setPreferences" \
-            --data-urlencode "json=${prefs}" >/dev/null 2>&1
-    then ok   "qBittorrent: seeding limits disabled globally."
-    else warn "qBittorrent: could not disable global seeding limits."
-    fi
-
-    # Global prefs miss torrents carrying their own limits; -1 is unlimited.
-    if gcurl -X POST "http://localhost:8080/api/v2/torrents/setShareLimits" \
-            --data-urlencode "hashes=all" \
-            --data-urlencode "ratioLimit=-1" \
-            --data-urlencode "seedingTimeLimit=-1" \
-            --data-urlencode "inactiveSeedingTimeLimit=-1" \
-            --data-urlencode "shareLimitAction=Default" \
-            --data-urlencode "shareLimitsMode=Default" >/dev/null 2>&1
-    then ok   "qBittorrent: existing torrents set to seed indefinitely."
-    else warn "qBittorrent: could not clear per-torrent share limits."
-    fi
-}
-
-DC_BODY_TEMPLATE='{
-  "enable": true, "protocol": "torrent", "priority": 1,
-  "name": "qBittorrent", "implementation": "QBittorrent",
-  "configContract": "QBittorrentSettings",
-  "fields": [
-    {"name": "host",     "value": "localhost"},
-    {"name": "port",     "value": 8080},
-    {"name": "category", "value": "__CAT__"},
-    {"name": "useSsl",   "value": false}
-  ]
-}'
-configure_arr() {
-    local label=$1 port=$2 cfg=$3 cat=$4 root=$5
-    wait_http "http://localhost:${port}/ping" "$label" || return 0
-
-    local key
-    key=$(api_key "$cfg") || { warn "$label API key not found."; return 0; }
-    local base="http://localhost:${port}/api/v3"
-
-    local dc_url="${base}/downloadclient"
-    local dc_marker='"name": *"qBittorrent"'
-    local dc_body="${DC_BODY_TEMPLATE//__CAT__/$cat}"
-    local dc_desc="qBittorrent download client (category '${cat}')"
-
-    local rf_url="${base}/rootfolder"
-    local rf_marker="\"path\": *\"${root}\""
-    local rf_body="{\"path\":\"${root}\"}"
-    local rf_desc="root folder ${root}"
-
-    ensure() {
-        local current
-        current=$(gcurl -H "X-Api-Key: $key" "$1" 2>/dev/null) \
-            || { warn "$label $4 lookup failed."; return 0; }
-        if   grep -q "$2" <<< "$current"
-        then ok   "$label $4 already configured."
-        elif gcurl -H "X-Api-Key: $key" -H "Content-Type: application/json" \
-                -X POST "$1" -d "$3" >/dev/null 2>&1
-        then ok   "$label → $4 added."
-        else warn "$label $4 POST failed."
-        fi
-    }
-
-    ensure "$dc_url" "$dc_marker" "$dc_body" "$dc_desc"
-    ensure "$rf_url" "$rf_marker" "$rf_body" "$rf_desc"
-}
-
-APP_BODY_TEMPLATE='{
-  "name": "__APP__", "implementation": "__APP__",
-  "configContract": "__APP__Settings", "syncLevel": "fullSync",
-  "fields": [
-    {"name": "prowlarrUrl",    "value": "http://localhost:9696"},
-    {"name": "baseUrl",        "value": "__BASE_URL__"},
-    {"name": "apiKey",         "value": "__API_KEY__"},
-    {"name": "syncCategories", "value": [__CATEGORIES__]}
-  ]
-}'
-configure_prowlarr() {
-    wait_http "http://localhost:9696/ping" "Prowlarr" || return 0
-
-    local pkey son_key rad_key apps
-    pkey=$(api_key prowlarr)  || { warn "Prowlarr API key not found."; return 0; }
-    son_key=$(api_key sonarr) || { warn "Sonarr API key not found."; return 0; }
-    rad_key=$(api_key radarr) || { warn "Radarr API key not found."; return 0; }
-    local apps_url="http://localhost:9696/api/v1/applications"
-    apps=$(gcurl -H "X-Api-Key: $pkey" "$apps_url" 2>/dev/null) \
-        || { warn "Prowlarr app lookup failed."; return 0; }
-
-    local son_name="Sonarr"
-    local son_url="http://localhost:8989"
-    local son_cats="5000,5010,5020,5030,5040,5045,5050"
-
-    local rad_name="Radarr"
-    local rad_url="http://localhost:7878"
-    local rad_cats="2000,2010,2020,2030,2040,2045,2050,2060"
-
-    link_app() {
-        local name=$1 url=$2 key=$3 cats=$4
-        local body="$APP_BODY_TEMPLATE"
-        body="${body//__APP__/$name}"
-        body="${body//__BASE_URL__/$url}"
-        body="${body//__API_KEY__/$key}"
-        body="${body//__CATEGORIES__/$cats}"
-
-        if   grep -q "\"name\": *\"$name\"" <<< "$apps"
-        then ok   "Prowlarr: $name already linked."
-        elif gcurl -H "X-Api-Key: $pkey" -H "Content-Type: application/json" \
-                -X POST "$apps_url" -d "$body" >/dev/null 2>&1
-        then ok   "Prowlarr → $name linked (full sync)."
-        else warn "Prowlarr: linking $name failed."
-        fi
-    }
-
-    link_app "$son_name" "$son_url" "$son_key" "$son_cats"
-    link_app "$rad_name" "$rad_url" "$rad_key" "$rad_cats"
-}
-
-# name in Prowlarr's list | definition
-INDEXERS=(
-    "The Pirate Bay|thepiratebay"
-    "LimeTorrents|limetorrents"
-    "YTS|yts"
-    "Nyaa|nyaasi"
-)
 add_indexers() {
-    local key base="http://localhost:9696/api/v1/indexer"
-    key=$(api_key prowlarr) || { warn "Prowlarr API key not found."; return 0; }
-    local current schema
-    current=$(gcurl -H "X-Api-Key: $key" "$base") \
-        && schema=$(gcurl -H "X-Api-Key: $key" "${base}/schema") \
-        || { warn "Prowlarr indexer lookup failed."; return 0; }
+    wait_for prowlarr gcurl "$PROWLARR/ping"
 
-    local entry name definition body
-    for entry in "${INDEXERS[@]}"; do
-        IFS='|' read -r name definition <<< "$entry"
-        if grep -q "\"definitionName\": *\"${definition}\"" <<< "$current"; then
-            ok "Prowlarr: ${name} already added."
+    local api="$PROWLARR/api/v1/indexer" key="X-Api-Key: $PROWLARR_API_KEY"
+    local current schema name body
+    current=$(gcurl -H "$key" "$api")
+    schema=$(gcurl -H "$key" "$api/schema")
+
+    for name in "${INDEXERS[@]}"; do
+        if grep -q "\"definitionName\": *\"$name\"" <<< "$current"; then
+            ok "prowlarr: $name already added."
             continue
         fi
         body=$(python3 -c '
 import json, sys
 indexer = next(i for i in json.load(sys.stdin) if i["definitionName"] == sys.argv[1])
 indexer.update(enable=True, appProfileId=1, priority=25)
-print(json.dumps(indexer))' "$definition" <<< "$schema") \
-            && gcurl -X POST "$base" -H "X-Api-Key: $key" \
-                -H "Content-Type: application/json" -d "$body" >/dev/null 2>&1 \
-            && ok "Prowlarr → ${name} added." \
-            || warn "Prowlarr: adding ${name} failed; the site may be down. Re-run 'just media'."
+print(json.dumps(indexer))' "$name" <<< "$schema")
+        if gcurl -H "$key" -H "Content-Type: application/json" "$api" -d "$body" >/dev/null 2>&1
+        then ok   "prowlarr: $name added."
+        else warn "prowlarr: adding $name failed; the site may be down. Re-run 'just media'."
+        fi
     done
 }
 
 
-main() {
-    require_root
-    load_env_exports
+require_root
+load_env_exports
 
-    info "configuring media stack mesh..."
-    configure_qbittorrent
-    configure_seeding
-    configure_arr Sonarr 8989 sonarr tv     /data/tv
-    configure_arr Radarr 7878 radarr movies /data/movies
-    configure_prowlarr
-    add_indexers
-    ok "media stack mesh configured."
-}
-
-main "$@"
+info "configuring qbittorrent and prowlarr..."
+configure_qbittorrent
+add_indexers

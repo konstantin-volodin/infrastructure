@@ -10,11 +10,11 @@ Containers never write into the repo. State lives in three roots, set in `.env`:
 
 - Keep `CONFIG_DIR` on a local disk. Databases corrupt over NFS/SMB.
 - `MEDIA_DIR` can move to a NAS: `mv` it and change `.env`. Keep downloads inside it, or every import becomes a full copy.
-- If Sonarr, Radarr, and Jellyfin all stop deleting, some files belong to the wrong user. Run `just permissions`.
+- If HolyArrs and Jellyfin stop deleting, some files belong to the wrong user. Run `just permissions`.
 
 ## Deleting media
 
-Delete from Sonarr, Radarr, or Jellyfin. The torrent still holds the file, so the space comes back only when [qbit-manage](https://github.com/StuffAnThings/qbit_manage) removes torrents with no library copy. It checks hourly and spares anything finished in the last day. Nothing else stops a torrent seeding.
+Delete from HolyArrs or Jellyfin. The torrent still holds the file, so the space comes back only when [qbit-manage](https://github.com/StuffAnThings/qbit_manage) removes torrents with no library copy. It checks hourly and spares anything finished in the last day. Nothing else stops a torrent seeding.
 
 It ships disarmed. Run `just reap-preview` to see what it would remove, then set `REAP_DRY_RUN=false` in `.env` to arm it. Its log says `Deleted` in a dry run too, but the file is still there.
 

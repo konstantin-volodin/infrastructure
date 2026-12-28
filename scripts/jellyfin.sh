@@ -12,19 +12,12 @@ TOKEN=""
 
 api() {
     local method=$1 path=$2 body=${3:-}
-    docker run --rm --network container:jellyfin "$CURL_IMAGE" -fsS --max-time 30 \
-        -X "$method" "http://localhost:8096${path}" \
+    app_curl jellyfin -X "$method" "http://localhost:8096${path}" \
         -H "Authorization: ${CLIENT}${TOKEN:+, Token=\"$TOKEN\"}" \
         -H "Content-Type: application/json" ${body:+-d "$body"}
 }
 
-wait_ready() {
-    for _ in {1..60}; do
-        [ "$(api GET /health 2>/dev/null)" = Healthy ] && return
-        sleep 2
-    done
-    die "jellyfin unreachable after 120s"
-}
+healthy() { [ "$(api GET /health)" = Healthy ]; }
 
 create_admin() {
     api GET  /Startup/User > /dev/null
@@ -66,7 +59,7 @@ main() {
     load_env_exports
 
     info "configuring jellyfin..."
-    wait_ready
+    wait_for jellyfin healthy
     if [ "$(api GET /System/Info/Public | json StartupWizardCompleted)" = False ]; then
         create_admin
     fi

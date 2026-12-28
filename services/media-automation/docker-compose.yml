@@ -65,38 +65,7 @@ services:
     volumes:
       - ${CONFIG_DIR}/prowlarr:/config
 
-  sonarr:
-    container_name: sonarr
-    image: lscr.io/linuxserver/sonarr:latest
-    restart: always
-    network_mode: "service:gluetun"
-    depends_on:
-      - gluetun
-    environment:
-      <<: *user
-      SONARR__AUTH__METHOD: External
-      SONARR__AUTH__REQUIRED: DisabledForLocalAddresses
-    volumes:
-      - ${CONFIG_DIR}/sonarr:/config
-      - ${MEDIA_DIR}:/data
-
-  radarr:
-    container_name: radarr
-    image: lscr.io/linuxserver/radarr:latest
-    restart: always
-    network_mode: "service:gluetun"
-    depends_on:
-      - gluetun
-    environment:
-      <<: *user
-      RADARR__AUTH__METHOD: External
-      RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
-    volumes:
-      - ${CONFIG_DIR}/radarr:/config
-      - ${MEDIA_DIR}:/data
-
-  # On trial as one replacement for Sonarr, Radarr and Prowlarr. Runs beside
-  # them; settings live in holyarrs.yml.
+  # Finds and files shows and movies. Settings live in holyarrs.yml.
   holyarrs:
     container_name: holyarrs
     image: holyarrs/holyarrs:1.4.16
@@ -118,7 +87,7 @@ services:
       - ${CONFIG_DIR}/holyarrs:/config
       - ${MEDIA_DIR}:/data
 
-  # Sonarr and Radarr import by hardlink, so deleting from their UI drops one
+  # HolyArrs imports by hardlink, so deleting from its UI drops one
   # name and qBittorrent keeps seeding the other. This tags those torrents noHL
   # and removes them once they have finished seeding — see qbit-manage.yml.
   qbit-manage:

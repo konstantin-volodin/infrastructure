@@ -29,18 +29,12 @@
         description: My spending
 
 - Downloads:
-    - Shows:
-        icon: sonarr
-        href: https://shows.{{HOMEPAGE_VAR_DOMAIN}}
-        description: Sonarr
+    - Shows and movies:
+        icon: mdi-movie-search-#22d3ee
+        href: https://media.{{HOMEPAGE_VAR_DOMAIN}}
+        description: HolyArrs
         server: my-docker
-        container: sonarr
-    - Movies:
-        icon: radarr
-        href: https://movies.{{HOMEPAGE_VAR_DOMAIN}}
-        description: Radarr
-        server: my-docker
-        container: radarr
+        container: holyarrs
     - Get books:
         icon: shelfmark
         href: https://books.{{HOMEPAGE_VAR_DOMAIN}}
@@ -59,12 +53,6 @@
         description: Prowlarr
         server: my-docker
         container: prowlarr
-    - All in one:
-        icon: mdi-movie-search-#22d3ee
-        href: https://media.{{HOMEPAGE_VAR_DOMAIN}}
-        description: HolyArrs, trial
-        server: my-docker
-        container: holyarrs
 
 - System:
     - Login:

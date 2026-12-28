@@ -284,13 +284,6 @@ create_docker_network() {
     ok "proxy network ready."
 }
 
-# The qbit-manage container schedules its own reaping now.
-remove_reap_cron() {
-    [ -e /etc/cron.d/void-reap ] || return 0
-    rm -f /etc/cron.d/void-reap
-    ok "removed the old host reap cron — qbit-manage schedules itself."
-}
-
 
 main() {
     require_root
@@ -313,7 +306,6 @@ main() {
     install_jellyfin_sso
 
     create_docker_network
-    remove_reap_cron
 }
 
 main "$@"

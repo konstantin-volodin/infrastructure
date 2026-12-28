@@ -39,10 +39,8 @@
   <rect class="card disk" x="320" y="978" width="820" height="88" rx="20"/><text class="mid" x="730" y="1018">Media folder</text><text class="note mid" x="730" y="1044">photos, shows, movies and books</text>
   <path class="wire" d="M730 1162V1080" marker-end="url(#arrow)"/><text class="note" x="752" y="1127">finished downloads</text>
   <text class="name-down" x="60" y="1215">Downloads</text><text class="note" x="60" y="1242">all behind the VPN</text>
-  <rect class="card down" x="320" y="1176" width="248" height="88" rx="20"/><text class="mid" x="444" y="1216">Sonarr</text><text class="note mid" x="444" y="1242">shows</text>
-  <rect class="card down" x="606" y="1176" width="248" height="88" rx="20"/><text class="mid" x="730" y="1216">Radarr</text><text class="note mid" x="730" y="1242">movies</text>
+  <rect class="card down" x="320" y="1176" width="248" height="88" rx="20"/><text class="mid" x="444" y="1216">HolyArrs</text><text class="note mid" x="444" y="1242">shows and movies</text>
+  <rect class="card down" x="606" y="1176" width="248" height="88" rx="20"/><text class="mid" x="730" y="1216">qBittorrent</text><text class="note mid" x="730" y="1242">torrents</text>
   <rect class="card down" x="892" y="1176" width="248" height="88" rx="20"/><text class="mid" x="1016" y="1216">Shelfmark</text><text class="note mid" x="1016" y="1242">books</text>
-  <rect class="card down" x="320" y="1302" width="248" height="88" rx="20"/><text class="mid" x="444" y="1342">Prowlarr</text><text class="note mid" x="444" y="1368">searches</text>
-  <rect class="card down" x="606" y="1302" width="248" height="88" rx="20"/><text class="mid" x="730" y="1342">qBittorrent</text><text class="note mid" x="730" y="1368">torrents</text>
-  <rect class="card down" x="892" y="1302" width="248" height="88" rx="20"/><text class="mid" x="1016" y="1342">HolyArrs</text><text class="note mid" x="1016" y="1368">on trial</text>
+  <rect class="card down" x="892" y="1302" width="248" height="88" rx="20"/><text class="mid" x="1016" y="1342">Prowlarr</text><text class="note mid" x="1016" y="1368">searches for books</text>
 </svg>

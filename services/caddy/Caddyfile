@@ -94,18 +94,6 @@ reader.{$DOMAIN} {
 	reverse_proxy kavita:5000
 }
 
-shows.{$DOMAIN} {
-	tls internal
-	import authelia
-	reverse_proxy gluetun:8989
-}
-
-movies.{$DOMAIN} {
-	tls internal
-	import authelia
-	reverse_proxy gluetun:7878
-}
-
 media.{$DOMAIN} {
 	tls internal
 	import authelia
