@@ -17,7 +17,8 @@ services:
       TZ: ${TIMEZONE}
       VPN_SERVICE_PROVIDER: protonvpn
       VPN_TYPE: openvpn
-      OPENVPN_USER: ${PROTONVPN_OPENVPN_USER}
+      # +pmp asks Proton for port forwarding; gluetun quits after 2.5h without it
+      OPENVPN_USER: ${PROTONVPN_OPENVPN_USER}+pmp
       OPENVPN_PASSWORD: ${PROTONVPN_OPENVPN_PASSWORD}
       SERVER_COUNTRIES: ${VPN_SERVER_COUNTRIES:-Canada}
       FREE_ONLY: ${PROTONVPN_FREE_ONLY:-off}
