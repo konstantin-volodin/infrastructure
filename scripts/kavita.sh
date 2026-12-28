@@ -11,18 +11,9 @@ TOKEN=""
 
 api() {
     local method=$1 path=$2 body=${3:-}
-    docker run --rm --network container:kavita "$CURL_IMAGE" -fsS --max-time 30 \
-        -X "$method" "http://localhost:5000/api${path}" \
+    app_curl kavita -X "$method" "http://localhost:5000/api${path}" \
         ${TOKEN:+-H "Authorization: Bearer $TOKEN"} \
         -H "Content-Type: application/json" ${body:+-d "$body"}
-}
-
-wait_ready() {
-    for _ in {1..60}; do
-        api GET /health >/dev/null 2>&1 && return
-        sleep 2
-    done
-    die "kavita unreachable after 120s"
 }
 
 # Kavita links the Authelia login to this account by email.
@@ -78,7 +69,7 @@ main() {
     load_env_exports
 
     info "configuring kavita..."
-    wait_ready
+    wait_for kavita api GET /health
     if [ "$(api GET /Admin/exists)" = false ]; then
         create_admin
     elif ! sign_in; then

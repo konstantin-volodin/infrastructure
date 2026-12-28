@@ -1,8 +1,8 @@
 # Reaping torrents whose library copy is gone.
 #
-# Sonarr and Radarr import by hardlink, so a finished torrent has two names on
-# disk: the download and the library entry. Deleting from the Jellyfin, Sonarr
-# or Radarr UI drops the library name and qBittorrent keeps seeding the other.
+# HolyArrs imports by hardlink, so a finished torrent has two names on disk:
+# the download and the library entry. Deleting from the Jellyfin or HolyArrs UI
+# drops the library name and qBittorrent keeps seeding the other.
 # Link count is the tell — one name means nothing in the library wants it.
 #
 # Nothing here removes a torrent on a timer. Removal is gated on that missing
@@ -33,13 +33,9 @@ directory:
   root_dir: /data/downloads
 
 cat:
-  tv: /data/downloads/tv
-  movies: /data/downloads/movies
   holyarrs: /data/downloads/holyarrs
 
 nohardlinks:
-  tv:
-  movies:
   holyarrs:
 
 share_limits:

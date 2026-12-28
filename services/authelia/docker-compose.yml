@@ -21,7 +21,6 @@ services:
       - authelia-redis
     volumes:
       - ./configuration.yml:/config/configuration.yml:ro
-      - ./assets:/config/assets:ro
       - ${CONFIG_DIR}/authelia:/data
     networks:
       - proxy

@@ -32,7 +32,7 @@ It ends by listing the first two steps below.
 
 **Jellyfin** (`https://watch.voxlab.home`): nothing to do on a fresh install. `just up` creates the admin, adds the libraries, turns on QuickSync and signs you in through Authelia. On an install that predates this, your Jellyfin user must be named `vox` to be matched; otherwise sign in with your password once and link it at `/SSOViews/linking`. Phone and TV apps: use **Quick Connect** and approve the code in the browser. If Authelia is down, open `/web/#/login` and use `JELLYFIN_PASSWORD` from `.env` (or your old password).
 
-**HolyArrs** (`https://media.voxlab.home`, on trial): opens without a login once Authelia has let you in. Its settings live in [holyarrs.yml](../services/media-automation/holyarrs.yml), and `just up` applies them. Sensitive changes in the app still ask for a password: user `vox`, `HOLYARRS_PASSWORD` in `.env`. To bring over what Sonarr and Radarr know, use Settings → Import from Old Apps. It only reads from them.
+**HolyArrs** (`https://media.voxlab.home`): opens without a login once Authelia has let you in. Its settings live in [holyarrs.yml](../services/media-automation/holyarrs.yml), and `just up` applies them. Sensitive changes in the app still ask for a password: user `vox`, `HOLYARRS_PASSWORD` in `.env`.
 
 **Odysseus** (`https://ai.voxlab.home`): clone [the repo](https://github.com/pewdiepie-archdaemon/odysseus) next to `infrastructure/`, `cp .env.example .env`, then set `ALLOWED_ORIGINS=https://ai.voxlab.home` and `SECURE_COOKIES=true` in `.env`. Join it to the proxy net with a `docker-compose.override.yml`:
 

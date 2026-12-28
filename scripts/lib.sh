@@ -34,7 +34,17 @@ env_set() {
 
 ## ===== apis =====
 
-CURL_IMAGE="curlimages/curl:8.11.1"
+# curl from inside a container's network: app_curl <container> <curl args>
+app_curl() { docker run --rm --network "container:$1" curlimages/curl:8.11.1 -fsS --max-time 30 "${@:2}"; }
+
+# wait_for <name> <command that succeeds once it is up>
+wait_for() {
+    for _ in {1..60}; do
+        "${@:2}" >/dev/null 2>&1 && return
+        sleep 2
+    done
+    die "$1 unreachable after 120s"
+}
 
 # print one key of the JSON object on stdin
 json() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
@@ -69,7 +79,7 @@ load_env_exports() {
 # postgres owns its data as 999; authelia, caddy and pi-hole run as root.
 user_dirs() {
     printf '%s\n' \
-        "$CONFIG_DIR"/{qbittorrent,qbit-manage,holyarrs,prowlarr,sonarr,radarr} \
+        "$CONFIG_DIR"/{qbittorrent,qbit-manage,holyarrs,prowlarr} \
         "$CONFIG_DIR"/{jellyfin,shelfmark,kavita,budget} \
         "$MEDIA_DIR"/{downloads,tv,movies,books,comics,photos} \
         "$MEDIA_DIR"/downloads/holyarrs \

@@ -35,7 +35,7 @@ After that, `just up` applies any change and is safe to rerun.
 | `just setup`             | new host, start to finish                 | [justfile](justfile)                                           |
 | `just prepare`           | linux setup                               | [scripts/prepare.sh](scripts/prepare.sh)                       |
 | `just env`               | sync .env file                            | [scripts/env.sh](scripts/env.sh)                               |
-| `just media`             | wire up media stack mesh                  | [scripts/media.sh](scripts/media.sh)                           |
+| `just media`             | set up qBittorrent and Prowlarr           | [scripts/media.sh](scripts/media.sh)                           |
 | `just password`          | choose a new Authelia password            | [scripts/password.sh](scripts/password.sh)                     |
 | `just permissions`       | repair storage tree ownership             | [scripts/permissions.sh](scripts/permissions.sh)               |
 | `just reap-preview`      | show what `just reap` would remove        | [qbit-manage.yml](services/media-automation/qbit-manage.yml)   |
@@ -60,9 +60,7 @@ After that, `just up` applies any change and is safe to rerun.
 | Homepage                 | `https://apps.voxlab.home`       | Installed |
 | Book Reader              | `https://reader.voxlab.home/`    | Kavita    |
 | Book Downloader          | `https://books.voxlab.home/`     | Shelfmark |
-| Sonarr                   | `https://shows.voxlab.home/`     | Installed |
-| Radarr                   | `https://movies.voxlab.home/`    | Installed |
-| HolyArrs                 | `https://media.voxlab.home/`     | On trial  |
+| HolyArrs                 | `https://media.voxlab.home/`     | Installed |
 | Jellyfin                 | `https://watch.voxlab.home/`     | Installed |
 | Prowlarr                 | `https://indexer.voxlab.home/`   | Installed |
 | qBittorrent + Gluetun    | `https://downloads.voxlab.home/` | Installed |
