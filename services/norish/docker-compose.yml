@@ -1,0 +1,58 @@
+services:
+  norish:
+    container_name: norish
+    image: norishapp/norish:v0.28.0-beta
+    restart: always
+    environment:
+      TZ: ${TIMEZONE}
+      AUTH_URL: https://norish.${DOMAIN}
+      DATABASE_URL: postgres://postgres:${NORISH_DB_PASSWORD}@norish-postgres:5432/norish
+      VALKEY_URL: valkey://norish-valkey:6379
+      OBSCURA_ENDPOINT: ws://norish-obscura:9222
+      OBSCURA_CDP_TOKEN: ${NORISH_OBSCURA_TOKEN}
+      NODE_EXTRA_CA_CERTS: /etc/ssl/certs/combined-ca.crt
+      OIDC_NAME: Authelia
+      OIDC_ISSUER: https://auth.${DOMAIN}
+      OIDC_CLIENT_ID: norish
+      OIDC_CLIENT_SECRET: ${NORISH_OIDC_SECRET}
+    volumes:
+      # also holds the generated master key: without it Norish won't start
+      - ${CONFIG_DIR}/norish:/app/uploads
+      - ${CONFIG_DIR}/ca/combined-ca.crt:/etc/ssl/certs/combined-ca.crt:ro
+    depends_on:
+      - norish-postgres
+      - norish-valkey
+    networks:
+      - proxy
+      - norish
+
+  norish-postgres:
+    container_name: norish-postgres
+    image: postgres:17-alpine
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${NORISH_DB_PASSWORD}
+      POSTGRES_DB: norish
+    volumes:
+      - ${CONFIG_DIR}/norish-postgres:/var/lib/postgresql/data
+    networks:
+      - norish
+
+  norish-valkey:
+    container_name: norish-valkey
+    image: valkey/valkey:9
+    restart: always
+    volumes:
+      - ${CONFIG_DIR}/norish-valkey:/data
+    networks:
+      - norish
+
+  # headless browser that renders recipe pages for URL imports
+  norish-obscura:
+    container_name: norish-obscura
+    image: norishapp/obscura:0.2.7-norish.1
+    restart: always
+    environment:
+      OBSCURA_CDP_TOKEN: ${NORISH_OBSCURA_TOKEN}
+    networks:
+      - norish

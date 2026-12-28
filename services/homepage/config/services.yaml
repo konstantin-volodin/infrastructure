@@ -23,6 +23,12 @@
         description: Mealie
         server: my-docker
         container: mealie
+    - New recipes:
+        icon: mdi-chef-hat-#22d3ee
+        href: https://norish.{{HOMEPAGE_VAR_DOMAIN}}
+        description: Norish, trial
+        server: my-docker
+        container: norish
     - Budget:
         icon: mdi-wallet-outline-#22d3ee
         href: https://budget.{{HOMEPAGE_VAR_DOMAIN}}

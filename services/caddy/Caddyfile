@@ -43,6 +43,11 @@ recipes.{$DOMAIN} {
 	reverse_proxy mealie:9000
 }
 
+norish.{$DOMAIN} {
+	tls internal
+	reverse_proxy norish:3000
+}
+
 # One built page, so every path answers with it.
 budget.{$DOMAIN} {
 	tls internal
