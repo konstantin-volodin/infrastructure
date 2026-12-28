@@ -1,6 +1,5 @@
 #!/bin/bash
 # Shared helpers. Sourcing this also cds to the repo root.
-# shellcheck disable=SC2034  # variables here are used by the scripts that source it
 
 ## ===== logging =====
 
@@ -14,7 +13,6 @@ die()  { echo "  [✗] $*" >&2; exit 1; }
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="${ENV_FILE:-$ROOT_DIR/.env}"
-ENV_EXAMPLE="$ROOT_DIR/.env.example"
 cd "$ROOT_DIR" || exit
 
 
@@ -54,14 +52,6 @@ json() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' 
 
 require_root() {
     [[ $EUID -eq 0 ]] || die "run as root: sudo bash $0"
-}
-
-detect_real_user() {
-    REAL_USER="${SUDO_USER:-$USER}"
-    [[ -z "$REAL_USER" || "$REAL_USER" == "root" ]] && \
-        die "could not resolve a non-root real user — run 'just up' (not 'sudo just up'); recipes invoke sudo themselves"
-    REAL_UID=$(id -u "$REAL_USER")
-    REAL_GID=$(id -g "$REAL_USER")
 }
 
 load_env_exports() {

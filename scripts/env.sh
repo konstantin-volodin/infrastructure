@@ -1,13 +1,12 @@
 #!/bin/bash
-# Syncs .env, generates secrets, bootstraps authelia, prepares the host.
+# Fills in .env and prepares what the containers need before they start.
+# Safe to rerun: existing secrets, keys and settings are kept.
 
 set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-AUTHELIA_USERS_TMPL="services/authelia/users_database.yml.tmpl"
-
-GENERATED_SECRETS=(
+SECRETS=(
     DB_PASSWORD
     AUTHELIA_JWT_PASSWORD
     AUTHELIA_SESSION_SECRET
@@ -30,282 +29,138 @@ JELLYFIN_SSO_URL="https://github.com/voc0der/jellyfin-plugin-sso/releases/downlo
 JELLYFIN_SSO_SHA256="bb1871ea289b34c8ef242d76949f93a77f0ec0b1268086397bc275c4f9deb1ce"
 
 
-## ===== env helpers =====
+fill_env() {
+    [ -f "$ENV_FILE" ] || cp .env.example "$ENV_FILE"
 
-gen_secret() {
-    env_has_value "$1" && return
-    env_set "$1" "$(openssl rand -hex 64 | tr -d '\n')"
-    ok "generated $1"
-}
+    # variables added to .env.example since this .env was made
+    local line
+    while read -r line; do
+        grep -q "^${line%%=*}=" "$ENV_FILE" || echo "$line" >> "$ENV_FILE"
+    done < <(grep '^[A-Z]' .env.example)
 
-prompt_credential() {
-    local key="$1" prompt="$2" secret="${3:-false}"
-    env_has_value "$key" && return
-    local value
-    if [ "$secret" = true ]; then
-        read -rsp "  ${prompt}: " value; echo
-    else
-        read -rp "  ${prompt}: " value
+    env_set HOST_IP "$(hostname -I | awk '{print $1}')"
+    env_set PUID "$(id -u "$SUDO_USER")"
+    env_set PGID "$(id -g "$SUDO_USER")"
+    env_set RENDER_GID "$(getent group render | cut -d: -f3)"
+
+    local key value
+    for key in "${SECRETS[@]}"; do
+        env_has_value "$key" || env_set "$key" "$(openssl rand -hex 64)"
+    done
+    if ! env_has_value PROTONVPN_OPENVPN_USER; then
+        read -rp "  ProtonVPN OpenVPN username (from account.protonvpn.com/account#openvpn): " value
+        env_set PROTONVPN_OPENVPN_USER "$value"
     fi
-    env_set "$key" "$value"
-    ok "$key set."
-}
-
-sync_env_from_example() {
-    if [ ! -f "$ENV_FILE" ]; then
-        info "creating ${ENV_FILE} from ${ENV_EXAMPLE}..."
-        cp "$ENV_EXAMPLE" "$ENV_FILE"
-        ok "${ENV_FILE} created."
-        return
+    if ! env_has_value PROTONVPN_OPENVPN_PASSWORD; then
+        read -rsp "  ProtonVPN OpenVPN password: " value; echo
+        env_set PROTONVPN_OPENVPN_PASSWORD "$value"
     fi
-    info "syncing new variables from ${ENV_EXAMPLE}..."
-    local added=0
-    while IFS= read -r line; do
-        local key="${line%%=*}"
-        [ -z "$key" ]            && continue
-        [[ "$key" == \#* ]]      && continue
-        [ "$key" = "$line" ]     && continue
-        grep -q "^${key}=" "$ENV_FILE" && continue
-        echo "$line" >> "$ENV_FILE"
-        added=$((added+1))
-    done < "$ENV_EXAMPLE"
-    ok "${ENV_FILE} synced (${added} new var(s))."
+    ok ".env ready."
 }
 
+# Docker creates the folders not listed here, owned by root.
+create_folders() {
+    local dirs
+    mapfile -t dirs < <(user_dirs)
+    mkdir -p "$CONFIG_DIR"/{authelia/{secrets,log},ca,homepage,immich} "${dirs[@]}"
 
-## ===== steps =====
+    # Top level only; `just permissions` walks the whole library.
+    chown "$PUID:$PGID" "${dirs[@]}"
+    ok "folders ready."
+}
 
-prepare_env() {
-    info "preparing environment..."
-    sync_env_from_example
-
-    HOST_IP=$(hostname -I | awk '{print $1}')
-    env_set HOST_IP "$HOST_IP"
-    ok "detected host IP: ${HOST_IP}"
-
-    # The compose files read these; create_storage_tree chowns to them. One
-    # source of truth, so "runs as" and "owns the files" cannot drift apart.
-    env_set PUID "$REAL_UID"
-    env_set PGID "$REAL_GID"
-    ok "containers will run as ${REAL_USER} (${REAL_UID}:${REAL_GID})"
-
-    if getent group render >/dev/null 2>&1; then
-        local render_gid
-        render_gid=$(getent group render | cut -d: -f3)
-        env_set RENDER_GID "$render_gid"
-        ok "detected render group GID: ${render_gid}"
-    else
-        warn "no 'render' group on host — Jellyfin HW transcoding may fail"
-        env_set RENDER_GID "109"
+create_certificate() {
+    cd "$CONFIG_DIR/ca"
+    if [ ! -f combined-ca.crt ]; then
+        openssl req -x509 -newkey rsa:4096 -sha256 -days 3650 -nodes \
+            -keyout internal-ca.key -out internal-ca.crt -subj "/CN=Void Internal CA"
+        cat /etc/ssl/certs/ca-certificates.crt internal-ca.crt > combined-ca.crt
     fi
+    cd "$ROOT_DIR"
+    ok "certificate ready."
 }
-
-generate_secrets() {
-    info "checking generated secrets..."
-    local key
-    for key in "${GENERATED_SECRETS[@]}"; do gen_secret "$key"; done
-
-    info "checking user credentials..."
-    prompt_credential PROTONVPN_OPENVPN_USER "ProtonVPN OpenVPN username (from account.protonvpn.com/account#openvpn)"
-    prompt_credential PROTONVPN_OPENVPN_PASSWORD "ProtonVPN OpenVPN password" true
-}
-
-seed_users_database() {
-    [ -f "$AUTHELIA_USERS_DB" ] && return
-    cp "$AUTHELIA_USERS_TMPL" "$AUTHELIA_USERS_DB"
-    ok "users database seeded from template."
-}
-
-has_admin_password() { grep -Eq '^    password:[[:space:]]*[^[:space:]]+' "$AUTHELIA_USERS_DB"; }
 
 setup_authelia() {
-    # State paths depend on CONFIG_DIR, so they resolve here rather than at load.
-    AUTHELIA_STATE="${CONFIG_DIR}/authelia"
-    AUTHELIA_USERS_DB="${AUTHELIA_STATE}/users_database.yml"
-    AUTHELIA_OIDC_KEY="${AUTHELIA_STATE}/secrets/oidc.jwks.key"
+    local users="$CONFIG_DIR/authelia/users_database.yml"
+    local key="$CONFIG_DIR/authelia/secrets/oidc.jwks.key"
 
-    [ -f "$AUTHELIA_USERS_TMPL" ] || die "missing $AUTHELIA_USERS_TMPL"
-    seed_users_database
-
-    has_admin_password || bash scripts/password.sh
-
-    if [ ! -f "$AUTHELIA_OIDC_KEY" ]; then
-        docker run --rm -v "${AUTHELIA_STATE}:/data" authelia/authelia:latest \
-            authelia crypto pair rsa generate --directory /data/secrets > /dev/null
-        mv "${AUTHELIA_STATE}/secrets/private.pem" "$AUTHELIA_OIDC_KEY"
-        mv "${AUTHELIA_STATE}/secrets/public.pem"  "${AUTHELIA_STATE}/secrets/oidc.jwks.pub"
-    fi
-    ok "authelia password and OIDC keys are ready."
+    [ -f "$users" ] || cp services/authelia/users_database.yml.tmpl "$users"
+    grep -Eq '^    password: *[^ ]' "$users" || bash scripts/password.sh
+    [ -f "$key" ] || openssl genrsa -out "$key" 2048
+    ok "authelia ready."
 }
 
-generate_immich_config() {
-    info "generating immich config..."
-    envsubst < services/immich/immich.json.tmpl > "${CONFIG_DIR}/immich/immich.json"
-    ok "immich config generated."
+# Copied rather than mounted: these apps write to their own settings files.
+copy_settings() {
+    envsubst < services/immich/immich.json.tmpl > "$CONFIG_DIR/immich/immich.json"
+    install -m 644 services/homepage/config/* "$CONFIG_DIR/homepage"
+    install -m 644 -o "$PUID" -g "$PGID" \
+        services/media-automation/qbit-manage.yml "$CONFIG_DIR/qbit-manage/config.yml"
+
+    # ubuntu 26.04's install can't overwrite a file from stdin
+    rm -f "$CONFIG_DIR/holyarrs/owner-password"
+    install -m 600 -o "$PUID" -g "$PGID" /dev/stdin "$CONFIG_DIR/holyarrs/owner-password" \
+        <<< "$HOLYARRS_PASSWORD"
+    ok "settings copied."
 }
 
-# Homepage needs a writable config dir, so the YAML is copied in, not mounted.
-seed_homepage_config() {
-    info "seeding homepage config..."
-    local src dest
-    while IFS= read -r -d '' src; do
-        dest="${CONFIG_DIR}/homepage/${src#services/homepage/config/}"
-        install -D -m 644 "$src" "$dest"
-    done < <(git -c safe.directory='*' ls-files -z services/homepage/config)
-    ok "homepage config seeded."
-}
-
-generate_ca_bundle() {
-    local ca_dir="${CONFIG_DIR}/ca"
-    if [ -f "${ca_dir}/combined-ca.crt" ]; then
-        ok "combined CA bundle already exists."
-        return
-    fi
-
-    info "generating internal CA cert..."
-    openssl req -x509 -newkey rsa:4096 -sha256 -days 3650 -nodes \
-        -keyout "${ca_dir}/internal-ca.key" \
-        -out    "${ca_dir}/internal-ca.crt" \
-        -subj "/CN=Void Internal CA"
-    cat /etc/ssl/certs/ca-certificates.crt "${ca_dir}/internal-ca.crt" \
-        > "${ca_dir}/combined-ca.crt"
-    ok "combined CA bundle created."
-}
-
-create_storage_tree() {
-    info "ensuring storage tree exists with correct ownership..."
-
-    # Left root-owned — these run as root or their own baked-in UID (postgres
-    # is 999); chowning them breaks startup.
-    local root_dirs=(
-        "$CONFIG_DIR/authelia/secrets"
-        "$CONFIG_DIR/authelia/log"
-        "$CONFIG_DIR/authelia-redis"
-        "$CONFIG_DIR/caddy/data"
-        "$CONFIG_DIR/caddy/config"
-        "$CONFIG_DIR/ca"
-        "$CONFIG_DIR/pihole"
-        "$CONFIG_DIR/homepage"
-        "$CONFIG_DIR/immich"
-        "$CONFIG_DIR/immich-postgres"
-        "$CONFIG_DIR/norish"
-        "$CONFIG_DIR/norish-postgres"
-        "$CONFIG_DIR/norish-valkey"
-
-        "$CACHE_DIR/immich-model-cache"
-    )
-
-    # Chown every run — a dir that arrived some other way keeps its old owner
-    # and leaves the tree unwritable. Top level only; `just permissions` walks
-    # the whole library.
-    local dir
-    while IFS= read -r dir; do
-        mkdir -p "$dir"
-        chown "$REAL_UID:$REAL_GID" "$dir"
-    done < <(user_dirs)
-    mkdir -p "${root_dirs[@]}"
-
-    ok "storage tree ready."
-}
-
-configure_qbittorrent() {
-    local qbit_conf_dir="${CONFIG_DIR}/qbittorrent/qBittorrent"
-    local qbit_conf="${qbit_conf_dir}/qBittorrent.conf"
-
-    info "configuring qbittorrent auth bypass..."
-    mkdir -p "$qbit_conf_dir"
-    chown -R "$REAL_UID:$REAL_GID" "$qbit_conf_dir"
-
-    if [ ! -f "$qbit_conf" ]; then
-        printf '[Preferences]\nWebUI\\LocalHostAuth=false\n' > "$qbit_conf"
-        chown "$REAL_UID:$REAL_GID" "$qbit_conf"
-    elif grep -q 'WebUI\\LocalHostAuth=' "$qbit_conf"; then
-        sed -i 's|WebUI\\LocalHostAuth=.*|WebUI\\LocalHostAuth=false|' "$qbit_conf"
-    else
-        sed -i '/^\[Preferences\]/a WebUI\\LocalHostAuth=false' "$qbit_conf"
-    fi
-    ok "qbittorrent auth bypass configured."
-}
-
-# Copied rather than mounted: qbit-manage writes its own defaults back into the
-# file, and nothing in a container may write into the repo. The copy is
-# overwritten every run, so this file stays the one that matters.
-seed_qbit_manage_config() {
-    info "seeding qbit-manage config..."
-    install -D -m 644 -o "$REAL_UID" -g "$REAL_GID" \
-        services/media-automation/qbit-manage.yml \
-        "${CONFIG_DIR}/qbit-manage/config.yml"
-    ok "qbit-manage config seeded."
+# The apps in its network reach qBittorrent without a password.
+setup_qbittorrent() {
+    local dir="$CONFIG_DIR/qbittorrent/qBittorrent"
+    [ -f "$dir/qBittorrent.conf" ] && return
+    mkdir -p "$dir"
+    printf '[Preferences]\nWebUI\\LocalHostAuth=false\n' > "$dir/qBittorrent.conf"
+    chown -R "$PUID:$PGID" "$dir"
+    ok "qbittorrent ready."
 }
 
 # Prowlarr keeps the key it finds, so Shelfmark can know it before first start.
 share_prowlarr_key() {
-    local config="${CONFIG_DIR}/prowlarr/config.xml"
-    [ -f "$config" ] || install -m 600 -o "$REAL_UID" -g "$REAL_GID" /dev/stdin "$config" \
+    local config="$CONFIG_DIR/prowlarr/config.xml"
+    [ -f "$config" ] || install -m 600 -o "$PUID" -g "$PGID" /dev/stdin "$config" \
         <<< "<Config><ApiKey>$(openssl rand -hex 16)</ApiKey></Config>"
     env_set PROWLARR_API_KEY "$(sed -n 's:.*<ApiKey>\(.*\)</ApiKey>.*:\1:p' "$config")"
 }
 
-seed_holyarrs_password() {
-    local file="${CONFIG_DIR}/holyarrs/owner-password"
-    rm -f "$file"    # ubuntu 26.04's install can't overwrite a file from stdin
-    install -m 600 -o "$REAL_UID" -g "$REAL_GID" /dev/stdin "$file" <<< "$HOLYARRS_PASSWORD"
-}
-
 install_jellyfin_sso() {
-    local plugins="${CONFIG_DIR}/jellyfin/data/plugins"
-    local settings="${plugins}/configurations/Jellyfin.Plugin.SsoAuthentication.xml"
+    local plugins="$CONFIG_DIR/jellyfin/data/plugins"
+    local settings="$plugins/configurations/Jellyfin.Plugin.SsoAuthentication.xml"
+    mkdir -p "$plugins/configurations"
 
-    if [ ! -d "${plugins}/SSO_Authentication_${JELLYFIN_SSO_VERSION}" ]; then
-        info "installing jellyfin SSO plugin ${JELLYFIN_SSO_VERSION}..."
+    if [ ! -d "$plugins/SSO_Authentication_$JELLYFIN_SSO_VERSION" ]; then
         local zip
         zip=$(mktemp)
         curl -fsSL "$JELLYFIN_SSO_URL" -o "$zip"
-        sha256sum -c --quiet <<< "${JELLYFIN_SSO_SHA256}  ${zip}" || die "jellyfin SSO plugin checksum mismatch"
-        mkdir -p "$plugins"
+        sha256sum -c --quiet <<< "$JELLYFIN_SSO_SHA256  $zip" || die "jellyfin SSO plugin checksum mismatch"
         python3 -m zipfile -e "$zip" "$plugins"
         rm -f "$zip"
     fi
 
-    # Seeded once: the plugin keeps its linked accounts in the same file.
-    if [ ! -f "$settings" ]; then
-        mkdir -p "${settings%/*}"
-        envsubst < services/jellyfin/sso.xml.tmpl > "$settings"
-    fi
+    # Written once: the plugin keeps its linked accounts in the same file.
+    [ -f "$settings" ] || envsubst < services/jellyfin/sso.xml.tmpl > "$settings"
 
-    chown "$REAL_UID:$REAL_GID" "${CONFIG_DIR}/jellyfin/data"
-    chown -R "$REAL_UID:$REAL_GID" "$plugins"
+    chown "$PUID:$PGID" "$CONFIG_DIR/jellyfin/data"
+    chown -R "$PUID:$PGID" "$plugins"
     ok "jellyfin SSO plugin ready."
 }
 
-create_docker_network() {
+create_network() {
     docker network inspect proxy >/dev/null 2>&1 || docker network create proxy
     env_set PROXY_SUBNET "$(docker network inspect proxy -f '{{(index .IPAM.Config 0).Subnet}}')"
-    ok "proxy network ready."
 }
 
 
-main() {
-    require_root
-    detect_real_user
+require_root
+[ "${SUDO_USER:-root}" != root ] || die "run 'just up', not 'sudo just up'"
 
-    prepare_env
-    generate_secrets
-    load_env_exports
-
-    # everything below writes into the storage roots
-    create_storage_tree
-    setup_authelia
-    generate_immich_config
-    seed_homepage_config
-    generate_ca_bundle
-    configure_qbittorrent
-    seed_qbit_manage_config
-    share_prowlarr_key
-    seed_holyarrs_password
-    install_jellyfin_sso
-
-    create_docker_network
-}
-
-main "$@"
+info "preparing..."
+fill_env
+load_env_exports
+create_folders
+create_certificate
+setup_authelia
+copy_settings
+setup_qbittorrent
+share_prowlarr_key
+install_jellyfin_sso
+create_network

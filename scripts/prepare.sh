@@ -58,10 +58,10 @@ systemctl enable --now fail2ban
 ok "fail2ban configured."
 
 ## ===== docker ====================
-info "installing docker and shellcheck..."
-apt-get install -y -q docker.io docker-compose-v2 shellcheck
+info "installing docker..."
+apt-get install -y -q docker.io docker-compose-v2
 systemctl enable docker
-ok "docker $(docker --version | cut -d' ' -f3 | tr -d ',') and shellcheck installed."
+ok "docker $(docker --version | cut -d' ' -f3 | tr -d ',') installed."
 
 ## ===== tailscale ====================
 info "connecting tailscale..."
