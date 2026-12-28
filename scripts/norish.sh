@@ -39,7 +39,7 @@ main() {
     if [ -n "$(register_key)" ]; then
         ok "norish API key ready: NORISH_API_KEY in .env."
     else
-        warn "norish has no owner yet — sign in at https://norish.${DOMAIN}, then re-run 'just up'."
+        warn "norish has no owner yet — sign in at https://recipes.${DOMAIN}, then re-run 'just up'."
     fi
 }
 

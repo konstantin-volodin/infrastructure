@@ -12,7 +12,6 @@ networks:
 include:
   # apps
   - immich/docker-compose.yml
-  - mealie/docker-compose.yml
   - norish/docker-compose.yml
   - media-automation/docker-compose.yml
   - books/docker-compose.yml

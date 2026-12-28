@@ -5,7 +5,7 @@ services:
     restart: always
     environment:
       TZ: ${TIMEZONE}
-      AUTH_URL: https://norish.${DOMAIN}
+      AUTH_URL: https://recipes.${DOMAIN}
       DATABASE_URL: postgres://postgres:${NORISH_DB_PASSWORD}@norish-postgres:5432/norish
       VALKEY_URL: valkey://norish-valkey:6379
       OBSCURA_ENDPOINT: ws://norish-obscura:9222

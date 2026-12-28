@@ -53,7 +53,7 @@ For an install that had its own app accounts before single login:
 
 1. Back up `CONFIG_DIR`.
 2. Run `just up`, then `just sso-check`.
-3. Open Immich, Mealie, and Jellyfin through Authelia. Check each opens your old account, with your data in it.
+3. Open Immich and Jellyfin through Authelia. Check each opens your old account, with your data in it.
 4. Only then turn off their password logins. For Jellyfin, set `JELLYFIN_ENABLE_PASSWORD_LOGIN=false` in its compose file.
 
 Keep the old local users: they may own your photos and recipes.
