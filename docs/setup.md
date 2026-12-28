@@ -24,6 +24,8 @@ It ends by listing the first two steps below.
 
 **Authelia** (`https://auth.voxlab.home`): log in as `vox` with the password you chose during setup, and tick **remember me** to stay signed in for three months. Forgot it? Run `just password`.
 
+**Norish** (`https://recipes.voxlab.home`): sign in first, the first account becomes the owner. To use the API, make a key in account settings → API keys and save it in `.env` as `NORISH_API_KEY`.
+
 **Budget** (`https://budget.voxlab.home`): a page built elsewhere. Copy it over with `scp budget.html void:/srv/void/config/budget/index.html`.
 
 **Kavita** (`https://reader.voxlab.home`): click **Accept** the first time each browser opens it. On an install that predates this, setup leaves it alone; add the Authelia login under Settings → OpenID Connect with client `kavita` and `KAVITA_OIDC_SECRET` from `.env`.
