@@ -32,6 +32,15 @@ bash scripts/jellyfin.sh \
 bash scripts/kavita.sh \
     || warn "kavita setup incomplete — see log above; re-run 'just up'."
 
+# Norish can't preset an API key, so give its owner the one from .env.
+docker exec -i norish-postgres psql -U postgres -qAt norish <<SQL || warn "norish API key not set; re-run 'just up'."
+INSERT INTO apikey (id, "userId", name, key)
+SELECT 'void-env', id, 'void .env', translate(encode(sha256('$NORISH_API_KEY'), 'base64'), '+/=', '-_')
+FROM "user" WHERE "isServerOwner"
+ON CONFLICT (id) DO UPDATE SET key = excluded.key
+RETURNING '  [✓] norish API key ready.';
+SQL
+
 info "left for you, once:"
 info "  tailscale admin → DNS → add nameserver ${TAILSCALE_IP:-<tailscale ip>}, restricted to ${DOMAIN}"
 info "  each device: open http://ca.${DOMAIN} and trust the certificate"

@@ -18,11 +18,11 @@
         server: my-docker
         container: kavita
     - Recipes:
-        icon: mealie
+        icon: mdi-chef-hat-#22d3ee
         href: https://recipes.{{HOMEPAGE_VAR_DOMAIN}}
-        description: Mealie
+        description: Norish
         server: my-docker
-        container: mealie
+        container: norish
     - Budget:
         icon: mdi-wallet-outline-#22d3ee
         href: https://budget.{{HOMEPAGE_VAR_DOMAIN}}

@@ -39,18 +39,9 @@ req.on("timeout", () => req.destroy(Error("OIDC connection timed out")));
 req.on("error", err => { console.error(err.message); process.exitCode = 1; });'
 
 discovery="https://auth.${DOMAIN}/.well-known/openid-configuration"
-check 'Immich OIDC connectivity' docker exec immich-server node -e "$node_probe" "$discovery"
-
-check 'Mealie OIDC connectivity' docker exec mealie python -c '
-import json, os, ssl, urllib.request
-url = os.environ["OIDC_CONFIGURATION_URL"]
-context = ssl.create_default_context(cafile=os.environ["OIDC_TLS_CACERTFILE"])
-with urllib.request.urlopen(url, context=context, timeout=10) as response:
-    doc = json.load(response)
-    assert doc["issuer"] == url.split("/.well-known/")[0]
-    assert doc["token_endpoint"]
-print("OIDC discovery and TLS verified")
-'
+for container in immich-server norish; do
+    check "$container OIDC connectivity" docker exec "$container" node -e "$node_probe" "$discovery"
+done
 
 [ "$failures" -eq 0 ] || die "$failures SSO checks failed"
 ok 'SSO connectivity checks passed; interactive login and account linking still require verification.'

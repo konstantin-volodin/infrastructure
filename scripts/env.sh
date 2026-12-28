@@ -14,7 +14,10 @@ GENERATED_SECRETS=(
     AUTHELIA_STORAGE_ENCRYPTION_KEY
     AUTHELIA_OIDC_HMAC_SECRET
     IMMICH_OIDC_SECRET
-    MEALIE_OIDC_SECRET
+    NORISH_OIDC_SECRET
+    NORISH_DB_PASSWORD
+    NORISH_OBSCURA_TOKEN
+    NORISH_API_KEY
     JELLYFIN_OIDC_SECRET
     JELLYFIN_PASSWORD
     KAVITA_OIDC_SECRET
@@ -185,6 +188,9 @@ create_storage_tree() {
         "$CONFIG_DIR/homepage"
         "$CONFIG_DIR/immich"
         "$CONFIG_DIR/immich-postgres"
+        "$CONFIG_DIR/norish"
+        "$CONFIG_DIR/norish-postgres"
+        "$CONFIG_DIR/norish-valkey"
 
         "$CACHE_DIR/immich-model-cache"
     )
