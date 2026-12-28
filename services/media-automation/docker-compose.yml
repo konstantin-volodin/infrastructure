@@ -35,7 +35,8 @@ services:
 
   qbittorrent:
     container_name: qbittorrent
-    image: lscr.io/linuxserver/qbittorrent:latest
+    # newest version qbit-manage supports; on a newer one it refuses to run
+    image: lscr.io/linuxserver/qbittorrent:5.3.1
     restart: always
     network_mode: "service:gluetun"
     depends_on:
