@@ -109,7 +109,7 @@ setup_qbittorrent() {
     local dir="$CONFIG_DIR/qbittorrent/qBittorrent"
     [ -f "$dir/qBittorrent.conf" ] && return
     mkdir -p "$dir"
-    printf '[Preferences]\nWebUI\\LocalHostAuth=false\n' > "$dir/qBittorrent.conf"
+    printf '[Preferences]\nWebUI\\LocalHostAuth=false\n\n[BitTorrent]\nSession\\Interface=tun0\nSession\\InterfaceName=tun0\n' > "$dir/qBittorrent.conf"
     chown -R "$PUID:$PGID" "$dir"
     ok "qbittorrent ready."
 }

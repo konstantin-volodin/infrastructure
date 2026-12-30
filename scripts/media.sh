@@ -21,6 +21,10 @@ configure_qbittorrent() {
     gcurl "$QBITTORRENT/app/setPreferences" --data-urlencode "json={
         \"bypass_auth_subnet_whitelist_enabled\": true,
         \"bypass_auth_subnet_whitelist\": \"${PROXY_SUBNET}\",
+        \"current_network_interface\": \"tun0\",
+        \"current_interface_name\": \"tun0\",
+        \"current_interface_address\": \"\",
+        \"upnp\": false,
         \"max_ratio_enabled\": false,
         \"max_seeding_time_enabled\": false,
         \"max_inactive_seeding_time_enabled\": false}"

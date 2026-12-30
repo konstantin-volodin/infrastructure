@@ -39,7 +39,8 @@ services:
     restart: always
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
     environment:
       <<: *user
       WEBUI_PORT: 8080
@@ -57,7 +58,8 @@ services:
     restart: always
     network_mode: "service:gluetun"
     depends_on:
-      - gluetun
+      gluetun:
+        condition: service_healthy
     environment:
       <<: *user
       PROWLARR__AUTH__METHOD: External
