@@ -16,8 +16,6 @@ Containers never write into the repo. State lives in three roots, set in `.env`:
 
 Delete from HolyArrs or Jellyfin. The space comes back once [qbit-manage](https://github.com/StuffAnThings/qbit_manage) removes the leftover torrent. It checks hourly and spares anything finished in the last day.
 
-It only reports at first, even though its log says `Deleted`. Check `just logs qbit-manage`, then set `REAP_DRY_RUN=false` in `.env` to turn it on.
-
 ## Starting over
 
 This resets every service and keeps the media. Check the paths first: `MEDIA_DIR` sits right beside them. Devices have to trust the new certificate afterwards.
