@@ -68,7 +68,7 @@ services:
   # Finds and files shows and movies. Settings live in holyarrs.yml.
   holyarrs:
     container_name: holyarrs
-    image: holyarrs/holyarrs:1.4.16
+    image: holyarrs/holyarrs:1.4.25
     restart: always
     network_mode: "service:gluetun"
     depends_on:

@@ -16,6 +16,7 @@ downloaders:
 sources:
   - {name: The Pirate Bay, format: site, site: thepiratebay}
   - {name: LimeTorrents, format: site, site: limetorrents}
+  - {name: Knaben, format: site, site: knaben}
   - {name: YTS, format: site, site: yts}
   - {name: Nyaa, format: site, site: nyaa}
 
