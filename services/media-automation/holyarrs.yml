@@ -19,6 +19,7 @@ sources:
   - {name: Knaben, format: site, site: knaben}
   - {name: YTS, format: site, site: yts}
   - {name: Nyaa, format: site, site: nyaa}
+  - {name: SubsPlease, format: site, site: subsplease}
 
 # Caddy has already sent everyone through Authelia, so home and Tailscale
 # addresses open HolyArrs as its owner instead of asking for a second login.
