@@ -3,7 +3,6 @@
 
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
-# Included files interpolate from their own `env_file:` entries.
 compose := "docker compose -f services/docker-compose.yml --env-file .env"
 
 default:

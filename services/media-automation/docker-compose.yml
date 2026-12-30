@@ -87,9 +87,7 @@ services:
       - ${CONFIG_DIR}/holyarrs:/config
       - ${MEDIA_DIR}:/data
 
-  # HolyArrs imports by hardlink, so deleting from its UI drops one
-  # name and qBittorrent keeps seeding the other. This tags those torrents noHL
-  # and removes them once they have finished seeding — see qbit-manage.yml.
+  # Removes torrents whose library copy was deleted. See qbit-manage.yml.
   qbit-manage:
     container_name: qbit-manage
     image: ghcr.io/stuffanthings/qbit_manage:latest

@@ -13,7 +13,7 @@ services:
       - /dev/dri:/dev/dri
     group_add:
       - "44"                 # video
-      - "${RENDER_GID:-109}" # render (Ubuntu default 109; bootstrap auto-detects)
+      - "${RENDER_GID:-109}" # render (Ubuntu default 109; env.sh auto-detects)
     volumes:
       - ${CONFIG_DIR}/jellyfin:/config
       - ${CACHE_DIR}/jellyfin:/cache

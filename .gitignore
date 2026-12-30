@@ -1,4 +1,3 @@
-# secrets
 .secrets
 .env
 
@@ -6,16 +5,13 @@
 # defaults live in /srv/void, and nothing the stack runs writes here
 data/
 
-# OS
 .DS_Store
 Thumbs.db
 
-# Editor
 .vscode/
 .idea/
 *.swp
 
-# misc
 images/
 services/recipe-ocr/
 .claude

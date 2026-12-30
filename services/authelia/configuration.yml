@@ -9,8 +9,8 @@ log:
   file_path: '/data/log/authelia.log'
   keep_stdout: true
 
-totp: # Time-based One-Time Password
-  issuer: '{{ env "DOMAIN" }}' # Might need to be authelia.com
+totp:
+  issuer: '{{ env "DOMAIN" }}'
   period: 30
   digits: 6
   algorithm: 'sha1'
@@ -52,7 +52,6 @@ session:
   expiration: '1w'
   inactivity: '0'
   remember_me: '3M'
-  # secret: '{{ env "AUTHELIA_SESSION_SECRET" }}'
   # Sessions live in Redis, not in memory — otherwise every `just restart`
   # logs everyone out of everything.
   redis:
@@ -69,7 +68,6 @@ regulation:
   ban_time: '30m'
 
 storage:
-  # encryption_key: '{{ env "AUTHELIA_STORAGE_ENCRYPTION_KEY" }}'
   local:
     path: '/data/db.sqlite3'
 
