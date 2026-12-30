@@ -18,13 +18,11 @@ configure_qbittorrent() {
 
     # Caddy only lets signed-in people through, so no second login behind it.
     # Seed forever: nothing retires a torrent on its own, qbit-manage decides.
+    # Only the VPN interface, in case gluetun's firewall ever fails.
     gcurl "$QBITTORRENT/app/setPreferences" --data-urlencode "json={
         \"bypass_auth_subnet_whitelist_enabled\": true,
         \"bypass_auth_subnet_whitelist\": \"${PROXY_SUBNET}\",
         \"current_network_interface\": \"tun0\",
-        \"current_interface_name\": \"tun0\",
-        \"current_interface_address\": \"\",
-        \"upnp\": false,
         \"max_ratio_enabled\": false,
         \"max_seeding_time_enabled\": false,
         \"max_inactive_seeding_time_enabled\": false}"

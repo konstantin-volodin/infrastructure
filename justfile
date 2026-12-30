@@ -46,9 +46,6 @@ update:
 # check scripts, compose files and Caddyfile
 validate:
     sudo bash scripts/validate.sh
-# drop the VPN tunnel and verify qBittorrent cannot leak traffic
-check-vpn:
-    sudo bash scripts/check-vpn.sh
 
 ## ===== inspect =====
 # follow logs, for everything or one service

@@ -6,8 +6,7 @@ services:
     # searches and direct downloads leave through the VPN
     network_mode: "service:gluetun"
     depends_on:
-      gluetun:
-        condition: service_healthy
+      - gluetun
     environment:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
