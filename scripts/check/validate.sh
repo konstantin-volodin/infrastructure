@@ -10,6 +10,8 @@ docker run --rm -v "$ROOT_DIR:/mnt:ro" koalaman/shellcheck:stable \
     -x -P SCRIPTDIR --severity=warning scripts/*.sh scripts/*/*.sh
 ok "scripts valid"
 
+bash scripts/check/env.sh
+
 docker compose -f services/docker-compose.yml config -q --no-interpolate
 ok "compose files valid"
 
