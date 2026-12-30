@@ -6,23 +6,13 @@ Resources:
     UpdateReplacePolicy: Retain
     Properties:
       BucketName: !Sub "void-backups-${AWS::AccountId}"
-      PublicAccessBlockConfiguration:
-        BlockPublicAcls: true
-        BlockPublicPolicy: true
-        IgnorePublicAcls: true
-        RestrictPublicBuckets: true
+      # void can't delete old versions, so a break-in there can't erase the backups
       VersioningConfiguration:
         Status: Enabled
       LifecycleConfiguration:
         Rules:
-          - Id: data-to-glacier-ir
-            Status: Enabled
-            Prefix: data/
-            Transitions: [{ StorageClass: GLACIER_IR, TransitionInDays: 0 }]
-          - Id: cleanup
-            Status: Enabled
+          - Status: Enabled
             NoncurrentVersionExpiration: { NoncurrentDays: 30 }
-            ExpiredObjectDeleteMarker: true
             AbortIncompleteMultipartUpload: { DaysAfterInitiation: 7 }
 
   User:
@@ -40,7 +30,3 @@ Resources:
               - Effect: Allow
                 Action: [s3:GetObject, s3:PutObject, s3:DeleteObject, s3:AbortMultipartUpload]
                 Resource: !Sub "${Bucket.Arn}/*"
-
-Outputs:
-  ResticRepository:
-    Value: !Sub "s3:s3.${AWS::Region}.amazonaws.com/${Bucket}"

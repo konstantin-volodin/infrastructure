@@ -26,4 +26,16 @@ Everything the scripts don't do.
 
 **Budget** (`https://budget.voxlab.home`): copy the built page with `scp budget.html void:/srv/void/config/budget/index.html`.
 
-**Backups** (`https://backups.voxlab.home`): from a machine logged into `aws`, run `just backup-aws`, paste its output + a `RESTIC_PASSWORD` (saved in KeePass) into `.env`, and run `just up`.
+**Backups**: from a machine logged into `aws`, create the bucket and a key for it:
+
+```bash
+aws cloudformation deploy --template-file aws/backup.yaml --stack-name void-backup --capabilities CAPABILITY_NAMED_IAM
+aws iam create-access-key --user-name void-backup
+```
+
+On void, fill in the backup variables in `.env`. `RESTIC_REPOSITORY` is `s3:s3.<region>.amazonaws.com/void-backups-<account id>`, and `RESTIC_PASSWORD` is any long random string. Save all four in KeePass: without them the backup can't be opened. Then create the repository and run the first backup. The apps stay down while it uploads all of `CONFIG_DIR`; later runs only send changes.
+
+```bash
+sudo bash -c '. scripts/lib.sh; load_env_exports; restic init'
+just backup
+```

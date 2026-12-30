@@ -15,7 +15,3 @@ ok "compose files valid"
 docker run --rm -e DOMAIN=voxlab.home -v "$ROOT_DIR/services/caddy/Caddyfile:/Caddyfile:ro" \
     caddy:latest caddy adapt --config /Caddyfile >/dev/null
 ok "Caddyfile valid"
-
-docker run --rm -v "$ROOT_DIR/services/backrest/backrest.json:/config.json:ro" \
-    ghcr.io/garethgeorge/backrest:v1.15.1 /backrest --validate-config --external-config /config.json >/dev/null
-ok "backrest config valid"

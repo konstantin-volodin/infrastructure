@@ -63,6 +63,12 @@ apt-get install -y -q docker.io docker-compose-v2
 systemctl enable docker
 ok "docker $(docker --version | cut -d' ' -f3 | tr -d ',') installed."
 
+## ===== backup ====================
+info "scheduling backups..."
+apt-get install -y -q cron restic
+echo "0 4 * * 0 root bash $ROOT_DIR/scripts/backup.sh 2>&1 | logger -t backup" > /etc/cron.d/backup
+ok "backups run on Sundays at 04:00."
+
 ## ===== tailscale ====================
 info "connecting tailscale..."
 command -v tailscale >/dev/null || curl -fsSL https://tailscale.com/install.sh | sh

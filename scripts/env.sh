@@ -101,7 +101,6 @@ copy_settings() {
     rm -f "$CONFIG_DIR/holyarrs/owner-password"
     install -m 600 -o "$PUID" -g "$PGID" /dev/stdin "$CONFIG_DIR/holyarrs/owner-password" \
         <<< "$HOLYARRS_PASSWORD"
-    install -m 600 "$ENV_FILE" "$CONFIG_DIR/env"
     ok "settings copied."
 }
 

@@ -110,9 +110,3 @@ watch.{$DOMAIN} {
 		header_up X-Real-IP {remote_host}
 	}
 }
-
-backups.{$DOMAIN} {
-	tls internal
-	import authelia
-	reverse_proxy backrest:9898
-}

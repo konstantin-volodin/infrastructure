@@ -72,12 +72,6 @@
         description: Gluetun
         server: my-docker
         container: gluetun
-    - Backups:
-        icon: backrest
-        href: https://backups.{{HOMEPAGE_VAR_DOMAIN}}
-        description: Backrest
-        server: my-docker
-        container: backrest
     - Code:
         icon: mdi-github-#e2e8f0
         href: https://github.com/Konstantin-Volodin/infrastructure

@@ -18,15 +18,16 @@ Delete from HolyArrs or Jellyfin. The space comes back once [qbit-manage](https:
 
 ## Backups
 
-[Backrest](https://github.com/garethgeorge/backrest) (`https://backups.voxlab.home`) backs up `CONFIG_DIR`, Norish's DB, and `MEDIA_DIR/photos` (with Immich's nightly DB dumps) to S3 Glacier Instant Retrieval every Sunday at 04:00, keeping 5 snapshots.
+Every Sunday at 04:00, [restic](https://restic.net) sends `CONFIG_DIR`, `.env` and the photos to S3, encrypted, and keeps the last 5. The apps stop while `CONFIG_DIR` is copied. `just backup` runs it now, and `journalctl -t backup` shows how the last ones went.
 
-See [Manual steps](setup.md#after-just-setup) for first-time AWS setup. Restore via the UI, or with `restic` if `void` is gone:
+To restore, run `just down`, open a root shell with `sudo -s`, `export` the four backup variables from KeePass, then:
 
 ```bash
-docker run --rm -e RESTIC_REPOSITORY -e RESTIC_PASSWORD -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -v /srv/restore:/restore restic/restic:0.20.0 restore latest --target /restore
-gunzip -c /srv/restore/backup/photos/backups/immich-db-backup-*.sql.gz | docker exec -i immich-postgres psql -U postgres
-docker exec -i norish-postgres psql -U postgres norish < /srv/restore/tmp/norish/norish.sql
+restic restore latest --path /srv/void/config --target /
+restic restore latest --path /srv/void/media/photos --target /
 ```
+
+Leave the root shell and run `just up`. Postgres only opens its files with the major version that wrote them.
 
 ## Starting over
 
