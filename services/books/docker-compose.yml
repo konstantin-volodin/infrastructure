@@ -3,6 +3,14 @@ services:
     container_name: shelfmark
     image: ghcr.io/calibrain/shelfmark:latest
     restart: always
+    user: "${PUID:-1000}:${PGID:-1000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     # searches and direct downloads leave through the VPN
     network_mode: "service:gluetun"
     depends_on:
@@ -42,6 +50,18 @@ services:
     container_name: kavita
     image: lscr.io/linuxserver/kavita:latest
     restart: always
+    # s6-overlay needs these to drop to PUID/PGID and prepare /config
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+      - KILL
+    security_opt:
+      - no-new-privileges:true
     environment:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}

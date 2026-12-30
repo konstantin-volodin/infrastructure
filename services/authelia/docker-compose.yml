@@ -5,6 +5,14 @@ services:
     container_name: authelia
     image: authelia/authelia:latest
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       - X_AUTHELIA_CONFIG_FILTERS=template
       - TZ=${TIMEZONE}
@@ -29,6 +37,14 @@ services:
     container_name: authelia-redis
     image: redis:8-alpine
     restart: unless-stopped
+    user: "999:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     # persisted so sessions survive a reboot, not just a restart
     command: redis-server --save 60 1 --appendonly yes
     environment:

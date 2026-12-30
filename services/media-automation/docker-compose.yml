@@ -4,13 +4,31 @@ x-user: &user
   PGID: ${PGID:-1000}
   TZ: ${TIMEZONE}
 
+# s6-overlay needs these to drop to PUID/PGID and prepare /config
+x-lsio-security: &lsio-security
+  cap_drop:
+    - ALL
+  cap_add:
+    - CHOWN
+    - DAC_OVERRIDE
+    - FOWNER
+    - SETGID
+    - SETUID
+    - KILL
+  security_opt:
+    - no-new-privileges:true
+
 services:
   gluetun:
     container_name: gluetun
     image: qmcgaw/gluetun:latest
     restart: always
+    cap_drop:
+      - ALL
     cap_add:
       - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
     devices:
       - /dev/net/tun:/dev/net/tun
     environment:
@@ -37,6 +55,7 @@ services:
     container_name: qbittorrent
     image: lscr.io/linuxserver/qbittorrent:5.3.1
     restart: always
+    <<: *lsio-security
     network_mode: "service:gluetun"
     depends_on:
       - gluetun
@@ -55,6 +74,7 @@ services:
     container_name: prowlarr
     image: lscr.io/linuxserver/prowlarr:latest
     restart: always
+    <<: *lsio-security
     network_mode: "service:gluetun"
     depends_on:
       - gluetun
@@ -70,6 +90,14 @@ services:
     container_name: holyarrs
     image: holyarrs/holyarrs:1.4.25
     restart: always
+    user: "${PUID:-1000}:${PGID:-1000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     network_mode: "service:gluetun"
     depends_on:
       - qbittorrent
@@ -92,6 +120,14 @@ services:
     container_name: qbit-manage
     image: ghcr.io/stuffanthings/qbit_manage:latest
     restart: always
+    user: "${PUID:-1000}:${PGID:-1000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     # gluetun's namespace: qBittorrent is on localhost, so its local-address
     # auth bypass applies and no API credentials are needed.
     network_mode: "service:gluetun"

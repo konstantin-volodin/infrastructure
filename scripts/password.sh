@@ -26,4 +26,5 @@ hash=$(docker run --rm authelia/authelia:latest \
 
 sed -i "s|^    password:.*|    password: '${hash}'|" "$USERS_DB"
 grep -qF "$hash" "$USERS_DB" || die "no password line in ${USERS_DB}; nothing changed."
+chmod 600 "$USERS_DB"
 ok "authelia password set."

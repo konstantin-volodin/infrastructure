@@ -4,6 +4,9 @@ networks:
   proxy:
     name: proxy
     external: true
+  docker-proxy:
+    name: docker-proxy
+    internal: true
   immich:
     name: immich
   norish:

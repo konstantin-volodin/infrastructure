@@ -3,6 +3,11 @@ services:
     container_name: norish
     image: norishapp/norish:v0.28.0-beta
     restart: always
+    user: "${PUID:-1000}:${PGID:-1000}"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       TZ: ${TIMEZONE}
       AUTH_URL: https://recipes.${DOMAIN}
@@ -30,6 +35,15 @@ services:
     container_name: norish-postgres
     image: postgres:17-alpine
     restart: always
+    user: "70:70"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /run/postgresql:uid=70,gid=70,mode=0755
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_PASSWORD: ${NORISH_DB_PASSWORD}
       POSTGRES_DB: norish
@@ -42,6 +56,14 @@ services:
     container_name: norish-valkey
     image: valkey/valkey:9
     restart: always
+    user: "999:999"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     volumes:
       - ${CONFIG_DIR}/norish-valkey:/data
     networks:
@@ -52,6 +74,13 @@ services:
     container_name: norish-obscura
     image: norishapp/obscura:0.2.7-norish.1
     restart: always
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       OBSCURA_CDP_TOKEN: ${NORISH_OBSCURA_TOKEN}
     networks:
