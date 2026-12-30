@@ -25,7 +25,6 @@ services:
     networks:
       - proxy
 
-  # Session store — without it every restart is a fresh login everywhere.
   authelia-redis:
     container_name: authelia-redis
     image: redis:8-alpine
