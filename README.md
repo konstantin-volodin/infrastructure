@@ -1,6 +1,6 @@
 # void
 
-Reproducible, container-first homelab. Infrastructure as code.
+A reproducible, container-first homelab on one Ubuntu server: photos, shows, books and recipes behind a single login.
 
 ## Prerequisites
 
@@ -19,11 +19,23 @@ cd infrastructure
 just setup      # asks for VPN and Tailscale logins, does the rest
 ```
 
-After that, `just up` applies any change and is safe to rerun. Run `just` to see every command.
+## Commands
+
+| Command         | What it does                                   |
+|-----------------|------------------------------------------------|
+| `just up`       | start everything and apply any change          |
+| `just update`   | pull new images and apply them                 |
+| `just down`     | stop everything                                |
+| `just status`   | show every container and its health            |
+| `just logs`     | follow the logs                                |
+| `just validate` | check the scripts, compose files and Caddyfile |
+
+Run `just` to see the rest, or read the [operations guide](docs/operations.md).
 
 ## Docs
 
 - [Manual steps](docs/setup.md): what to do by hand, before and after `just setup`
+- [Operations](docs/operations.md): every command, what runs when, common tasks
 - [Storage](docs/storage.md): what lives where, deleting media, starting over
 - [Roadmap and hardware](docs/roadmap.md)
 
