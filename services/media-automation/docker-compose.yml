@@ -101,13 +101,11 @@ services:
       - qbittorrent
     environment:
       <<: *user
-      # commands live here, not in qbit-manage.yml, or QBT_DRY_RUN is ignored
       QBT_TAG_NOHARDLINKS: true
       QBT_SHARE_LIMITS: true
       QBT_SCHEDULE: ${REAP_INTERVAL_MINUTES:-60}
       QBT_STARTUP_DELAY: 120
       QBT_WEB_SERVER: false
-      QBT_DRY_RUN: false
     volumes:
       # qbit-manage rewrites its own config to backfill defaults, so it cannot
       # read one out of the repo. `just up` seeds qbit-manage.yml into here.
