@@ -44,5 +44,3 @@ networks:
 ```
 
 `docker compose up -d --build`, grab the admin password from `docker compose logs odysseus`, then Settings → Models → add the Anthropic API key (model `claude-opus-5-5`). void's 8 GB RAM means API models only — skip Cookbook local model serving until Odysseus moves to synapse.
-
-**Deleting media**: off until you turn it on, see [Storage](storage.md#deleting-media).
