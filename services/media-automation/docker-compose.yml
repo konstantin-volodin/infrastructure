@@ -37,6 +37,9 @@ services:
     container_name: qbittorrent
     image: lscr.io/linuxserver/qbittorrent:5.3.1
     restart: always
+    healthcheck:
+      test: curl -fsS http://localhost:8080
+      start_period: 1m
     network_mode: "service:gluetun"
     depends_on:
       - gluetun
@@ -55,6 +58,9 @@ services:
     container_name: prowlarr
     image: lscr.io/linuxserver/prowlarr:latest
     restart: always
+    healthcheck:
+      test: curl -fsS http://localhost:9696/ping
+      start_period: 1m
     network_mode: "service:gluetun"
     depends_on:
       - gluetun
