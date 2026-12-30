@@ -7,6 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 require_root
 load_env_exports
+cd "$ROOT_DIR"    # cron starts elsewhere
 
 compose=(docker compose -f services/docker-compose.yml --env-file "$ENV_FILE")
 
