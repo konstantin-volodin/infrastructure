@@ -17,7 +17,7 @@
 
 **Hardware / topology**
 - Media node: abyss NAS dedicated to media services (Jellyfin, HolyArrs, qBittorrent)
-- AI node: move Odysseus and local model serving to synapse
+- AI node: local model serving on synapse
 - Home automation: Home Assistant (needs Zigbee/Z-Wave USB stick - need to buy a house first ;| )
 
 ## Hardware

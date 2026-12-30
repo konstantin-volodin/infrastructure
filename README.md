@@ -43,7 +43,6 @@ After that, `just up` applies any change and is safe to rerun. Run `just` to see
 | qBittorrent, behind the Gluetun VPN    | `https://downloads.voxlab.home`  |
 | Authelia, login                        | `https://auth.voxlab.home`       |
 | Pi-hole, DNS                           | `https://dns.voxlab.home/admin/` |
-| [Odysseus](docs/setup.md#after-just-setup), AI workspace, planned | `https://ai.voxlab.home` |
 
 ### Architecture
 
