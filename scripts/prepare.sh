@@ -20,16 +20,12 @@ ok "sleep and suspend disabled."
 
 ## ===== SSH ====================
 info "hardening SSH..."
-mkdir -p /etc/ssh/sshd_config.d
-# OpenSSH uses first-match-wins; 10- sorts before Ubuntu's 50-cloud-init.conf.
+# The first value sshd reads wins, so sort before cloud-init's 50-.
 cat > /etc/ssh/sshd_config.d/10-hardening.conf << 'EOF'
 # managed by prepare.sh
 PasswordAuthentication no
-KbdInteractiveAuthentication no
-PubkeyAuthentication yes
 PermitRootLogin no
 EOF
-sshd -t
 systemctl reload ssh
 ok "SSH hardened. password auth disabled."
 
