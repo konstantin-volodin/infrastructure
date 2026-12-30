@@ -3,14 +3,6 @@ services:
     container_name: caddy
     image: caddy:latest
     restart: unless-stopped
-    user: "${PUID:-1000}:${PGID:-1000}"
-    read_only: true
-    tmpfs:
-      - /tmp
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
     ports:
       - "80:80"
       - "443:443"

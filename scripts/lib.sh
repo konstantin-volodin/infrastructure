@@ -66,13 +66,12 @@ load_env_exports() {
 ## ===== storage =====
 
 # Dirs the PUID/PGID containers write into. Anything absent is deliberate:
-# postgres/redis/valkey own their data as 70/999; pi-hole manages its own.
+# postgres owns its data as 999; authelia, caddy and pi-hole run as root.
 user_dirs() {
     printf '%s\n' \
-        "$CONFIG_DIR"/{authelia,caddy,homepage,immich,norish} \
         "$CONFIG_DIR"/{qbittorrent,qbit-manage,holyarrs,prowlarr} \
         "$CONFIG_DIR"/{jellyfin,shelfmark,kavita,budget} \
         "$MEDIA_DIR"/{downloads,tv,movies,books,comics,photos} \
         "$MEDIA_DIR"/downloads/holyarrs \
-        "$CACHE_DIR"/{jellyfin,immich-model-cache}
+        "$CACHE_DIR"/jellyfin
 }

@@ -2,14 +2,6 @@ services:
   immich-server:
     container_name: immich-server
     image: ghcr.io/immich-app/immich-server:v4
-    user: "${PUID:-1000}:${PGID:-1000}"
-    read_only: true
-    tmpfs:
-      - /tmp
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
     volumes:
       - ${MEDIA_DIR}/photos:/data
       - /etc/localtime:/etc/localtime:ro
@@ -32,14 +24,6 @@ services:
   immich-machine-learning:
     container_name: immich-machine-learning
     image: ghcr.io/immich-app/immich-machine-learning:v4
-    user: "${PUID:-1000}:${PGID:-1000}"
-    read_only: true
-    tmpfs:
-      - /tmp
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
     volumes:
       - ${CACHE_DIR}/immich-model-cache:/cache
     restart: always
@@ -51,15 +35,6 @@ services:
   redis:
     container_name: immich-redis
     image: docker.io/valkey/valkey:9@sha256:546304417feac0874c3dd576e0952c6bb8f06bb4093ea0c9ca303c73cf458f63
-    user: "999:999"
-    read_only: true
-    tmpfs:
-      - /data:uid=999,gid=999
-      - /tmp
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
     healthcheck:
       test: redis-cli ping || exit 1
     restart: always
@@ -69,15 +44,6 @@ services:
   database:
     container_name: immich-postgres
     image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
-    user: "999:999"
-    read_only: true
-    tmpfs:
-      - /tmp
-      - /run/postgresql:uid=999,gid=999,mode=0755
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
     environment:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_USER: postgres

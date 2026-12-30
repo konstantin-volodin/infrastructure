@@ -3,18 +3,6 @@ services:
     container_name: jellyfin
     image: lscr.io/linuxserver/jellyfin:latest
     restart: always
-    # s6-overlay needs these to drop to PUID/PGID and prepare /config
-    cap_drop:
-      - ALL
-    cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - FOWNER
-      - SETGID
-      - SETUID
-      - KILL
-    security_opt:
-      - no-new-privileges:true
     environment:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}

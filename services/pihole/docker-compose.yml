@@ -15,20 +15,7 @@ services:
       FTLCONF_webserver_domain: dns.${DOMAIN}
     volumes:
       - ${CONFIG_DIR}/pihole:/etc/pihole
-    # start.sh sets file caps on pihole-FTL before dropping to user pihole,
-    # so no-new-privileges cannot be enabled here
-    cap_drop:
-      - ALL
     cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - FOWNER
-      - SETGID
-      - SETUID
-      - SETFCAP
-      - SETPCAP
-      - NET_BIND_SERVICE
-      - KILL
       - SYS_NICE
     restart: unless-stopped
     networks:
