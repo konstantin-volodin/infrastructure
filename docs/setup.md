@@ -25,3 +25,5 @@ Everything the scripts don't do.
 **Norish** (`https://recipes.voxlab.home`): sign in first, the first account becomes the owner. Then run `just up` again to turn on its API key, `NORISH_API_KEY` in `.env`.
 
 **Budget** (`https://budget.voxlab.home`): copy the built page with `scp budget.html void:/srv/void/config/budget/index.html`.
+
+**Backups** (`https://backups.voxlab.home`): from a machine logged into `aws`, run `just backup-aws`, paste its output + a `RESTIC_PASSWORD` (saved in KeePass) into `.env`, and run `just up`.

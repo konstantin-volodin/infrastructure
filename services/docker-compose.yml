@@ -22,3 +22,4 @@ include:
   - pihole/docker-compose.yml
   - homepage/docker-compose.yml
   - authelia/docker-compose.yml
+  - backrest/docker-compose.yml
