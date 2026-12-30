@@ -3,7 +3,7 @@ services:
 
   authelia:
     container_name: authelia
-    image: authelia/authelia:latest
+    image: authelia/authelia:4.39.28
     restart: unless-stopped
     environment:
       - X_AUTHELIA_CONFIG_FILTERS=template

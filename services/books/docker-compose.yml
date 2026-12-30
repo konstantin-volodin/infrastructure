@@ -1,7 +1,7 @@
 services:
   shelfmark:
     container_name: shelfmark
-    image: ghcr.io/calibrain/shelfmark:latest
+    image: ghcr.io/calibrain/shelfmark:v1.9.1
     restart: always
     # searches and direct downloads leave through the VPN
     network_mode: "service:gluetun"
@@ -40,7 +40,7 @@ services:
 
   kavita:
     container_name: kavita
-    image: lscr.io/linuxserver/kavita:latest
+    image: lscr.io/linuxserver/kavita:v0.9.2-ls138
     restart: always
     environment:
       PUID: ${PUID:-1000}
