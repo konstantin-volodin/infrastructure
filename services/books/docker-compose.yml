@@ -21,6 +21,17 @@ services:
       PROWLARR_API_KEY: ${PROWLARR_API_KEY}
       PROWLARR_TORRENT_CLIENT: qbittorrent
       QBITTORRENT_URL: http://localhost:8080
+      SEARCH_ALL_RELEASE_SOURCES: "true"
+      DIRECT_DOWNLOAD_ENABLED: "true"
+      OCEANOFPDF_MIRROR_URLS: https://oceanofpdf.com
+      LIBGEN_SEARCH_ENABLED: "true"
+      LIBGEN_MIRROR_URLS: https://libgen.la,https://libgen.gl
+      IRC_SERVER: irc.irchighway.net
+      IRC_CHANNEL: ebooks
+      IRC_NICK: voxlab_books
+      IRC_SEARCH_BOT: search
+      ABB_ENABLED: "true"
+      ABB_HOSTNAME: audiobookbay.lu
     volumes:
       - ${CONFIG_DIR}/shelfmark:/config
       - ${MEDIA_DIR}/books:/books

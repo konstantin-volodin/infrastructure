@@ -8,7 +8,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 QBITTORRENT="http://localhost:8080/api/v2"
 PROWLARR="http://localhost:9696"
-INDEXERS=(thepiratebay limetorrents yts nyaasi)
+INDEXERS=(Knaben ebookbay thepiratebay limetorrents nyaasi)
 
 gcurl() { app_curl gluetun "$@"; }
 
