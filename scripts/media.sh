@@ -17,14 +17,14 @@ configure_qbittorrent() {
     wait_for qbittorrent gcurl "$QBITTORRENT/app/version"
 
     # Caddy only lets signed-in people through, so no second login behind it.
-    # Seed forever: nothing retires a torrent on its own, qbit-manage decides.
     # No upload queue: seeding time stands still in it, and qbit-manage waits on that.
+    # Seed forever: nothing retires a torrent on its own, qbit-manage decides.
     gcurl "$QBITTORRENT/app/setPreferences" --data-urlencode "json={
         \"bypass_auth_subnet_whitelist_enabled\": true,
         \"bypass_auth_subnet_whitelist\": \"${PROXY_SUBNET}\",
+        \"max_ratio_enabled\": false,
         \"max_active_uploads\": -1,
         \"max_active_torrents\": -1,
-        \"max_ratio_enabled\": false,
         \"max_seeding_time_enabled\": false,
         \"max_inactive_seeding_time_enabled\": false}"
 
