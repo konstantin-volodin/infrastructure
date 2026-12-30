@@ -17,11 +17,14 @@ ENV_FILE="${ENV_FILE:-$ROOT_DIR/.env}"
 
 ## ===== .env accessors =====
 
-env_has_value() { grep -q "^$1=.\+" "$ENV_FILE"; }
+env_has_value() { grep -q "^$1='\?[^']" "$ENV_FILE"; }
 
+# Single quotes keep bash and compose from expanding the value.
 env_set() {
-    local key="$1" value="$2"
+    local key="$1" value="'$2'"
+    [[ "$2" != *\'* ]] || die "$key can't contain a single quote"
     if grep -q "^${key}=" "$ENV_FILE"; then
+        value=$(sed 's/[&|\]/\\&/g' <<< "$value")
         sed -i "s|^${key}=.*|${key}=${value}|" "$ENV_FILE"
     else
         printf '%s=%s\n' "$key" "$value" >> "$ENV_FILE"

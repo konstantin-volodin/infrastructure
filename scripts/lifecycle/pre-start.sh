@@ -32,6 +32,8 @@ JELLYFIN_SSO_SHA256="bb1871ea289b34c8ef242d76949f93a77f0ec0b1268086397bc275c4f9d
 
 fill_env() {
     [ -f "$ENV_FILE" ] || cp .env.example "$ENV_FILE"
+    chown "$SUDO_USER" "$ENV_FILE"
+    chmod 600 "$ENV_FILE"
 
     # variables added to .env.example since this .env was made
     local line
