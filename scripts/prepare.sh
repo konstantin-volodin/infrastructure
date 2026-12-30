@@ -20,6 +20,8 @@ ok "sleep and suspend disabled."
 
 ## ===== SSH ====================
 info "hardening SSH..."
+grep -qs '^[^#]' "$(getent passwd "$SUDO_USER" | cut -d: -f6)/.ssh/authorized_keys" \
+    || die "no SSH key for $SUDO_USER, so you'd be locked out; run ssh-copy-id first."
 # The first value sshd reads wins, so sort before cloud-init's 50-.
 cat > /etc/ssh/sshd_config.d/10-hardening.conf << 'EOF'
 # managed by prepare.sh
