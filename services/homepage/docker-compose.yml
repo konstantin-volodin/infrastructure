@@ -5,7 +5,6 @@ services:
     restart: unless-stopped
     volumes:
       - ${CONFIG_DIR}/homepage:/app/config
-      - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
       HOMEPAGE_ALLOWED_HOSTS: apps.${DOMAIN}
       HOMEPAGE_VAR_DOMAIN: ${DOMAIN}

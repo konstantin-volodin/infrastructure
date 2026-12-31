@@ -3,26 +3,18 @@
         icon: immich
         href: https://photos.{{HOMEPAGE_VAR_DOMAIN}}
         description: Immich
-        server: my-docker
-        container: immich-server
     - Watch:
         icon: jellyfin
         href: https://watch.{{HOMEPAGE_VAR_DOMAIN}}
         description: Jellyfin
-        server: my-docker
-        container: jellyfin
     - Books:
         icon: kavita
         href: https://reader.{{HOMEPAGE_VAR_DOMAIN}}
         description: Kavita
-        server: my-docker
-        container: kavita
     - Recipes:
         icon: mdi-chef-hat-#22d3ee
         href: https://recipes.{{HOMEPAGE_VAR_DOMAIN}}
         description: Norish
-        server: my-docker
-        container: norish
     - Budget:
         icon: mdi-wallet-outline-#22d3ee
         href: https://budget.{{HOMEPAGE_VAR_DOMAIN}}
@@ -33,45 +25,28 @@
         icon: mdi-movie-search-#22d3ee
         href: https://media.{{HOMEPAGE_VAR_DOMAIN}}
         description: HolyArrs
-        server: my-docker
-        container: holyarrs
     - Get books:
         icon: shelfmark
         href: https://books.{{HOMEPAGE_VAR_DOMAIN}}
         description: Shelfmark
-        server: my-docker
-        container: shelfmark
     - Torrents:
         icon: qbittorrent
         href: https://downloads.{{HOMEPAGE_VAR_DOMAIN}}
         description: qBittorrent
-        server: my-docker
-        container: qbittorrent
     - Indexers:
         icon: prowlarr
         href: https://indexer.{{HOMEPAGE_VAR_DOMAIN}}
         description: Prowlarr
-        server: my-docker
-        container: prowlarr
 
 - System:
     - Login:
         icon: authelia
         href: https://auth.{{HOMEPAGE_VAR_DOMAIN}}
         description: Authelia
-        server: my-docker
-        container: authelia
     - DNS:
         icon: pi-hole
         href: https://dns.{{HOMEPAGE_VAR_DOMAIN}}/admin/
         description: Pi-hole
-        server: my-docker
-        container: pihole
-    - VPN:
-        icon: gluetun
-        description: Gluetun
-        server: my-docker
-        container: gluetun
     - Code:
         icon: mdi-github-#e2e8f0
         href: https://github.com/Konstantin-Volodin/infrastructure
