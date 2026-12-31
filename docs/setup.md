@@ -37,3 +37,13 @@ restic restore latest --path /srv/void/media/photos --target /
 Leave the root shell and run `just up`. Once photos and recipes open, delete `config.old` and run `just backup` to turn the schedule back on. Shows, movies and books are not backed up, and Postgres only opens its files with the major version that wrote them.
 
 **Budget** (`https://budget.voxlab.home`): copy the built page with `scp budget.html void:/srv/void/config/budget/index.html`.
+
+## Starting over
+
+This resets every service and keeps the media. Check the paths first: `/srv/void/media` sits right beside them. Devices have to trust the new certificate afterwards.
+
+```bash
+just down
+sudo rm -rf /srv/void/config /srv/void/cache    # your CONFIG_DIR and CACHE_DIR
+just up
+```
