@@ -32,9 +32,13 @@ Everything the scripts don't do.
 mv /srv/void/config /srv/void/config.old    # restoring over a live database corrupts it
 restic restore latest --path /srv/void/config --target /    # brings back .env too
 restic restore latest --path /srv/void/media/photos --target /
+find /srv/void/config -name '*.snapshot' -exec sh -c 'mv "$1" "${1%.snapshot}"' _ {} \;
+docker compose -f services/docker-compose.yml --env-file .env up -d norish-postgres
+sleep 15
+docker exec -i norish-postgres psql -U postgres norish < /srv/void/config/norish.sql
 ```
 
-Leave the root shell and run `just up`. Once photos and recipes open, delete `config.old` and run `just backup` to turn the schedule back on. Shows, movies and books are not backed up, and Postgres only opens its files with the major version that wrote them.
+Leave the root shell and run `just up`. Open Immich, choose "Restore from backup" on its welcome screen and pick the newest one. Once photos and recipes open, delete `config.old` and run `just backup` to turn the schedule back on. Shows, movies and books are not backed up.
 
 **Budget** (`https://budget.voxlab.home`): copy the built page with `scp budget.html void:/srv/void/config/budget/index.html`.
 

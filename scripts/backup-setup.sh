@@ -35,6 +35,6 @@ echo
 ssh void "grep -E '^(RESTIC|AWS)_' infrastructure/.env"
 echo
 warn "save these four lines in KeePass: without them nobody can open the backup"
-read -rp "  press enter once they are saved; the apps on void then stop while it uploads "
+read -rp "  press enter once they are saved "
 
 ssh -t void 'cd infrastructure && sudo bash scripts/backup.sh'

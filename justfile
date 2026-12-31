@@ -19,7 +19,7 @@ password:
     sudo docker restart authelia
 
 ## ===== backup =====
-# back up app state and photos to S3 now; apps stop briefly
+# back up app state and photos to S3 now
 backup:
     sudo bash scripts/backup.sh
 
