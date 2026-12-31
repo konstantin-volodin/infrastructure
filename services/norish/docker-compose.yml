@@ -28,7 +28,7 @@ services:
 
   norish-postgres:
     container_name: norish-postgres
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     restart: always
     environment:
       POSTGRES_PASSWORD: ${NORISH_DB_PASSWORD}
