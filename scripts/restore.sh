@@ -12,14 +12,7 @@ require_root
 [ -f "$ENV_FILE" ] || ENV_FILE=.env.example load_env_exports    # a new host: default folders
 [ ! -f "$ENV_FILE" ] || load_env_exports
 
-if [ -z "${RESTIC_PASSWORD:-}" ]; then
-    info "paste the four backup lines from KeePass, then press enter (they stay hidden):"
-    for _ in {1..4}; do
-        IFS='=' read -rs key value
-        [[ "$key" =~ ^(RESTIC|AWS)_[A-Z_]+$ ]] || die "that isn't one of the four lines"
-        export "$key=${value//\'/}"
-    done
-fi
+[ -n "${RESTIC_PASSWORD:-}" ] || ask_backup_keys
 
 command -v restic >/dev/null || apt-get install -y -q restic
 restic cat config >/dev/null || die "can't open the backup; check the four lines"
