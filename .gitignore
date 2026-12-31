@@ -1,8 +1,6 @@
 .secrets
 .env
 
-# only reachable if a storage root is pointed back inside the repo — the
-# defaults live in /srv/void, and nothing the stack runs writes here
 data/
 
 .DS_Store

@@ -1,7 +1,4 @@
 #!/bin/bash
-# Shared helpers. Sourcing this only defines things.
-
-## ===== logging =====
 
 info() { echo "  [·] $*"; }
 ok()   { echo "  [✓] $*"; }
@@ -9,17 +6,13 @@ warn() { echo "  [!] $*"; }
 die()  { echo "  [✗] $*" >&2; exit 1; }
 
 
-## ===== location =====
-
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="${ENV_FILE:-$ROOT_DIR/.env}"
 
 
-## ===== .env accessors =====
-
 env_has_value() { grep -q "^$1='\?[^']" "$ENV_FILE"; }
 
-# Single quotes keep bash and compose from expanding the value.
+# Single quotes stop bash and compose expanding the value.
 env_set() {
     local key="$1" value="'$2'"
     [[ "$2" != *\'* ]] || die "$key can't contain a single quote"
@@ -32,12 +25,8 @@ env_set() {
 }
 
 
-## ===== apis =====
-
-# curl from inside a container's network: app_curl <container> <curl args>
 app_curl() { docker run --rm --network "container:$1" curlimages/curl:8.11.1 -fsS --max-time 30 "${@:2}"; }
 
-# wait_for <name> <command that succeeds once it is up>
 wait_for() {
     for _ in {1..60}; do
         "${@:2}" >/dev/null 2>&1 && return
@@ -46,11 +35,8 @@ wait_for() {
     die "$1 unreachable after 120s"
 }
 
-# print one key of the JSON object on stdin
 json() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
 
-
-## ===== runtime =====
 
 require_root() {
     [[ $EUID -eq 0 ]] || die "needs root; run it through 'just', which asks for sudo"
@@ -65,10 +51,7 @@ load_env_exports() {
 }
 
 
-## ===== storage =====
-
-# Dirs the PUID/PGID containers write into. Anything absent is deliberate:
-# postgres owns its data as 999; authelia, caddy and pi-hole run as root.
+# postgres, authelia, caddy and pi-hole dirs are deliberately missing.
 user_dirs() {
     printf '%s\n' \
         "$CONFIG_DIR"/{qbittorrent,qbit-manage,holyarrs,prowlarr} \

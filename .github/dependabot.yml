@@ -1,4 +1,3 @@
-# Every image is pinned, so new versions arrive as one pull request a week.
 version: 2
 updates:
   - package-ecosystem: docker-compose

@@ -1,4 +1,3 @@
-# More info at https://github.com/pi-hole/docker-pi-hole/ and https://docs.pi-hole.net/
 services:
   pihole:
     container_name: pihole
@@ -9,9 +8,9 @@ services:
     environment:
       TZ: ${TIMEZONE}
       FTLCONF_dns_listeningMode: 'ALL'
-      # no password: the web page is only reachable through Authelia
+      # no password: only reachable through Authelia
       FTLCONF_webserver_api_password: ''
-      # without a password it only answers to its own name
+      # without a password it only answers to this name
       FTLCONF_webserver_domain: dns.${DOMAIN}
     volumes:
       - ${CONFIG_DIR}/pihole:/etc/pihole

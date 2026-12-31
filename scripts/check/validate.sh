@@ -1,5 +1,4 @@
 #!/bin/bash
-# Checks the scripts, compose files and Caddyfile. Needs only docker.
 
 set -Eeuo pipefail
 

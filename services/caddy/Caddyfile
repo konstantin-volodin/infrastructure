@@ -1,4 +1,3 @@
-# Use our own internal CA for TLS
 {
 	pki {
 		ca local {
@@ -10,7 +9,6 @@
 	}
 }
 
-# Authelia forward auth snippet
 (authelia) {
 	forward_auth authelia:9091 {
 		uri /api/authz/forward-auth
@@ -18,8 +16,7 @@
 	}
 }
 
-# Plain http, so a device can fetch the certificate before it trusts it.
-# Every path answers with the public certificate; the key beside it stays private.
+# Plain http on purpose: devices fetch the public cert before trusting it.
 http://ca.{$DOMAIN} {
 	root * /pki
 	rewrite * /internal-ca.crt
@@ -43,7 +40,7 @@ recipes.{$DOMAIN} {
 	reverse_proxy norish:3000
 }
 
-# No Authelia: the Bitwarden apps can't get through its login page.
+# no Authelia: the Bitwarden apps can't get through it
 passwords.{$DOMAIN} {
 	tls internal
 	reverse_proxy vaultwarden:80 {
@@ -51,7 +48,6 @@ passwords.{$DOMAIN} {
 	}
 }
 
-# One built page, so every path answers with it.
 budget.{$DOMAIN} {
 	tls internal
 	import authelia
@@ -106,8 +102,7 @@ media.{$DOMAIN} {
 	tls internal
 	import authelia
 	reverse_proxy gluetun:6262 {
-		# HolyArrs only skips its own login on a home-only name. Safe here:
-		# Authelia has already checked the visitor.
+		# HolyArrs skips its login only on a home-only name; Authelia already checked.
 		header_up Host holyarrs.internal
 	}
 }

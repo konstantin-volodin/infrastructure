@@ -1,4 +1,3 @@
-# Everything behind the VPN runs in gluetun's network namespace.
 x-user: &user
   PUID: ${PUID:-1000}
   PGID: ${PGID:-1000}
@@ -43,12 +42,11 @@ services:
     environment:
       <<: *user
       WEBUI_PORT: 8080
-      # VueTorrent — modern WebUI, installed via LSIO docker-mod
       # https://github.com/gabe565/linuxserver-mod-vuetorrent
       DOCKER_MODS: ghcr.io/gabe565/linuxserver-mod-vuetorrent
     volumes:
       - ${CONFIG_DIR}/qbittorrent:/config
-      # one mount: downloads and library must share a filesystem for hardlinks
+      # downloads and library must share a mount for hardlinks
       - ${MEDIA_DIR}:/data
 
   prowlarr:
@@ -65,7 +63,6 @@ services:
     volumes:
       - ${CONFIG_DIR}/prowlarr:/config
 
-  # Finds and files shows and movies. Settings live in holyarrs.yml.
   holyarrs:
     container_name: holyarrs
     image: holyarrs/holyarrs:1.4.25
@@ -87,13 +84,10 @@ services:
       - ${CONFIG_DIR}/holyarrs:/config
       - ${MEDIA_DIR}:/data
 
-  # Removes torrents whose library copy was deleted. See qbit-manage.yml.
   qbit-manage:
     container_name: qbit-manage
     image: ghcr.io/stuffanthings/qbit_manage:v5.0.0
     restart: always
-    # gluetun's namespace: qBittorrent is on localhost, so its local-address
-    # auth bypass applies and no API credentials are needed.
     network_mode: "service:gluetun"
     depends_on:
       - qbittorrent
@@ -101,12 +95,11 @@ services:
       <<: *user
       QBT_TAG_NOHARDLINKS: true
       QBT_SHARE_LIMITS: true
-      QBT_SCHEDULE: ${REAP_INTERVAL_MINUTES:-60}
+      QBT_SCHEDULE: 60
       QBT_STARTUP_DELAY: 120
       QBT_WEB_SERVER: false
     volumes:
-      # qbit-manage rewrites its own config to backfill defaults, so it cannot
-      # read one out of the repo. `just up` seeds qbit-manage.yml into here.
+      # qbit-manage rewrites its config, so `just up` seeds a copy here.
       - ${CONFIG_DIR}/qbit-manage:/config
-      # the same mount qBittorrent has, so paths and link counts agree
+      # same mount as qBittorrent, so paths and link counts agree
       - ${MEDIA_DIR}:/data
