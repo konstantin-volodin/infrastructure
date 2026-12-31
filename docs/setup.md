@@ -26,25 +26,11 @@ Everything the scripts don't do.
 
 **Budget** (`https://budget.voxlab.home`): copy the built page with `scp budget.html void:/srv/void/config/budget/index.html`.
 
-**Backups**: from a machine logged into `aws`, create the bucket and a key for it:
-
-```bash
-aws cloudformation deploy --template-file aws/backup.yaml --stack-name void-backup --capabilities CAPABILITY_NAMED_IAM
-aws iam create-access-key --user-name void-backup
-```
-
-On void, fill in the backup variables in `.env`. `RESTIC_REPOSITORY` is `s3:s3.<region>.amazonaws.com/void-backups-<account id>`, and `RESTIC_PASSWORD` is any long random string. Save all four in KeePass: without them the backup can't be opened. Then create the repository and run the first backup. The apps stay down while it uploads all of `CONFIG_DIR`; later runs only send changes.
-
-```bash
-sudo bash -c '. scripts/lib.sh; load_env_exports; restic init'
-just backup
-```
-
-It then runs every Sunday at 04:00 and keeps the last 5. `journalctl -t backup` shows how they went.
+**Backups**: on your computer, with the `aws` CLI installed, run `bash scripts/backup-setup.sh`. It asks you to save four lines in KeePass. Backups then run every Sunday at 04:00 and keep the last 5. `journalctl -t backup` shows how they went.
 
 ## Restoring
 
-On a new host, run `just setup` first, with the repo at the same path as before; the restore replaces whatever you answer. Then run `just down`, open a root shell with `sudo -s`, `export` the four backup variables from KeePass, and:
+On a new host, run `just setup` first, with the repo at the same path as before; the restore replaces whatever you answer. Then run `just down` and `sudo apt install restic`, open a root shell with `sudo -s`, `export` the four backup variables from KeePass, and:
 
 ```bash
 mv /srv/void/config /srv/void/config.old    # restoring over a live database corrupts it
@@ -52,7 +38,7 @@ restic restore latest --path /srv/void/config --target /    # brings back .env t
 restic restore latest --path /srv/void/media/photos --target /
 ```
 
-Leave the root shell and run `just up`. Once photos and recipes open, delete `config.old`. Shows, movies and books are not backed up, and Postgres only opens its files with the major version that wrote them.
+Leave the root shell and run `just up`. Once photos and recipes open, delete `config.old` and run `just backup` to turn the schedule back on. Shows, movies and books are not backed up, and Postgres only opens its files with the major version that wrote them.
 
 ## Starting over
 

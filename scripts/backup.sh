@@ -7,17 +7,21 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 require_root
 load_env_exports
+[ -n "${RESTIC_PASSWORD:-}" ] || die "run scripts/backup-setup.sh on your computer first"
 cd "$ROOT_DIR"    # cron starts elsewhere
 
 compose=(docker compose -f services/docker-compose.yml --env-file "$ENV_FILE")
 
+command -v restic >/dev/null || apt-get install -y -q restic
+echo "0 4 * * 0 root bash $ROOT_DIR/scripts/backup.sh 2>&1 | logger -t backup" > /etc/cron.d/backup
+
 # Don't stop anything for a backup that can't run.
-restic cat config >/dev/null || die "can't open the backup repository; see docs/setup.md"
+restic cat config >/dev/null || restic init || die "can't open the backup repository"
 
 # Databases only copy safely while their apps are stopped.
 trap '"${compose[@]}" start' EXIT
 "${compose[@]}" stop
-restic backup "$CONFIG_DIR" "$ENV_FILE"
+restic backup "$CONFIG_DIR" "$ENV_FILE" --exclude "$CONFIG_DIR/holyarrs/backups"    # zips of its live database
 "${compose[@]}" start
 trap - EXIT
 
