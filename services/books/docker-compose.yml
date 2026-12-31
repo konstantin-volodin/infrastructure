@@ -16,6 +16,7 @@ services:
       PROXY_AUTH_ADMIN_GROUP_HEADER: Remote-Groups
       PROXY_AUTH_ADMIN_GROUP_NAME: admins
       ONBOARDING: "false"
+      OPENLIBRARY_ENABLED: "true"
       PROWLARR_ENABLED: "true"
       PROWLARR_URL: http://localhost:9696
       PROWLARR_API_KEY: ${PROWLARR_API_KEY}
