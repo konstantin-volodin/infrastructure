@@ -1,5 +1,5 @@
 ---
-# Seed template. scripts/env.sh copies this to $CONFIG_DIR/authelia/ on first
+# Seed template. `just up` copies this to $CONFIG_DIR/authelia/ on first
 # run and hashes a password into the copy. Authelia owns it from then on —
 # edits here only affect a fresh install.
 
@@ -7,7 +7,7 @@ users:
   vox:
     disabled: false
     displayname: 'vox'
-    # hash is written by scripts/password.sh
+    # hash is written by `just password`
     password:
     email: 'volodin.kostia@gmail.com'
     groups:

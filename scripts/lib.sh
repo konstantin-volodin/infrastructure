@@ -1,5 +1,5 @@
 #!/bin/bash
-# Shared helpers. Sourcing this also cds to the repo root.
+# Shared helpers. Sourcing this only defines things.
 
 ## ===== logging =====
 
@@ -13,7 +13,6 @@ die()  { echo "  [✗] $*" >&2; exit 1; }
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="${ENV_FILE:-$ROOT_DIR/.env}"
-cd "$ROOT_DIR" || exit
 
 
 ## ===== .env accessors =====
@@ -51,7 +50,7 @@ json() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' 
 ## ===== runtime =====
 
 require_root() {
-    [[ $EUID -eq 0 ]] || die "run as root: sudo bash $0"
+    [[ $EUID -eq 0 ]] || die "needs root; run it through 'just', which asks for sudo"
 }
 
 load_env_exports() {
