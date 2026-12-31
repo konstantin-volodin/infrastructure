@@ -24,7 +24,7 @@ Everything the scripts don't do.
 
 **Norish** (`https://recipes.voxlab.home`): sign in first, the first account becomes the owner. Then run `just up` again to turn on its API key, `NORISH_API_KEY` in `.env`.
 
-**Backups**: on your computer, with the `aws` CLI installed, run `bash scripts/backup-setup.sh`. It asks you to save four lines in KeePass. Backups then run every Sunday at 04:00 and keep the last 5. `journalctl -t backup` shows how they went.
+**Backups**: on your computer, with the `aws` CLI installed, run `bash scripts/backup-setup.sh`. It asks you to save four lines in KeePass. Backups then run every night at 04:00, and keep 7 daily, 4 weekly and 12 monthly copies. `journalctl -t backup` shows how they went.
 
 **Restoring**: on a new host, run `just setup` first, with the repo at the same path as before; the restore replaces whatever you answer. Then run `just down` and `sudo apt install restic`, open a root shell with `sudo -s`, `export` the four backup variables from KeePass, and:
 
