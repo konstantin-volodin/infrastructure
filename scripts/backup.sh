@@ -21,7 +21,9 @@ restic cat config >/dev/null || restic init || die "can't open the backup reposi
 # Databases only copy safely while their apps are stopped.
 trap '"${compose[@]}" start' EXIT
 "${compose[@]}" stop
-restic backup "$CONFIG_DIR" "$ENV_FILE" --exclude "$CONFIG_DIR/holyarrs/backups"    # zips of its live database
+# HolyArrs' backups are zips of its live database; its artwork is downloaded from the web.
+restic backup "$CONFIG_DIR" "$ENV_FILE" \
+    --exclude "$CONFIG_DIR/holyarrs/backups" --exclude "$CONFIG_DIR/holyarrs/artwork"
 "${compose[@]}" start
 trap - EXIT
 
