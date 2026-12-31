@@ -24,6 +24,8 @@ Everything the scripts don't do.
 
 **Norish** (`https://recipes.voxlab.home`): sign in first, the first account becomes the owner. Then run `just up` again to turn on its API key, `NORISH_API_KEY` in `.env`.
 
+**Vaultwarden** (`https://passwords.voxlab.home`): sign-up is off. In `.env` set `VAULTWARDEN_SIGNUPS_ALLOWED=true`, run `just up` and create your account, then set it back to `false` and run `just up` again. In the Bitwarden apps, choose "self-hosted" and enter the address. Nobody can reset the master password, so keep a copy somewhere else.
+
 **Backups**: on your computer, with the `aws` CLI installed, run `bash scripts/backup-setup.sh`. It asks you to save four lines in KeePass. Backups then run every night at 04:00, and keep 7 daily, 4 weekly and 12 monthly copies. `journalctl -t backup` shows how they went.
 
 **Restoring**: on a new host, run `just setup` first, with the repo at the same path as before; the restore replaces whatever you answer. Then run `just down` and `sudo apt install restic`, open a root shell with `sudo -s`, `export` the four backup variables from KeePass, and:

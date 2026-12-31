@@ -1,0 +1,14 @@
+services:
+  vaultwarden:
+    container_name: vaultwarden
+    image: vaultwarden/server:1.38.0
+    restart: always
+    user: ${PUID:-1000}:${PGID:-1000}
+    environment:
+      TZ: ${TIMEZONE}
+      DOMAIN: https://passwords.${DOMAIN}
+      SIGNUPS_ALLOWED: ${VAULTWARDEN_SIGNUPS_ALLOWED}
+    volumes:
+      - ${CONFIG_DIR}/vaultwarden:/data
+    networks:
+      - proxy

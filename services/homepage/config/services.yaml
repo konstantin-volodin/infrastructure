@@ -15,6 +15,10 @@
         icon: mdi-chef-hat-#22d3ee
         href: https://recipes.{{HOMEPAGE_VAR_DOMAIN}}
         description: Norish
+    - Passwords:
+        icon: vaultwarden
+        href: https://passwords.{{HOMEPAGE_VAR_DOMAIN}}
+        description: Vaultwarden
     - Budget:
         icon: mdi-wallet-outline-#22d3ee
         href: https://budget.{{HOMEPAGE_VAR_DOMAIN}}

@@ -104,7 +104,7 @@
   <rect x="636.5" y="362.5" width="7" height="7" fill="var(--ink)"/>
 
   <!-- Home -->
-  <rect class="cluster-home" x="80" y="408" width="360" height="342" rx="5"/>
+  <rect class="cluster-home" x="80" y="408" width="360" height="438" rx="5"/>
   <text class="mono eyebrow" x="96" y="440" style="fill:var(--orange)">HOME</text>
   <rect class="card" x="94" y="460" width="332" height="80" rx="4"/>
   <text class="sans name" x="112" y="494">Homepage</text>
@@ -118,6 +118,10 @@
   <text class="sans name" x="112" y="686">Budget</text>
   <text class="sans sub" x="112" y="712">spending</text>
   <text class="mono label" x="408" y="686" text-anchor="end">budget.</text>
+  <rect class="card" x="94" y="748" width="332" height="80" rx="4"/>
+  <text class="sans name" x="112" y="782">Vaultwarden</text>
+  <text class="sans sub" x="112" y="808">passwords</text>
+  <text class="mono label" x="408" y="782" text-anchor="end">passwords.</text>
 
   <!-- Library -->
   <rect class="cluster-lib" x="460" y="408" width="360" height="342" rx="5"/>
@@ -156,7 +160,7 @@
   <text class="mono label" x="1168" y="782" text-anchor="end">downloads.</text>
 
   <!-- Apps to storage -->
-  <path class="wire" stroke="var(--slate)" d="M260 750 V944" marker-end="url(#d-slate)"/>
+  <path class="wire" stroke="var(--slate)" d="M260 846 V944" marker-end="url(#d-slate)"/>
   <text class="mono label" x="274" y="918" style="fill:var(--slate)">settings</text>
   <path class="wire" stroke="var(--slate)" d="M530 750 V878"/>
   <path class="wire" stroke="var(--slate)" d="M890 846 V878 H260"/>

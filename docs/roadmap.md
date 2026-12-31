@@ -6,7 +6,6 @@
 - Google Drive alternative: Nextcloud?
 - Note taking: Joplin Server?
 - Code hosting: Gitea?
-- Password manager: Vaultwarden
 - Notifications: (tool TBD - ntfy / Gotify?)
 
 **Platform & ops**

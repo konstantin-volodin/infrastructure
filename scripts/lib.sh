@@ -72,7 +72,7 @@ load_env_exports() {
 user_dirs() {
     printf '%s\n' \
         "$CONFIG_DIR"/{qbittorrent,qbit-manage,holyarrs,prowlarr} \
-        "$CONFIG_DIR"/{jellyfin,shelfmark,kavita,budget} \
+        "$CONFIG_DIR"/{jellyfin,shelfmark,kavita,budget,vaultwarden} \
         "$MEDIA_DIR"/{downloads,tv,movies,books,comics,photos} \
         "$MEDIA_DIR"/downloads/holyarrs \
         "$CACHE_DIR"/jellyfin
