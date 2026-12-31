@@ -18,6 +18,11 @@ password:
     sudo bash scripts/apps/authelia-password.sh
     sudo docker restart authelia
 
+## ===== backup =====
+# back up app state and photos to S3 now; apps stop briefly
+backup:
+    sudo bash scripts/backup.sh
+
 ## ===== lifecycle =====
 # the restart is for apps that read their settings files only at start
 # start everything and apply any change

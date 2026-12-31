@@ -12,7 +12,6 @@
 **Platform & ops**
 - User management: unify accounts across services (Authelia + service-specific)
 - Monitoring: Grafana + Prometheus (resource usage, service health)
-- Backup: restic → external drive or cloud
 - Branding: coherent design across services (custom Caddy error pages, unified UI theme) - _in progress_
 
 **Hardware / topology**
