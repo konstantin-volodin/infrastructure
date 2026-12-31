@@ -69,7 +69,7 @@ create_folders() {
     install -d -m 700 -o "$PUID" -g "$PGID" "$CONFIG_DIR"
     mkdir -p "$CONFIG_DIR"/{authelia/{secrets,log},ca,homepage,immich} "${dirs[@]}"
 
-    # Top level only; `just permissions` walks the whole library.
+    # Top level only: the apps already own what they write inside.
     chown "$PUID:$PGID" "${dirs[@]}"
     ok "folders ready."
 }
