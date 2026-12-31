@@ -3,7 +3,6 @@ services:
     container_name: shelfmark
     image: ghcr.io/calibrain/shelfmark:v1.9.1
     restart: always
-    # searches and direct downloads leave through the VPN
     network_mode: "service:gluetun"
     depends_on:
       - gluetun
@@ -36,7 +35,7 @@ services:
     volumes:
       - ${CONFIG_DIR}/shelfmark:/config
       - ${MEDIA_DIR}/books:/books
-      # the same folder where qBittorrent sees it, to find finished downloads
+      # same path as in qBittorrent, to find finished downloads
       - ${MEDIA_DIR}/books:/data/books
 
   kavita:

@@ -1,5 +1,4 @@
 #!/bin/bash
-# Post-start configuration: Pi-hole wildcard DNS, then each app's first run.
 
 set -Eeuo pipefail
 
@@ -18,7 +17,7 @@ for app in media jellyfin kavita; do
     bash "scripts/apps/$app.sh" || warn "$app setup incomplete, see above; re-run 'just up'."
 done
 
-# Norish can't preset an API key, so give its owner the one from .env.
+# Norish can't preset an API key, so insert ours.
 docker exec -i norish-postgres psql -U postgres -qAt -v ON_ERROR_STOP=1 norish <<SQL || warn "norish API key not set; re-run 'just up'."
 INSERT INTO apikey (id, "userId", name, key)
 SELECT 'void-env', id, 'void .env', translate(encode(sha256('$NORISH_API_KEY'), 'base64'), '+/=', '-_')

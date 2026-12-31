@@ -1,6 +1,4 @@
 #!/bin/bash
-# Completes Jellyfin's first-run wizard: admin account, libraries, QuickSync.
-# Safe to rerun, and skips an install whose admin password is not in .env.
 
 set -Eeuo pipefail
 
