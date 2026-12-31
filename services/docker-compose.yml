@@ -12,6 +12,7 @@ networks:
 include:
   - immich/docker-compose.yml
   - norish/docker-compose.yml
+  - vaultwarden/docker-compose.yml
   - media-automation/docker-compose.yml
   - books/docker-compose.yml
   - jellyfin/docker-compose.yml

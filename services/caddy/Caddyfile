@@ -40,6 +40,14 @@ recipes.{$DOMAIN} {
 	reverse_proxy norish:3000
 }
 
+# no Authelia: the Bitwarden apps can't get through it
+passwords.{$DOMAIN} {
+	tls internal
+	reverse_proxy vaultwarden:80 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
 budget.{$DOMAIN} {
 	tls internal
 	import authelia

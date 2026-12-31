@@ -27,7 +27,7 @@ Run `just` to see every command.
 
 Every short name is under `voxlab.home`: `photos.` is `https://photos.voxlab.home`. Pi-hole also needs `/admin/` at the end.
 
-- Login: Authelia guards every app. Immich, Norish, and Jellyfin send you there themselves; Caddy checks the rest
+- Login: Authelia guards every app except Vaultwarden, which has its own master password. Immich, Norish, and Jellyfin send you there themselves; Caddy checks the rest
 - Certificates: Caddy signs every `*.voxlab.home` name with an internal CA
 
 ## Docs

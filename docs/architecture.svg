@@ -36,6 +36,7 @@
   <text x="52" y="264">Homepage</text><text class="host" x="248" y="264">apps.</text>
   <text x="52" y="288">Norish</text><text class="host" x="248" y="288">recipes.</text>
   <text x="52" y="312">Budget</text><text class="host" x="248" y="312">budget.</text>
+  <text x="52" y="336">Vaultwarden</text><text class="host" x="248" y="336">passwords.</text>
 
   <text class="b" x="292" y="234">Library</text>
   <text x="292" y="264">Immich</text><text class="host" x="468" y="264">photos.</text>
