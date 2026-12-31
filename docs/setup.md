@@ -24,7 +24,7 @@ Everything the scripts don't do.
 
 **Norish** (`https://recipes.voxlab.home`): sign in first, the first account becomes the owner. Then run `just up` again to turn on its API key, `NORISH_API_KEY` in `.env`.
 
-**Backups**: on your computer, run `bash scripts/backup-setup.sh`. Save the four lines it prints in KeePass and in void's `.env`, then run `just backup` on void. It then runs every night.
+**Backups**: on your computer, run `bash scripts/backup/setup.sh`. Save the four lines it prints in KeePass and in void's `.env`, then run `just backup` on void. It then runs every night.
 
 **Restoring**: on a new host, clone the repo to the same folder, put the four lines in `.env` and run `just restore` instead of `just setup`. Then open Immich and choose "Restore from backup". Shows, movies and books are not backed up.
 

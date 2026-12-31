@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 require_root
 load_env_exports
@@ -10,7 +10,7 @@ load_env_exports
 cd "$ROOT_DIR"    # cron starts elsewhere
 
 command -v restic >/dev/null || apt-get install -y -q restic
-echo "0 4 * * * root bash $ROOT_DIR/scripts/backup.sh 2>&1 | logger -t backup" > /etc/cron.d/backup
+echo "0 4 * * * root bash $ROOT_DIR/scripts/backup/backup.sh 2>&1 | logger -t backup" > /etc/cron.d/backup
 
 restic cat config >/dev/null || restic init
 

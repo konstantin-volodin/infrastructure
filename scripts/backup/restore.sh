@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 cd "$ROOT_DIR"
 
 compose=(docker compose -f services/docker-compose.yml --env-file "$ENV_FILE")
