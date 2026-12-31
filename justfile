@@ -22,6 +22,13 @@ password:
 # back up app state and photos to S3 now
 backup:
     sudo bash scripts/backup.sh
+# bring everything back from S3; on a new host, run this instead of setup
+restore:
+    sudo bash scripts/host/prepare.sh
+    sudo bash scripts/restore.sh
+    just up
+    just backup
+    @echo "  last step: open Immich, choose 'Restore from backup' and pick the newest one"
 
 ## ===== lifecycle =====
 # the restart is for apps that read their settings files only at start
