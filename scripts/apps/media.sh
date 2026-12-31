@@ -2,9 +2,9 @@
 # Sets up qBittorrent, and the indexers Shelfmark searches through Prowlarr.
 # Safe to rerun.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 QBITTORRENT="http://localhost:8080/api/v2"
 PROWLARR="http://localhost:9696"

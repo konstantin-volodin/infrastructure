@@ -2,9 +2,10 @@
 # Fills in .env and prepares what the containers need before they start.
 # Safe to rerun: existing secrets, keys and settings are kept.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
+cd "$ROOT_DIR"
 
 SECRETS=(
     DB_PASSWORD
@@ -85,7 +86,7 @@ setup_authelia() {
     local key="$CONFIG_DIR/authelia/secrets/oidc.jwks.key"
 
     [ -f "$users" ] || cp services/authelia/users_database.yml.tmpl "$users"
-    grep -Eq '^    password: *[^ ]' "$users" || bash scripts/password.sh
+    grep -Eq '^    password: *[^ ]' "$users" || bash scripts/apps/authelia-password.sh
     [ -f "$key" ] || openssl genrsa -out "$key" 2048
     ok "authelia ready."
 }

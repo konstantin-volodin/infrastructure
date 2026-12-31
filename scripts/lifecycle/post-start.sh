@@ -1,8 +1,10 @@
 #!/bin/bash
 # Post-start configuration: Pi-hole wildcard DNS, then each app's first run.
 
-set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+set -Eeuo pipefail
+
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
+cd "$ROOT_DIR"
 
 require_root
 load_env_exports
@@ -13,7 +15,7 @@ docker exec pihole pihole-FTL --config misc.dnsmasq_lines "[\"address=/.${DOMAIN
 ok "pihole points *.${DOMAIN} at ${TAILSCALE_IP}."
 
 for app in media jellyfin kavita; do
-    bash "scripts/$app.sh" || warn "$app setup incomplete, see above; re-run 'just up'."
+    bash "scripts/apps/$app.sh" || warn "$app setup incomplete, see above; re-run 'just up'."
 done
 
 # Norish can't preset an API key, so give its owner the one from .env.
