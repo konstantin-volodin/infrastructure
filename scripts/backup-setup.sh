@@ -1,6 +1,6 @@
 #!/bin/bash
 # Turns on void's backups: creates the S3 bucket and its key, saves them in void's
-# .env and runs the first backup. Run it on your computer, not on void.
+# .env. Run it on your computer, not on void.
 
 set -euo pipefail
 
@@ -28,13 +28,10 @@ if [ "$configured" = no ]; then
         "AWS_SECRET_ACCESS_KEY=$secret" \
         "RESTIC_PASSWORD=$(openssl rand -hex 32)" |
         ssh void 'cd infrastructure && . scripts/lib.sh && while IFS="=" read -r k v; do env_set "$k" "$v"; done'
-    sleep 15    # AWS takes a few seconds to accept a new key
 fi
 
 echo
 ssh void "grep -E '^(RESTIC|AWS)_' infrastructure/.env"
 echo
 warn "save these four lines in KeePass: without them nobody can open the backup"
-read -rp "  press enter once they are saved "
-
-ssh -t void 'cd infrastructure && sudo bash scripts/backup.sh'
+info "then run 'just backup' on void: it makes the first backup and turns on the nightly ones"
