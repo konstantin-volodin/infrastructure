@@ -30,12 +30,11 @@ just setup      # asks for VPN and Tailscale logins, does the rest
 | `just logs`     | follow the logs                                |
 | `just validate` | check the scripts, compose files and Caddyfile |
 
-Run `just` to see the rest, or read the [operations guide](docs/operations.md).
+Run `just` to see the rest.
 
 ## Docs
 
 - [Manual steps](docs/setup.md): what to do by hand, before and after `just setup`
-- [Operations](docs/operations.md): every command, what runs when, common tasks
 - [Storage](docs/storage.md): what lives where, deleting media, starting over
 - [Roadmap and hardware](docs/roadmap.md)
 
