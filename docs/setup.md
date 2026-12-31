@@ -39,3 +39,27 @@ On void, fill in the backup variables in `.env`. `RESTIC_REPOSITORY` is `s3:s3.<
 sudo bash -c '. scripts/lib.sh; load_env_exports; restic init'
 just backup
 ```
+
+It then runs every Sunday at 04:00 and keeps the last 5. `journalctl -t backup` shows how they went.
+
+## Restoring
+
+On a new host, run `just setup` first, with the repo at the same path as before; the restore replaces whatever you answer. Then run `just down`, open a root shell with `sudo -s`, `export` the four backup variables from KeePass, and:
+
+```bash
+mv /srv/void/config /srv/void/config.old    # restoring over a live database corrupts it
+restic restore latest --path /srv/void/config --target /    # brings back .env too
+restic restore latest --path /srv/void/media/photos --target /
+```
+
+Leave the root shell and run `just up`. Once photos and recipes open, delete `config.old`. Shows, movies and books are not backed up, and Postgres only opens its files with the major version that wrote them.
+
+## Starting over
+
+This resets every service and keeps the media. Check the paths first: `/srv/void/media` sits right beside them. Devices have to trust the new certificate afterwards.
+
+```bash
+just down
+sudo rm -rf /srv/void/config /srv/void/cache    # your CONFIG_DIR and CACHE_DIR
+just up
+```

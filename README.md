@@ -23,8 +23,7 @@ After that, `just up` applies any change and is safe to rerun. Run `just` to see
 
 ## Docs
 
-- [Manual steps](docs/setup.md): what to do by hand, before and after `just setup`
-- [Storage](docs/storage.md): what lives where, deleting media, starting over
+- [Manual steps](docs/setup.md): what to do by hand, before and after `just setup`, restoring, starting over
 - [Roadmap and hardware](docs/roadmap.md)
 
 ## Services
