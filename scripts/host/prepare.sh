@@ -20,13 +20,13 @@ ok "sleep and suspend disabled."
 
 ## ===== SSH ====================
 info "hardening SSH..."
-cat > /etc/ssh/sshd_config << 'EOF'
+grep -qs '^[^#]' "$(getent passwd "$SUDO_USER" | cut -d: -f6)/.ssh/authorized_keys" \
+    || die "no SSH key for $SUDO_USER, so you'd be locked out; run ssh-copy-id first."
+# The first value sshd reads wins, so sort before cloud-init's 50-.
+cat > /etc/ssh/sshd_config.d/10-hardening.conf << 'EOF'
 # managed by prepare.sh
 PasswordAuthentication no
-PubkeyAuthentication yes
-AuthorizedKeysFile .ssh/authorized_keys
 PermitRootLogin no
-Subsystem sftp /usr/lib/openssh/sftp-server
 EOF
 systemctl reload ssh
 ok "SSH hardened. password auth disabled."
