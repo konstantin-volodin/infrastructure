@@ -2,9 +2,9 @@
 # Hands every app folder and the whole library back to the container user.
 # `just up` only does the top level.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 require_root
 load_env_exports
