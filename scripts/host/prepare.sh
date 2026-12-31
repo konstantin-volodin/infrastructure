@@ -1,9 +1,9 @@
 #!/bin/bash
 # Provision the host: what the Ubuntu Server installer leaves undone.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 require_root
 
@@ -92,4 +92,4 @@ ok "systemd-resolved stub listener disabled, host resolver pointed upstream."
 
 ## ===== done ====================
 echo ""
-ok "setup complete. reboot for funsies."
+ok "host ready. reboot for funsies once setup is done."
