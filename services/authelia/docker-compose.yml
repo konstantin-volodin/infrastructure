@@ -29,6 +29,9 @@ services:
     container_name: authelia-redis
     image: redis:8-alpine
     restart: unless-stopped
+    healthcheck:
+      test: redis-cli ping
+      start_period: 1m
     command: redis-server --save 60 1 --appendonly yes
     environment:
       TZ: ${TIMEZONE}

@@ -42,6 +42,9 @@ services:
     container_name: kavita
     image: lscr.io/linuxserver/kavita:v0.9.2-ls138
     restart: always
+    healthcheck:
+      test: curl -fsS http://localhost:5000/api/health
+      start_period: 1m
     environment:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}

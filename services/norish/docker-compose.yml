@@ -30,6 +30,9 @@ services:
     container_name: norish-postgres
     image: postgres:17-alpine
     restart: always
+    healthcheck:
+      test: pg_isready -U postgres
+      start_period: 1m
     environment:
       POSTGRES_PASSWORD: ${NORISH_DB_PASSWORD}
       POSTGRES_DB: norish
@@ -42,6 +45,9 @@ services:
     container_name: norish-valkey
     image: valkey/valkey:9
     restart: always
+    healthcheck:
+      test: valkey-cli ping
+      start_period: 1m
     volumes:
       - ${CONFIG_DIR}/norish-valkey:/data
     networks:

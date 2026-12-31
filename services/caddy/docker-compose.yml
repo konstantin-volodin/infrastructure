@@ -3,6 +3,9 @@ services:
     container_name: caddy
     image: caddy:2.11.9
     restart: unless-stopped
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1:2019/config/
+      start_period: 1m
     ports:
       - "80:80"
       - "443:443"
