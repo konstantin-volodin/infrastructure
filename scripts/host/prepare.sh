@@ -27,17 +27,6 @@ EOF
 systemctl reload ssh
 ok "SSH hardened. password auth disabled."
 
-info "configuring firewall..."
-ufw default deny incoming
-ufw default allow outgoing
-ufw allow ssh      comment "SSH"
-ufw allow 53/tcp   comment "DNS (Pi-hole)"
-ufw allow 53/udp   comment "DNS (Pi-hole)"
-ufw allow 80/tcp   comment "HTTP (Caddy)"
-ufw allow 443/tcp  comment "HTTPS (Caddy)"
-ufw --force enable
-ok "firewall enabled. allowed: SSH, DNS, HTTP, HTTPS."
-
 info "configuring fail2ban..."
 apt-get install -y -q fail2ban
 cat > /etc/fail2ban/jail.d/sshd.local << 'EOF'
@@ -73,6 +62,23 @@ EOF
 
 systemctl restart systemd-resolved
 ok "systemd-resolved stub listener disabled, host resolver pointed upstream."
+
+# last: cuts off anyone not on tailscale
+info "closing everything but tailscale..."
+ufw --force reset
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow in on tailscale0
+# docker's published ports skip the rules above
+cat >> /etc/ufw/after.rules << 'EOF'
+
+*filter
+:DOCKER-USER - [0:0]
+-A DOCKER-USER ! -i tailscale0 -m conntrack --ctstate NEW -m conntrack --ctstate DNAT -j DROP
+COMMIT
+EOF
+ufw --force enable
+ok "firewall enabled. only tailscale gets in."
 
 echo ""
 ok "host ready. reboot for funsies once setup is done."
