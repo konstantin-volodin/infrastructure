@@ -14,6 +14,8 @@ Everything the scripts don't do.
 
 ## After `just setup`
 
+**Only Tailscale gets in**: setup ends by blocking everything else, SSH included. In the admin console, open Machines → void → **Disable key expiry**, or void drops off Tailscale when its key runs out and you need a screen and keyboard to get back in. From now on, SSH to void's Tailscale IP.
+
 **Tailscale**: admin console → DNS → Nameservers → add void's IP as a custom nameserver restricted to `voxlab.home`.
 
 **Certificate**: on each device, open `http://ca.voxlab.home` to download it, then trust it:
