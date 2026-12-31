@@ -1,10 +1,8 @@
 #!/bin/bash
-# Completes Kavita's first run: admin account, libraries, Authelia login.
-# Safe to rerun, and skips an install whose admin password is not in .env.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 TOKEN=""
 

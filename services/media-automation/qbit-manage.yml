@@ -1,16 +1,6 @@
-# Reaping torrents whose library copy is gone.
-#
-# HolyArrs imports by hardlink, so a finished torrent has two names on disk:
-# the download and the library entry. Deleting from the Jellyfin or HolyArrs UI
-# drops the library name and qBittorrent keeps seeding the other.
-# Link count is the tell — one name means nothing in the library wants it.
-#
-# Nothing here removes a torrent on a timer. Removal is gated on that missing
-# hardlink, which only happens when you delete something in a UI.
+# Removes a torrent only after its library hardlink has been deleted.
 
 qbt:
-  # This container shares gluetun's network namespace with qBittorrent, so the
-  # API is on localhost and its local-address auth bypass covers us.
   host: "localhost:8080"
   user:
   pass:
@@ -23,10 +13,7 @@ settings:
   disable_qbt_default_share_limits: true
 
 directory:
-  # Downloads only. The library sits at /data/tv and /data/movies, outside this
-  # root, and that is precisely what makes a surviving hardlink detectable —
-  # ignore_root_dir discounts links found inside root_dir. Widening this to
-  # /data would hide every library hardlink and mark the whole stack noHL.
+  # Keep downloads-only, or library hardlinks are ignored and every torrent looks unlinked.
   root_dir: /data/downloads
 
 cat:
@@ -36,10 +23,7 @@ nohardlinks:
   holyarrs:
 
 share_limits:
-  # A torrent lands here only once it has lost its library copy. The day is a
-  # safety net, not a policy: a torrent that just finished has not been
-  # imported yet and looks identical to one you deleted. Seeding time counts
-  # from completion, so anything deleted in a UI is long past it.
+  # The one-day minimum protects finished torrents not imported yet.
   noHL:
     priority: 1
     include_all_tags:
@@ -49,7 +33,6 @@ share_limits:
     cleanup: true
     share_limit_action: Stop
 
-  # Everything still in the library. No limits, no cleanup, seed forever.
   default:
     priority: 999
     max_ratio: -1
@@ -57,6 +40,5 @@ share_limits:
     cleanup: false
     add_group_to_tag: false
 
-# Cleanup unlinks immediately.
 recyclebin:
   enabled: false

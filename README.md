@@ -1,6 +1,6 @@
 # void
 
-Reproducible, container-first homelab. Infrastructure as code.
+A reproducible, container-first homelab on one Ubuntu server: photos, shows, books and recipes behind a single login.
 
 ## Prerequisites
 
@@ -19,39 +19,21 @@ cd infrastructure
 just setup      # asks for VPN and Tailscale logins, does the rest
 ```
 
-After that, `just up` applies any change and is safe to rerun. Run `just` to see every command.
+Run `just` to see every command.
 
-## Docs
+## Architecture
 
-- [Manual steps](docs/setup.md): what to do by hand, before and after `just setup`
-- [Storage](docs/storage.md): what lives where, deleting media, starting over
-- [Roadmap and hardware](docs/roadmap.md)
+![Your devices reach void over Tailscale; Pi-hole answers DNS and Caddy routes to each app](docs/architecture.svg)
 
-## Services
-
-| Service                                | URL                              |
-|----------------------------------------|----------------------------------|
-| Homepage, links to everything          | `https://apps.voxlab.home`       |
-| Immich, photos                         | `https://photos.voxlab.home`     |
-| Jellyfin, shows and movies             | `https://watch.voxlab.home`      |
-| Kavita, books                          | `https://reader.voxlab.home`     |
-| Norish, recipes                        | `https://recipes.voxlab.home`    |
-| Budget, my own page                    | `https://budget.voxlab.home`     |
-| HolyArrs, gets shows and movies        | `https://media.voxlab.home`      |
-| Shelfmark, gets books                  | `https://books.voxlab.home`      |
-| Prowlarr, searches for Shelfmark       | `https://indexer.voxlab.home`    |
-| qBittorrent, behind the Gluetun VPN    | `https://downloads.voxlab.home`  |
-| Authelia, login                        | `https://auth.voxlab.home`       |
-| Pi-hole, DNS                           | `https://dns.voxlab.home/admin/` |
-
-### Architecture
-
-![How the services on void connect, coloured by type](docs/architecture.svg)
+Every short name is under `voxlab.home`: `photos.` is `https://photos.voxlab.home`. Pi-hole also needs `/admin/` at the end.
 
 - Login: Authelia guards every app. Immich, Norish, and Jellyfin send you there themselves; Caddy checks the rest
 - Certificates: Caddy signs every `*.voxlab.home` name with an internal CA
-- DNS: Pi-hole points `*.voxlab.home` at void's Tailscale IP
-- Containers: Docker Compose per service with shared `proxy` network
+
+## Docs
+
+- [Manual steps](docs/setup.md): what to do by hand, before and after `just setup`, and starting over
+- [Roadmap and hardware](docs/roadmap.md)
 
 ## 🤖 Code style
 

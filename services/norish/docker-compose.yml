@@ -16,7 +16,7 @@ services:
       OIDC_CLIENT_ID: norish
       OIDC_CLIENT_SECRET: ${NORISH_OIDC_SECRET}
     volumes:
-      # also holds the generated master key: without it Norish won't start
+      # holds the master key; without it Norish won't start
       - ${CONFIG_DIR}/norish:/app/uploads
       - ${CONFIG_DIR}/ca/combined-ca.crt:/etc/ssl/certs/combined-ca.crt:ro
     depends_on:
@@ -53,7 +53,6 @@ services:
     networks:
       - norish
 
-  # headless browser that renders recipe pages for URL imports
   norish-obscura:
     container_name: norish-obscura
     image: norishapp/obscura:0.2.7-norish.1

@@ -1,10 +1,9 @@
 #!/bin/bash
-# Fills in .env and prepares what the containers need before they start.
-# Safe to rerun: existing secrets, keys and settings are kept.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
+cd "$ROOT_DIR"
 
 SECRETS=(
     DB_PASSWORD
@@ -31,8 +30,9 @@ JELLYFIN_SSO_SHA256="bb1871ea289b34c8ef242d76949f93a77f0ec0b1268086397bc275c4f9d
 
 fill_env() {
     [ -f "$ENV_FILE" ] || cp .env.example "$ENV_FILE"
+    chown "$SUDO_USER:" "$ENV_FILE"
+    chmod 600 "$ENV_FILE"
 
-    # variables added to .env.example since this .env was made
     local line
     while read -r line; do
         grep -q "^${line%%=*}=" "$ENV_FILE" || echo "$line" >> "$ENV_FILE"
@@ -58,13 +58,13 @@ fill_env() {
     ok ".env ready."
 }
 
-# Docker creates the folders not listed here, owned by root.
 create_folders() {
     local dirs
     mapfile -t dirs < <(user_dirs)
+    # Holds keys, databases and client secrets.
+    install -d -m 700 -o "$PUID" -g "$PGID" "$CONFIG_DIR"
     mkdir -p "$CONFIG_DIR"/{authelia/{secrets,log},ca,homepage,immich} "${dirs[@]}"
 
-    # Top level only; `just permissions` walks the whole library.
     chown "$PUID:$PGID" "${dirs[@]}"
     ok "folders ready."
 }
@@ -85,12 +85,12 @@ setup_authelia() {
     local key="$CONFIG_DIR/authelia/secrets/oidc.jwks.key"
 
     [ -f "$users" ] || cp services/authelia/users_database.yml.tmpl "$users"
-    grep -Eq '^    password: *[^ ]' "$users" || bash scripts/password.sh
+    grep -Eq '^    password: *[^ ]' "$users" || bash scripts/apps/authelia-password.sh
     [ -f "$key" ] || openssl genrsa -out "$key" 2048
     ok "authelia ready."
 }
 
-# Copied rather than mounted: these apps write to their own settings files.
+# Copied, not mounted: these apps write to their settings.
 copy_settings() {
     envsubst < services/immich/immich.json.tmpl > "$CONFIG_DIR/immich/immich.json"
     install -m 644 services/homepage/config/* "$CONFIG_DIR/homepage"
@@ -104,7 +104,7 @@ copy_settings() {
     ok "settings copied."
 }
 
-# The apps in its network reach qBittorrent without a password.
+# Apps in its network need no password.
 setup_qbittorrent() {
     local dir="$CONFIG_DIR/qbittorrent/qBittorrent"
     [ -f "$dir/qBittorrent.conf" ] && return
@@ -114,7 +114,7 @@ setup_qbittorrent() {
     ok "qbittorrent ready."
 }
 
-# Prowlarr keeps the key it finds, so Shelfmark can know it before first start.
+# Prowlarr keeps an existing key, so set it before first start.
 share_prowlarr_key() {
     local config="$CONFIG_DIR/prowlarr/config.xml"
     [ -f "$config" ] || install -m 600 -o "$PUID" -g "$PGID" /dev/stdin "$config" \
@@ -136,7 +136,7 @@ install_jellyfin_sso() {
         rm -f "$zip"
     fi
 
-    # Written once: the plugin keeps its linked accounts in the same file.
+    # Written once: the plugin stores linked accounts in it.
     [ -f "$settings" ] || envsubst < services/jellyfin/sso.xml.tmpl > "$settings"
 
     chown "$PUID:$PGID" "$CONFIG_DIR/jellyfin/data"

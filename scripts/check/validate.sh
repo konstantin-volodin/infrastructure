@@ -1,13 +1,15 @@
 #!/bin/bash
-# Checks the scripts, compose files and Caddyfile. Needs only docker.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
+cd "$ROOT_DIR"
 
 docker run --rm -v "$ROOT_DIR:/mnt:ro" koalaman/shellcheck:stable \
-    -x -P SCRIPTDIR --severity=warning scripts/*.sh
+    -x -P SCRIPTDIR --severity=warning scripts/*.sh scripts/*/*.sh
 ok "scripts valid"
+
+bash scripts/check/env.sh
 
 docker compose -f services/docker-compose.yml config -q --no-interpolate
 ok "compose files valid"

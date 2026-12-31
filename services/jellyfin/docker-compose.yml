@@ -1,7 +1,7 @@
 services:
   jellyfin:
     container_name: jellyfin
-    image: lscr.io/linuxserver/jellyfin:latest
+    image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls66
     restart: always
     healthcheck:
       test: curl -fsS http://localhost:8096/health
@@ -16,12 +16,12 @@ services:
       - /dev/dri:/dev/dri
     group_add:
       - "44"                 # video
-      - "${RENDER_GID:-109}" # render (Ubuntu default 109; env.sh auto-detects)
+      - "${RENDER_GID:-109}" # render
     volumes:
       - ${CONFIG_DIR}/jellyfin:/config
       - ${CACHE_DIR}/jellyfin:/cache
       - ${CONFIG_DIR}/ca/combined-ca.crt:/etc/ssl/certs/combined-ca.crt:ro
-      # read-write so Jellyfin's "delete media" action can unlink files
+      # read-write so Jellyfin can delete media
       - ${MEDIA_DIR}/tv:/data/tv
       - ${MEDIA_DIR}/movies:/data/movies
     networks:

@@ -24,4 +24,18 @@ Everything the scripts don't do.
 
 **Norish** (`https://recipes.voxlab.home`): sign in first, the first account becomes the owner. Then run `just up` again to turn on its API key, `NORISH_API_KEY` in `.env`.
 
+**Backups**: on your computer, with the `aws` CLI installed, run `bash scripts/backup-setup.sh`. It asks you to save four lines in KeePass. Backups then run every night at 04:00, and keep 7 daily, 4 weekly and 12 monthly copies. `journalctl -t backup` shows how they went.
+
+**Restoring**: on a new host, do the steps above `just setup`, clone the repo to the same folder as before, and run `just restore` instead of `just setup`. It asks for the four lines from KeePass. At the end, open Immich, choose "Restore from backup" on its welcome screen and pick the newest one. Shows, movies and books are not backed up.
+
 **Budget** (`https://budget.voxlab.home`): copy the built page with `scp budget.html void:/srv/void/config/budget/index.html`.
+
+## Starting over
+
+This resets every service and keeps the media. Check the paths first: `/srv/void/media` sits right beside them. Devices have to trust the new certificate afterwards.
+
+```bash
+just down
+sudo rm -rf /srv/void/config /srv/void/cache    # your CONFIG_DIR and CACHE_DIR
+just up
+```

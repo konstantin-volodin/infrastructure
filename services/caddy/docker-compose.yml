@@ -1,7 +1,7 @@
 services:
   caddy:
     container_name: caddy
-    image: caddy:latest
+    image: caddy:2.11.9
     restart: unless-stopped
     healthcheck:
       test: wget -qO /dev/null http://127.0.0.1:2019/config/
@@ -20,6 +20,5 @@ services:
     networks:
       proxy:
         aliases:
-          # OIDC back-channel calls stay inside Docker, with the same TLS
-          # hostname/issuer used by browsers. No host firewall hairpin needed.
+          # OIDC calls between containers need the same TLS hostname browsers use.
           - auth.${DOMAIN}

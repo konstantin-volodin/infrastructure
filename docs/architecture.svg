@@ -1,46 +1,188 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1438" role="img" aria-labelledby="t">
-  <title id="t">The services on void, top to bottom. Devices connect through Tailscale to Caddy, Authelia and Pi-hole, then Homepage links to the home and library apps. The library apps use the media folder, which the download apps fill from behind a VPN.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1252" role="img" aria-labelledby="t">
+  <title id="t">How void is connected. Your devices reach it over Tailscale: they look names up in Pi-hole, then connect to Caddy, which checks logins with Authelia and passes requests to the home, library and download apps. The download apps run behind ProtonVPN. Every group keeps its settings in App data; the library and download apps share the Media folder. Restic sends encrypted nightly backups of App data, .env and photos to Amazon S3.</title>
   <style>
-    svg { --bg: #ffffff; --ink: #1f2328; --soft: #59636e; --line: #8b949e; --net: #1f6feb; --lib: #8b3ff0; --home: #d9540b; --down: #0a8a64; --disk: #4b5563; }
-    @media (prefers-color-scheme: dark) { svg { --bg: #0d1117; --ink: #f0f3f6; --soft: #a5afba; --line: #768390; --net: #4c9aff; --lib: #b07cff; --home: #ff8a3d; --down: #2fd09b; --disk: #adbac7; } }
-    text { font: 600 24px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
-    .note { font-size: 18px; font-weight: 400; fill: var(--soft); }
-    .mid { text-anchor: middle; }
-    .card { fill-opacity: .06; stroke-width: 2; }
-    .wire { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-    .net { fill: var(--net); stroke: var(--net); } .name-net { fill: var(--net); }
-    .lib { fill: var(--lib); stroke: var(--lib); } .name-lib { fill: var(--lib); }
-    .home { fill: var(--home); stroke: var(--home); } .name-home { fill: var(--home); }
-    .down { fill: var(--down); stroke: var(--down); } .name-down { fill: var(--down); }
-    .disk { fill: var(--disk); stroke: var(--disk); } .name-disk { fill: var(--disk); }
+    svg {
+      --bg: #ffffff; --host: #f8fafc; --card: #ffffff; --ink: #0f172a;
+      --muted: #64748b; --border: #cbd5e1; --border-soft: #e2e8f0;
+      --blue: #2563eb; --orange: #ea580c; --violet: #7c3aed;
+      --green: #059669; --amber: #d97706; --slate: #475569;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #0d1117; --host: #11161f; --card: #161d29; --ink: #f1f5f9;
+        --muted: #94a3b8; --border: #334155; --border-soft: #273244;
+        --blue: #60a5fa; --orange: #fb923c; --violet: #a78bfa;
+        --green: #34d399; --amber: #fbbf24; --slate: #94a3b8;
+      }
+    }
+    .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--muted); }
+    .label { font-size: 16px; }
+    .strong { font-weight: 600; }
+    .big { font-size: 24px; font-weight: 700; }
+    .title { font-size: 46px; font-weight: 800; letter-spacing: -1.8px; }
+    .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+    .name { font-size: 20px; font-weight: 600; fill: var(--ink); }
+    .sub { font-size: 16px; fill: var(--muted); }
+    .host { fill: var(--host); stroke: var(--border); stroke-width: 1.5; }
+    .card { fill: var(--card); stroke: var(--border-soft); stroke-width: 1.25; filter: url(#elev); }
+    .cluster-home { fill: var(--orange); fill-opacity: .045; stroke: var(--orange); stroke-opacity: .4; stroke-width: 1.4; }
+    .cluster-lib { fill: var(--violet); fill-opacity: .045; stroke: var(--violet); stroke-opacity: .4; stroke-width: 1.4; }
+    .cluster-vpn { fill: var(--green); fill-opacity: .045; stroke: var(--green); stroke-opacity: .75; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .s3-box { fill: var(--amber); fill-opacity: .065; stroke: var(--amber); stroke-width: 1.6; filter: url(#elev); }
+    .wire { fill: none; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }
+    .pill { fill: var(--card); stroke-width: 1.2; }
   </style>
-  <defs><marker id="arrow" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="wire" d="M5 1L12 7L5 13"/></marker></defs>
-  <rect width="1200" height="1438" rx="28" style="fill:var(--bg)"/>
-  <text x="58" y="122" style="font-size:80px;font-weight:700;letter-spacing:-3px">void</text>
-  <rect class="card disk" x="606" y="60" width="248" height="88" rx="20"/><text class="mid" x="730" y="100">Your devices</text><text class="note mid" x="730" y="126">phone, laptop</text>
-  <path class="wire" d="M730 162V244" marker-end="url(#arrow)"/><text class="note" x="752" y="209">through Tailscale</text>
-  <text class="name-net" x="60" y="297">Way in</text><text class="note" x="60" y="324">one login for everything</text>
-  <rect class="card net" x="320" y="258" width="248" height="88" rx="20"/><text class="mid" x="444" y="298">Caddy</text><text class="note mid" x="444" y="324">front door</text>
-  <rect class="card net" x="606" y="258" width="248" height="88" rx="20"/><text class="mid" x="730" y="298">Authelia</text><text class="note mid" x="730" y="324">checks who you are</text>
-  <rect class="card net" x="892" y="258" width="248" height="88" rx="20"/><text class="mid" x="1016" y="298">Pi-hole</text><text class="note mid" x="1016" y="324">finds void</text>
-  <path class="wire" d="M730 360V442" marker-end="url(#arrow)"/><text class="note" x="752" y="407">signed in</text>
-  <text class="name-home" x="60" y="495">Start page</text><text class="note" x="60" y="522">every app in one place</text>
-  <rect class="card home" x="606" y="456" width="248" height="88" rx="20"/><text class="mid" x="730" y="496">Homepage</text><text class="note mid" x="730" y="522">dashboard</text>
-  <path class="wire" d="M730 558V640" marker-end="url(#arrow)"/><text class="note" x="752" y="605">pick an app</text>
-  <text class="name-home" x="60" y="693">Home</text><text class="note" x="60" y="720">everyday apps</text>
-  <rect class="card home" x="320" y="654" width="248" height="88" rx="20"/><text class="mid" x="444" y="694">Norish</text><text class="note mid" x="444" y="720">recipes</text>
-  <rect class="card home" x="606" y="654" width="248" height="88" rx="20"/><text class="mid" x="730" y="694">Budget</text><text class="note mid" x="730" y="720">spending</text>
-  <text class="name-lib" x="60" y="819">Library</text><text class="note" x="60" y="846">photos, video, books</text>
-  <rect class="card lib" x="320" y="780" width="248" height="88" rx="20"/><text class="mid" x="444" y="820">Immich</text><text class="note mid" x="444" y="846">photos</text>
-  <rect class="card lib" x="606" y="780" width="248" height="88" rx="20"/><text class="mid" x="730" y="820">Jellyfin</text><text class="note mid" x="730" y="846">shows and movies</text>
-  <rect class="card lib" x="892" y="780" width="248" height="88" rx="20"/><text class="mid" x="1016" y="820">Kavita</text><text class="note mid" x="1016" y="846">books</text>
-  <path class="wire" d="M730 882V964" marker-end="url(#arrow)" marker-start="url(#arrow)"/><text class="note" x="752" y="929">your files</text>
-  <text class="name-disk" x="60" y="1017">Storage</text><text class="note" x="60" y="1044">one disk now, a NAS later</text>
-  <rect class="card disk" x="320" y="978" width="820" height="88" rx="20"/><text class="mid" x="730" y="1018">Media folder</text><text class="note mid" x="730" y="1044">photos, shows, movies and books</text>
-  <path class="wire" d="M730 1162V1080" marker-end="url(#arrow)"/><text class="note" x="752" y="1127">finished downloads</text>
-  <text class="name-down" x="60" y="1215">Downloads</text><text class="note" x="60" y="1242">all behind the VPN</text>
-  <rect class="card down" x="320" y="1176" width="248" height="88" rx="20"/><text class="mid" x="444" y="1216">HolyArrs</text><text class="note mid" x="444" y="1242">shows and movies</text>
-  <rect class="card down" x="606" y="1176" width="248" height="88" rx="20"/><text class="mid" x="730" y="1216">qBittorrent</text><text class="note mid" x="730" y="1242">torrents</text>
-  <rect class="card down" x="892" y="1176" width="248" height="88" rx="20"/><text class="mid" x="1016" y="1216">Shelfmark</text><text class="note mid" x="1016" y="1242">books</text>
-  <rect class="card down" x="892" y="1302" width="248" height="88" rx="20"/><text class="mid" x="1016" y="1342">Prowlarr</text><text class="note mid" x="1016" y="1368">searches for books</text>
+  <defs>
+    <filter id="elev" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="d-blue" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <polygon points="0,1.2 8.5,5 0,8.8" fill="var(--blue)"/>
+    </marker>
+    <marker id="d-orange" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <polygon points="0,1.2 8.5,5 0,8.8" fill="var(--orange)"/>
+    </marker>
+    <marker id="d-violet" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <polygon points="0,1.2 8.5,5 0,8.8" fill="var(--violet)"/>
+    </marker>
+    <marker id="d-green" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <polygon points="0,1.2 8.5,5 0,8.8" fill="var(--green)"/>
+    </marker>
+    <marker id="d-slate" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <polygon points="0,1.2 8.5,5 0,8.8" fill="var(--slate)"/>
+    </marker>
+    <marker id="d-amber" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <polygon points="0,1.2 8.5,5 0,8.8" fill="var(--amber)"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1252" fill="var(--bg)"/>
+
+  <!-- Title -->
+  <text class="sans title" x="52" y="76">void</text>
+  <text class="mono label" x="54" y="104">*.voxlab.home</text>
+
+  <!-- void -->
+  <rect class="host" x="40" y="200" width="1200" height="854" rx="6"/>
+  <rect x="956" y="184" width="244" height="32" rx="3" fill="var(--bg)" stroke="var(--border)" stroke-width="1.25"/>
+  <circle cx="976" cy="200" r="3.8" fill="var(--green)"/>
+  <text class="mono label" x="990" y="205">void · Ubuntu Server</text>
+
+  <!-- Devices -->
+  <rect class="card" x="515" y="28" width="250" height="80" rx="4"/>
+  <text class="sans name" x="640" y="62" text-anchor="middle">Your devices</text>
+  <text class="sans sub" x="640" y="88" text-anchor="middle">phone, laptop</text>
+  <path class="wire" stroke="var(--blue)" d="M640 176 H260 V238" marker-end="url(#d-blue)"/>
+  <text class="mono label" x="420" y="164" text-anchor="middle" style="fill:var(--blue)">DNS lookup</text>
+  <path class="wire" stroke="var(--blue)" d="M640 108 V238" marker-end="url(#d-blue)"/>
+  <rect class="pill" stroke="var(--blue)" x="578" y="120" width="124" height="32" rx="3"/>
+  <text class="mono label strong" x="640" y="141" text-anchor="middle" style="fill:var(--blue)">Tailscale</text>
+
+  <rect x="636.5" y="172.5" width="7" height="7" fill="var(--ink)"/>
+
+  <!-- Edge -->
+  <rect class="card" x="94" y="240" width="332" height="80" rx="4"/>
+  <text class="sans name" x="112" y="274">Pi-hole</text>
+  <text class="sans sub" x="112" y="300">DNS</text>
+  <text class="mono label" x="408" y="274" text-anchor="end">dns.</text>
+  <rect class="card" x="474" y="240" width="332" height="80" rx="4"/>
+  <text class="sans name" x="492" y="274">Caddy</text>
+  <text class="sans sub" x="492" y="300">HTTPS · internal CA</text>
+  <rect class="card" x="854" y="240" width="332" height="80" rx="4"/>
+  <text class="sans name" x="872" y="274">Authelia</text>
+  <text class="sans sub" x="872" y="300">SSO</text>
+  <text class="mono label" x="1168" y="274" text-anchor="end">auth.</text>
+  <path class="wire" stroke="var(--blue)" d="M808 280 H852" marker-start="url(#d-blue)" marker-end="url(#d-blue)"/>
+  <text class="mono label" x="830" y="229" text-anchor="middle" style="fill:var(--blue)">auth check</text>
+
+  <!-- Caddy to every app -->
+  <path class="wire" stroke="var(--blue)" d="M640 320 V366"/>
+  <path class="wire" stroke="var(--orange)" d="M640 366 H260 V406" marker-end="url(#d-orange)"/>
+  <path class="wire" stroke="var(--violet)" d="M640 366 V406" marker-end="url(#d-violet)"/>
+  <path class="wire" stroke="var(--green)" d="M640 366 H1020 V406" marker-end="url(#d-green)"/>
+  <rect x="636.5" y="362.5" width="7" height="7" fill="var(--ink)"/>
+
+  <!-- Home -->
+  <rect class="cluster-home" x="80" y="408" width="360" height="342" rx="5"/>
+  <text class="mono eyebrow" x="96" y="440" style="fill:var(--orange)">HOME</text>
+  <rect class="card" x="94" y="460" width="332" height="80" rx="4"/>
+  <text class="sans name" x="112" y="494">Homepage</text>
+  <text class="sans sub" x="112" y="520">links to every app</text>
+  <text class="mono label" x="408" y="494" text-anchor="end">apps.</text>
+  <rect class="card" x="94" y="556" width="332" height="80" rx="4"/>
+  <text class="sans name" x="112" y="590">Norish</text>
+  <text class="sans sub" x="112" y="616">recipes</text>
+  <text class="mono label" x="408" y="590" text-anchor="end">recipes.</text>
+  <rect class="card" x="94" y="652" width="332" height="80" rx="4"/>
+  <text class="sans name" x="112" y="686">Budget</text>
+  <text class="sans sub" x="112" y="712">spending</text>
+  <text class="mono label" x="408" y="686" text-anchor="end">budget.</text>
+
+  <!-- Library -->
+  <rect class="cluster-lib" x="460" y="408" width="360" height="342" rx="5"/>
+  <text class="mono eyebrow" x="476" y="440" style="fill:var(--violet)">LIBRARY</text>
+  <rect class="card" x="474" y="460" width="332" height="80" rx="4"/>
+  <text class="sans name" x="492" y="494">Immich</text>
+  <text class="sans sub" x="492" y="520">photos</text>
+  <text class="mono label" x="788" y="494" text-anchor="end">photos.</text>
+  <rect class="card" x="474" y="556" width="332" height="80" rx="4"/>
+  <text class="sans name" x="492" y="590">Jellyfin</text>
+  <text class="sans sub" x="492" y="616">plays shows &amp; movies</text>
+  <text class="mono label" x="788" y="590" text-anchor="end">watch.</text>
+  <rect class="card" x="474" y="652" width="332" height="80" rx="4"/>
+  <text class="sans name" x="492" y="686">Kavita</text>
+  <text class="sans sub" x="492" y="712">reads books</text>
+  <text class="mono label" x="788" y="686" text-anchor="end">reader.</text>
+
+  <!-- Downloads, behind the VPN -->
+  <rect class="cluster-vpn" x="840" y="408" width="360" height="438" rx="5"/>
+  <text class="mono eyebrow" x="856" y="440" style="fill:var(--green)">DOWNLOADS · VIA PROTONVPN</text>
+  <rect class="card" x="854" y="460" width="332" height="80" rx="4"/>
+  <text class="sans name" x="872" y="494">HolyArrs</text>
+  <text class="sans sub" x="872" y="520">gets shows &amp; movies</text>
+  <text class="mono label" x="1168" y="494" text-anchor="end">media.</text>
+  <rect class="card" x="854" y="556" width="332" height="80" rx="4"/>
+  <text class="sans name" x="872" y="590">Shelfmark</text>
+  <text class="sans sub" x="872" y="616">gets books</text>
+  <text class="mono label" x="1168" y="590" text-anchor="end">books.</text>
+  <rect class="card" x="854" y="652" width="332" height="80" rx="4"/>
+  <text class="sans name" x="872" y="686">Prowlarr</text>
+  <text class="sans sub" x="872" y="712">searches for books</text>
+  <text class="mono label" x="1168" y="686" text-anchor="end">indexer.</text>
+  <rect class="card" x="854" y="748" width="332" height="80" rx="4"/>
+  <text class="sans name" x="872" y="782">qBittorrent</text>
+  <text class="sans sub" x="872" y="808">downloads torrents</text>
+  <text class="mono label" x="1168" y="782" text-anchor="end">downloads.</text>
+
+  <!-- Apps to storage -->
+  <path class="wire" stroke="var(--slate)" d="M260 750 V944" marker-end="url(#d-slate)"/>
+  <text class="mono label" x="274" y="918" style="fill:var(--slate)">settings</text>
+  <path class="wire" stroke="var(--slate)" d="M530 750 V878"/>
+  <path class="wire" stroke="var(--slate)" d="M890 846 V878 H260"/>
+  <rect x="256.5" y="874.5" width="7" height="7" fill="var(--ink)"/>
+  <rect x="526.5" y="874.5" width="7" height="7" fill="var(--ink)"/>
+  <path d="M740 868 V888" stroke="var(--host)" stroke-width="12"/>
+  <path class="wire" stroke="var(--violet)" d="M740 752 V944" marker-start="url(#d-violet)" marker-end="url(#d-violet)"/>
+  <text class="mono label" x="754" y="918" style="fill:var(--violet)">reads &amp; writes</text>
+  <path class="wire" stroke="var(--green)" d="M1020 846 V944" marker-end="url(#d-green)"/>
+  <text class="mono label" x="1034" y="918" style="fill:var(--green)">downloads</text>
+
+  <!-- Storage -->
+  <rect class="card" x="80" y="946" width="540" height="72" rx="4"/>
+  <rect x="80" y="946" width="4" height="72" fill="var(--slate)"/>
+  <text class="sans big" x="108" y="990">App data</text>
+  <rect class="card" x="660" y="946" width="540" height="72" rx="4"/>
+  <rect x="660" y="946" width="4" height="72" fill="var(--violet)"/>
+  <text class="sans big" x="688" y="990">Media folder</text>
+
+  <!-- Backups -->
+  <path class="wire" stroke="var(--amber)" d="M260 1018 V1104 H588"/>
+  <path class="wire" stroke="var(--amber)" d="M1020 1018 V1104 H692"/>
+  <text class="mono label strong" x="856" y="1090" text-anchor="middle" style="fill:var(--amber)">photos only</text>
+  <rect class="pill" stroke="var(--amber)" x="588" y="1088" width="104" height="32" rx="3"/>
+  <text class="mono label strong" x="640" y="1109" text-anchor="middle" style="fill:var(--amber)">restic</text>
+  <path class="wire" stroke="var(--amber)" d="M640 1120 V1158" marker-end="url(#d-amber)"/>
+  <rect class="s3-box" x="520" y="1160" width="240" height="60" rx="4"/>
+  <text class="sans name" x="640" y="1197" text-anchor="middle">Amazon S3 backup</text>
 </svg>

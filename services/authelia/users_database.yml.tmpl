@@ -1,13 +1,10 @@
 ---
-# Seed template. scripts/env.sh copies this to $CONFIG_DIR/authelia/ on first
-# run and hashes a password into the copy. Authelia owns it from then on —
-# edits here only affect a fresh install.
+# Only seeds a fresh install; editing this does not change a running one.
 
 users:
   vox:
     disabled: false
     displayname: 'vox'
-    # hash is written by scripts/password.sh
     password:
     email: 'volodin.kostia@gmail.com'
     groups:

@@ -1,14 +1,13 @@
 #!/bin/bash
-# Sets the Authelia password. Only its hash is saved.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 require_root
 load_env_exports
 
-MIN_LENGTH=12    # same as password_policy in services/authelia/configuration.yml
+MIN_LENGTH=12    # match services/authelia/configuration.yml
 USERS_DB="${CONFIG_DIR}/authelia/users_database.yml"
 
 while true; do

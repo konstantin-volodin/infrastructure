@@ -1,10 +1,8 @@
 #!/bin/bash
-# Sets up qBittorrent, and the indexers Shelfmark searches through Prowlarr.
-# Safe to rerun.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 QBITTORRENT="http://localhost:8080/api/v2"
 PROWLARR="http://localhost:9696"
@@ -16,16 +14,19 @@ gcurl() { app_curl gluetun "$@"; }
 configure_qbittorrent() {
     wait_for qbittorrent gcurl "$QBITTORRENT/app/version"
 
-    # Caddy only lets signed-in people through, so no second login behind it.
-    # Seed forever: nothing retires a torrent on its own, qbit-manage decides.
+    # Caddy already requires sign-in.
+    # No upload queue: it stops the seeding time qbit-manage waits on.
+    # Seed forever here, qbit-manage decides when to retire.
     gcurl "$QBITTORRENT/app/setPreferences" --data-urlencode "json={
         \"bypass_auth_subnet_whitelist_enabled\": true,
         \"bypass_auth_subnet_whitelist\": \"${PROXY_SUBNET}\",
         \"max_ratio_enabled\": false,
+        \"max_active_uploads\": -1,
+        \"max_active_torrents\": -1,
         \"max_seeding_time_enabled\": false,
         \"max_inactive_seeding_time_enabled\": false}"
 
-    # Those miss torrents carrying their own limits; -1 is unlimited.
+    # For torrents with their own limits; -1 is unlimited.
     gcurl "$QBITTORRENT/torrents/setShareLimits" -d hashes=all \
         -d ratioLimit=-1 -d seedingTimeLimit=-1 -d inactiveSeedingTimeLimit=-1 \
         -d shareLimitAction=Default -d shareLimitsMode=Default
