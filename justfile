@@ -17,9 +17,6 @@ setup: && up
 password:
     sudo bash scripts/apps/authelia-password.sh
     sudo docker restart authelia
-# repair: hand the storage tree back to the container user
-permissions:
-    sudo bash scripts/host/permissions.sh
 
 ## ===== lifecycle =====
 # the restart is for apps that read their settings files only at start
