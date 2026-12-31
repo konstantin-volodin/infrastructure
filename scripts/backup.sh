@@ -6,13 +6,13 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 require_root
 load_env_exports
-[ -n "${RESTIC_PASSWORD:-}" ] || die "add the four backup lines from KeePass to .env first"
+: "${RESTIC_PASSWORD:?missing from .env}"
 cd "$ROOT_DIR"    # cron starts elsewhere
 
 command -v restic >/dev/null || apt-get install -y -q restic
 echo "0 4 * * * root bash $ROOT_DIR/scripts/backup.sh 2>&1 | logger -t backup" > /etc/cron.d/backup
 
-restic cat config >/dev/null || restic init || die "can't open the backup repository"
+restic cat config >/dev/null || restic init
 
 restic backup "$MEDIA_DIR/photos" \
     --exclude "$MEDIA_DIR/photos/thumbs" --exclude "$MEDIA_DIR/photos/encoded-video"

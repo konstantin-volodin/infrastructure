@@ -10,10 +10,10 @@ compose=(docker compose -f services/docker-compose.yml --env-file "$ENV_FILE")
 require_root
 ENV_FILE=.env.example load_env_exports    # a new .env only has the backup lines
 [ ! -f "$ENV_FILE" ] || load_env_exports
-[ -n "${RESTIC_PASSWORD:-}" ] || die "add the four backup lines from KeePass to .env first"
+: "${RESTIC_PASSWORD:?missing from .env}"
 
 command -v restic >/dev/null || apt-get install -y -q restic
-restic cat config >/dev/null || die "can't open the backup; check the four lines"
+restic cat config >/dev/null
 
 if [ -d "$CONFIG_DIR" ]; then
     read -rp "  this host already has data; type yes to go back to the last backup: " answer
