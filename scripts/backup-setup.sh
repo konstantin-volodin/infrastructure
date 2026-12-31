@@ -1,6 +1,5 @@
 #!/bin/bash
-# Creates the S3 bucket for void's backups and the keys to use it.
-# Run it on your computer, not on void.
+# Run on your computer, not on void.
 
 set -euo pipefail
 
@@ -24,5 +23,4 @@ echo "AWS_ACCESS_KEY_ID=$id"
 echo "AWS_SECRET_ACCESS_KEY=$secret"
 echo "RESTIC_PASSWORD=$(openssl rand -hex 32)"
 echo
-warn "save these four lines in KeePass: without them nobody can open the backup"
-info "then run 'just backup' on void and paste them"
+info "save these in KeePass and in void's .env, then run 'just backup' there"

@@ -31,18 +31,6 @@ env_set() {
     fi
 }
 
-BACKUP_KEYS=(RESTIC_REPOSITORY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY RESTIC_PASSWORD)
-
-ask_backup_keys() {
-    local key value
-    info "paste the four backup lines from KeePass, then press enter (they stay hidden):"
-    for _ in {1..4}; do
-        IFS='=' read -rs key value
-        [[ "$key" =~ ^(RESTIC|AWS)_[A-Z_]+$ ]] || die "that isn't one of the four lines"
-        export "$key=${value//\'/}"
-    done
-}
-
 
 ## ===== apis =====
 
