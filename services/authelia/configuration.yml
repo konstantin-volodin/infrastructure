@@ -45,15 +45,10 @@ access_control:
 
 session:
   name: 'authelia_session'
-  # This is a LAN service reached over Tailscale, not something on the open
-  # internet, so the timeouts are tuned for not being nagged. 0 inactivity
-  # means an idle tab stays logged in; tick "remember me" and a browser is
-  # good for three months.
   expiration: '1w'
   inactivity: '0'
   remember_me: '3M'
-  # Sessions live in Redis, not in memory — otherwise every `just restart`
-  # logs everyone out of everything.
+  # Redis keeps sessions across restarts.
   redis:
     host: 'authelia-redis'
     port: 6379
@@ -135,8 +130,7 @@ identity_providers:
         client_secret: '{{ env "KAVITA_OIDC_SECRET" }}'
         authorization_policy: 'one_factor'
         token_endpoint_auth_method: 'client_secret_post'
-        # Kavita asks for offline access, which Authelia never grants silently:
-        # expect one Accept click per browser.
+        # Kavita needs explicit consent because it asks for offline_access.
         consent_mode: 'explicit'
         require_pkce: true
         pkce_challenge_method: 'S256'
