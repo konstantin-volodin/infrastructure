@@ -2,9 +2,9 @@
 # Completes Jellyfin's first-run wizard: admin account, libraries, QuickSync.
 # Safe to rerun, and skips an install whose admin password is not in .env.
 
-set -euo pipefail
+set -Eeuo pipefail
 
-source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 CLIENT='MediaBrowser Client="setup", Device="void", DeviceId="setup", Version="1"'
 TOKEN=""
