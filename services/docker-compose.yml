@@ -1,4 +1,4 @@
-# Run through the justfile: it passes --env-file, which every stack below needs.
+# Run through the justfile, which passes the required --env-file.
 
 networks:
   proxy:
@@ -10,14 +10,12 @@ networks:
     name: norish
 
 include:
-  # apps
   - immich/docker-compose.yml
   - norish/docker-compose.yml
   - media-automation/docker-compose.yml
   - books/docker-compose.yml
   - jellyfin/docker-compose.yml
 
-  # core
   - caddy/docker-compose.yml
   - pihole/docker-compose.yml
   - homepage/docker-compose.yml

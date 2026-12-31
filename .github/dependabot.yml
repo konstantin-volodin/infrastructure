@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: docker-compose
+    directories: ["/services/*"]
+    schedule:
+      interval: weekly
+    groups:
+      images:
+        patterns: ["*"]

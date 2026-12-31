@@ -3,7 +3,7 @@ services:
 
   authelia:
     container_name: authelia
-    image: authelia/authelia:latest
+    image: authelia/authelia:4.39.28
     restart: unless-stopped
     environment:
       - X_AUTHELIA_CONFIG_FILTERS=template
@@ -29,7 +29,6 @@ services:
     container_name: authelia-redis
     image: redis:8-alpine
     restart: unless-stopped
-    # persisted so sessions survive a reboot, not just a restart
     command: redis-server --save 60 1 --appendonly yes
     environment:
       TZ: ${TIMEZONE}

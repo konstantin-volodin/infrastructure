@@ -1,5 +1,4 @@
 #!/bin/bash
-# Checks that .env values with special characters read back unchanged.
 
 set -Eeuo pipefail
 
