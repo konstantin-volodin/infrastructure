@@ -26,15 +26,7 @@ Everything the scripts don't do.
 
 **Backups**: on your computer, with the `aws` CLI installed, run `bash scripts/backup-setup.sh`. It asks you to save four lines in KeePass. Backups then run every night at 04:00, and keep 7 daily, 4 weekly and 12 monthly copies. `journalctl -t backup` shows how they went.
 
-**Restoring**: on a new host, run `just setup` first, with the repo at the same path as before; the restore replaces whatever you answer. Then run `just down` and `sudo apt install restic`, open a root shell with `sudo -s`, `export` the four backup variables from KeePass, and:
-
-```bash
-mv /srv/void/config /srv/void/config.old    # restoring over a live database corrupts it
-restic restore latest --path /srv/void/config --target /    # brings back .env too
-restic restore latest --path /srv/void/media/photos --target /
-```
-
-Leave the root shell and run `just up`. Once photos and recipes open, delete `config.old` and run `just backup` to turn the schedule back on. Shows, movies and books are not backed up, and Postgres only opens its files with the major version that wrote them.
+**Restoring**: on a new host, do the steps above `just setup`, clone the repo to the same folder as before, and run `just restore` instead of `just setup`. It asks for the four lines from KeePass. At the end, open Immich, choose "Restore from backup" on its welcome screen and pick the newest one. Shows, movies and books are not backed up.
 
 **Budget** (`https://budget.voxlab.home`): copy the built page with `scp budget.html void:/srv/void/config/budget/index.html`.
 
