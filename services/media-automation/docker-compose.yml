@@ -7,7 +7,7 @@ x-user: &user
 services:
   gluetun:
     container_name: gluetun
-    image: qmcgaw/gluetun:latest
+    image: qmcgaw/gluetun:v3.41.4
     restart: always
     cap_add:
       - NET_ADMIN
@@ -53,7 +53,7 @@ services:
 
   prowlarr:
     container_name: prowlarr
-    image: lscr.io/linuxserver/prowlarr:latest
+    image: lscr.io/linuxserver/prowlarr:3.2.1.5871-ls175
     restart: always
     network_mode: "service:gluetun"
     depends_on:
@@ -90,7 +90,7 @@ services:
   # Removes torrents whose library copy was deleted. See qbit-manage.yml.
   qbit-manage:
     container_name: qbit-manage
-    image: ghcr.io/stuffanthings/qbit_manage:latest
+    image: ghcr.io/stuffanthings/qbit_manage:v5.0.0
     restart: always
     # gluetun's namespace: qBittorrent is on localhost, so its local-address
     # auth bypass applies and no API credentials are needed.
