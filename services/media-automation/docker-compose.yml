@@ -75,6 +75,8 @@ services:
       HOLYARRS_CONFIG_FILE: /holyarrs.yml
       HOLYARRS_OWNER_NAME: vox
       HOLYARRS_OWNER_PASSWORD_FILE: /config/owner-password
+      HOLYARRS__AUTH__APIKEY: ${HOLYARRS_API_KEY}
+      HOLYARRS_API_KEY_SCOPES: read,write
       HOLYARRS_ALLOWED_HOSTS: holyarrs.internal
       HOLYARRS_TRUSTED_PROXIES: ${PROXY_SUBNET}
       HOLYARRS_SAVE_PATH: /data/downloads/holyarrs
