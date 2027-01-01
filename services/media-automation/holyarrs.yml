@@ -20,6 +20,45 @@ sources:
   - {name: Nyaa, format: site, site: nyaa}
   - {name: SubsPlease, format: site, site: subsplease}
 
+# Small x265 files first. HolyArrs needs the whole rule, not just the changes.
+pick_rules:
+  - name: Standard
+    kinds: [movie, show]
+    body:
+      # Bytes per minute: at most 25 MB, about 1.1 GB for 45 minutes.
+      size_limits:
+        "*": {min: 8947848, preferred: 15000000, max: 25000000, per_minute: true}
+      traits:
+        - {trait: hevc, points: 30}
+        - {trait: ddp_audio, points: 5}
+        - {trait: web_dl, points: 5}
+        - {trait: upscaled, points: -50}
+        - {trait: dubbed_only, points: -30}
+      steps:
+        - {quality: cam, allowed: false}
+        - {quality: telesync, allowed: false}
+        - {quality: sd_tv, allowed: false}
+        - {quality: sd_dvd, allowed: false}
+        - {quality: 720p_tv, allowed: true}
+        - {quality: 720p_web, allowed: true}
+        - {quality: 720p_bluray, allowed: true}
+        - {quality: 1080p_tv, allowed: true}
+        - {quality: 1080p_web, allowed: true}
+        - {quality: 1080p_bluray, allowed: true}
+        - {quality: 1080p_remux, allowed: false}
+        - {quality: 2160p_web, allowed: false}
+        - {quality: 2160p_bluray, allowed: false}
+        - {quality: 2160p_remux, allowed: false}
+      good_enough_at: 1080p_web
+      order: quality_then_points
+      min_points: 0
+      upgrade_min_points: 10
+      must_have: []
+      never: [sample, executable, password_protected, disc_image, hardcoded_subs, 3d, cam, telesync]
+      protocol: {prefer: either}
+      language: {wanted: [], original_ok: true}
+      proper_policy: {mode: take_any}
+
 # Authelia guards the door; 172.18.0.1 is Docker's gateway, where Tailscale visits come from.
 settings:
   sign-in:
