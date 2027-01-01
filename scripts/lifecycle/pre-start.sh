@@ -47,6 +47,9 @@ fill_env() {
     for key in "${SECRETS[@]}"; do
         env_has_value "$key" || env_set "$key" "$(openssl rand -hex 64)"
     done
+    # HolyArrs only accepts keys in this shape.
+    env_has_value HOLYARRS_API_KEY \
+        || env_set HOLYARRS_API_KEY "hak_$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=')"
     if ! env_has_value PROTONVPN_OPENVPN_USER; then
         read -rp "  ProtonVPN OpenVPN username (from account.protonvpn.com/account#openvpn): " value
         env_set PROTONVPN_OPENVPN_USER "$value"
