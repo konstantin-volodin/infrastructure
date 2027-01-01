@@ -97,7 +97,7 @@ services:
       <<: *user
       QBT_TAG_NOHARDLINKS: true
       QBT_SHARE_LIMITS: true
-      QBT_SCHEDULE: 60
+      QBT_SCHEDULE: 1
       QBT_STARTUP_DELAY: 120
       QBT_WEB_SERVER: false
     volumes:

@@ -23,12 +23,12 @@ nohardlinks:
   holyarrs:
 
 share_limits:
-  # The one-day minimum protects finished torrents not imported yet.
+  # The one-hour minimum protects finished torrents not imported yet.
   noHL:
     priority: 1
     include_all_tags:
       - noHL
-    max_seeding_time: 1d
+    max_seeding_time: 1h
     max_ratio: -1
     cleanup: true
     share_limit_action: Stop
