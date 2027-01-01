@@ -76,7 +76,8 @@ create_certificate() {
     cd "$CONFIG_DIR/ca"
     if [ ! -f combined-ca.crt ]; then
         openssl req -x509 -newkey rsa:4096 -sha256 -days 3650 -nodes \
-            -keyout internal-ca.key -out internal-ca.crt -subj "/CN=Void Internal CA"
+            -keyout internal-ca.key -out internal-ca.crt -subj "/CN=Void Internal CA" \
+            -addext "nameConstraints=critical,permitted;DNS:$DOMAIN,excluded;IP:0.0.0.0/0.0.0.0,excluded;IP:::/::"
         cat /etc/ssl/certs/ca-certificates.crt internal-ca.crt > combined-ca.crt
     fi
     cd "$ROOT_DIR"
